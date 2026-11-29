@@ -424,10 +424,16 @@ odoo.define("ssi_strategic_management.strategy_review_tour", function (require) 
 
             // Post-Condition -- the Actions column of the line counts one
             // action. The count cannot be 1 before the action was saved.
+            // In 14.0 a list <td> has no data-name, so the cell is picked by
+            // index: 11 is the position of action_count among the columns of
+            // the line_ids tree in views/strategy_review.xml (line_type 0,
+            // objective_id 1, kpi_id 2, initiative_id 3, target 4,
+            // realization 5, score 6, progress 7, health 8, comment 9,
+            // corrective_action 10, action_count 11).
             {
                 content: "The Actions column of the KPI line shows 1",
                 trigger:
-                    ".o_field_widget[name='line_ids'] .o_data_row:contains(Tour Review KPI) td[data-name='action_count']:contains(1)",
+                    ".o_field_widget[name='line_ids'] .o_data_row:contains(Tour Review KPI) .o_data_cell:eq(11):contains(1)",
                 run: function () {
                     // Assertion only.
                 },
