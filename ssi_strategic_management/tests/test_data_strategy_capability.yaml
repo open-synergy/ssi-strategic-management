@@ -1,0 +1,276 @@
+setup:
+  steps:
+    - step: "Create configurator user"
+      action: "create"
+      model: "res.users"
+      save_as: "configurator"
+      values:
+        name: "Strategy Capability Configurator"
+        login: "EVAL: 'cfg%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_strategic_management.strategy_capability_group",
+              ],
+            ]
+    - step: "Create validator user"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Strategy Capability Validator"
+        login: "EVAL: 'val%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_strategic_management.strategy_plan_validator_group",
+                "REF: ssi_strategic_management.strategy_objective_validator_group",
+                "REF: ssi_strategic_management.strategy_initiative_validator_group",
+                "REF: ssi_strategic_management.strategy_capability_group",
+              ],
+            ]
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "dept"
+      values:
+        name: "Capability Department"
+    - step: "Create plan type as administrator"
+      action: "create"
+      model: "strategy_plan_type"
+      save_as: "plan_type"
+      as_user: "base.user_admin"
+      values:
+        name: "Capability test plan type"
+        code: "EVAL: 'CP%s' % datetime.now().strftime('%H%M%S%f')"
+        methodology: "bsc"
+        cascade_level: "department"
+    - step: "Create plan"
+      action: "create"
+      model: "strategy_plan"
+      save_as: "plan"
+      as_user: "validator"
+      values:
+        title: "Test plan title"
+        type_id: "REC: plan_type.id"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create objective"
+      action: "create"
+      model: "strategy_objective"
+      save_as: "objective"
+      as_user: "validator"
+      values:
+        title: "Test objective title"
+        plan_id: "REC: plan.id"
+        department_id: "REC: dept.id"
+        perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+    - step: "Create initiative"
+      action: "create"
+      model: "strategy_initiative"
+      save_as: "init"
+      as_user: "validator"
+      values:
+        title: "Test initiative title"
+        plan_id: "REC: plan.id"
+        progress_method: "milestone"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Get the E0 evidence level"
+      action: "ref"
+      xml_id: "ssi_strategic_management.strategy_evidence_level_e0"
+      save_as: "level_e0"
+
+scenarios:
+  - name: "Capability linked to an objective shows on the objective"
+    steps:
+      - step: "Create capability with the objective"
+        action: "create"
+        model: "strategy_capability"
+        save_as: "capability"
+        values:
+          name: "Teaching"
+          code: "EVAL: 'CAP%s' % datetime.now().strftime('%H%M%S%f')"
+          description: "Ability to teach classes."
+          department_id: "REC: dept.id"
+          objective_ids: [[6, 0, ["REC: objective.id"]]]
+      - step: "Assert the capability data"
+        action: "assert"
+        target: "capability"
+        asserts:
+          description:
+            type: "value"
+            expected: "Ability to teach classes."
+          department_id:
+            type: "m2o"
+            expected: "REC: dept"
+      - step: "Assert the objective lists the capability"
+        action: "assert"
+        target: "objective"
+        asserts:
+          capability_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: capability"
+
+  - name: "Capability linked from an initiative shows on the capability"
+    steps:
+      - step: "Create capability"
+        action: "create"
+        model: "strategy_capability"
+        save_as: "capability"
+        values:
+          name: "Financial governance"
+          code: "EVAL: 'CAP%s' % datetime.now().strftime('%H%M%S%f')"
+      - step: "Link the capability from the initiative"
+        action: "write"
+        target: "init"
+        as_user: "validator"
+        values:
+          capability_ids: [[6, 0, ["REC: capability.id"]]]
+      - step: "Assert the capability lists the initiative"
+        action: "assert"
+        target: "capability"
+        asserts:
+          initiative_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: init"
+
+  - name: "Assessment stores level, evidence and evidence level"
+    steps:
+      - step: "Create capability"
+        action: "create"
+        model: "strategy_capability"
+        save_as: "capability"
+        values:
+          name: "Research"
+          code: "EVAL: 'CAP%s' % datetime.now().strftime('%H%M%S%f')"
+      - step: "Create assessment as validator"
+        action: "create"
+        model: "strategy_capability.assessment"
+        save_as: "assessment"
+        as_user: "validator"
+        values:
+          capability_id: "REC: capability.id"
+          plan_id: "REC: plan.id"
+          date: 2026-06-01
+          level: "3"
+          evidence: "Audit report of the research process."
+          evidence_level_id: "REC: level_e0.id"
+      - step: "Assert the assessment"
+        action: "assert"
+        target: "assessment"
+        asserts:
+          level:
+            type: "value"
+            expected: "3"
+          evidence:
+            type: "value"
+            expected: "Audit report of the research process."
+          capability_id:
+            type: "m2o"
+            expected: "REC: capability"
+          plan_id:
+            type: "m2o"
+            expected: "REC: plan"
+          evidence_level_id:
+            type: "m2o"
+            expected: "REC: level_e0"
+      - step: "Assert the capability lists the assessment"
+        action: "assert"
+        target: "capability"
+        asserts:
+          assessment_ids:
+            type: "o2m"
+            check: "contains"
+            expected_records:
+              - "REC: assessment"
+
+  - name: "A second assessment on the same date is rejected"
+    steps:
+      - step: "Create capability"
+        action: "create"
+        model: "strategy_capability"
+        save_as: "capability"
+        values:
+          name: "Governance"
+          code: "EVAL: 'CAP%s' % datetime.now().strftime('%H%M%S%f')"
+      - step: "Create the first assessment"
+        action: "create"
+        model: "strategy_capability.assessment"
+        save_as: "assessment"
+        as_user: "validator"
+        values:
+          capability_id: "REC: capability.id"
+          plan_id: "REC: plan.id"
+          date: 2026-06-01
+          level: "1"
+      - step: "Create a second assessment with the same capability, plan and date"
+        action: "create"
+        model: "strategy_capability.assessment"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "already assessed for this plan on this date"
+        values:
+          capability_id: "REC: capability.id"
+          plan_id: "REC: plan.id"
+          date: 2026-06-01
+          level: "2"
+      - step: "Create an assessment on another date"
+        action: "create"
+        model: "strategy_capability.assessment"
+        save_as: "assessment_later"
+        as_user: "validator"
+        values:
+          capability_id: "REC: capability.id"
+          plan_id: "REC: plan.id"
+          date: 2026-07-01
+          level: "2"
+      - step: "Assert the later assessment is created"
+        action: "assert"
+        target: "capability"
+        asserts:
+          assessment_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+
+  - name: "Assessment requires a plan and a level"
+    steps:
+      - step: "Create capability"
+        action: "create"
+        model: "strategy_capability"
+        save_as: "capability"
+        values:
+          name: "Planning"
+          code: "EVAL: 'CAP%s' % datetime.now().strftime('%H%M%S%f')"
+      - step: "Fill the form without a plan"
+        action: "form"
+        model: "strategy_capability.assessment"
+        as_user: "validator"
+        expect_error:
+          type: "AssertionError"
+          message_contains: "is a required field"
+        values:
+          capability_id: "REC: capability"
+          level: "2"
+      - step: "Fill the form without a level"
+        action: "form"
+        model: "strategy_capability.assessment"
+        as_user: "validator"
+        expect_error:
+          type: "AssertionError"
+          message_contains: "is a required field"
+        values:
+          capability_id: "REC: capability"
+          plan_id: "REC: plan"

@@ -18,6 +18,8 @@ from . import (  # noqa: F401
     strategy_kpi_measurement,
     strategy_initiative,
     strategy_initiative_milestone,
+    strategy_capability,
+    strategy_capability_assessment,
     strategy_review,
     strategy_review_line,
 )

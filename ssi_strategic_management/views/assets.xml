@@ -31,6 +31,14 @@
             />
             <script
                 type="text/javascript"
+                src="/ssi_strategic_management/static/tests/tours/strategy_capability_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_strategic_management/static/tests/tours/strategy_capability_assessment_tour.js"
+            />
+            <script
+                type="text/javascript"
                 src="/ssi_strategic_management/static/tests/tours/strategy_plan_tour.js"
             />
             <script
