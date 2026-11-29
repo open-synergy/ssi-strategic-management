@@ -37,6 +37,32 @@ msgid "# Score Category"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_capability_assessment__level__0
+msgid "0 - Mandated"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_capability_assessment__level__1
+msgid "1 - Designed"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_capability_assessment__level__2
+msgid "2 - Implemented"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_capability_assessment__level__3
+msgid "3 - Consistent"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_capability_assessment__level__4
+msgid "4 - Beneficial and Sustained"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_needaction
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_needaction
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__message_needaction
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_needaction
@@ -57,6 +83,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__active
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__active
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__active
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__active
@@ -87,6 +114,7 @@ msgid "Active Users"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__activity_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_ids
@@ -100,6 +128,7 @@ msgid "Activities"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_exception_decoration
@@ -113,6 +142,7 @@ msgid "Activity Exception Decoration"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_state
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_state
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__activity_state
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_state
@@ -126,6 +156,7 @@ msgid "Activity State"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_type_icon
@@ -215,6 +246,17 @@ msgid "Aspirational"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__assessment_ids
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_view_form
+msgid "Assessments"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__assessment_ids
+msgid "Assessments of this capability, one per plan and date."
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_initiative__health__yellow
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_line__health__yellow
 msgid "At Risk"
@@ -226,6 +268,7 @@ msgid "At-Risk Threshold (%)"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_attachment_count
@@ -380,6 +423,43 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_capability_action
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__capability_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__capability_ids
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_capability_menu
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_initiative_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_form
+msgid "Capabilities"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__capability_ids
+msgid "Capabilities of the organization that this initiative builds."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__capability_ids
+msgid "Capabilities of the organization that this objective relies on."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__capability_id
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_assessment_view_search
+msgid "Capability"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_capability_assessment_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_capability_assessment_menu
+msgid "Capability Assessments"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability_assessment__capability_id
+msgid "Capability that this assessment grades."
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__cascade_level
 msgid "Cascade Level"
 msgstr ""
@@ -433,6 +513,7 @@ msgid "Child Score"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__code
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__code
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__code
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__code
@@ -572,6 +653,8 @@ msgid "Count"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__create_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__create_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__create_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative_milestone__create_uid
@@ -593,6 +676,8 @@ msgid "Created by"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__create_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__create_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__create_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative_milestone__create_date
@@ -624,6 +709,7 @@ msgid "Data Source"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__date
 msgid "Date"
 msgstr ""
@@ -657,6 +743,11 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative_milestone__date_deadline
 msgid "Date by which the milestone should be completed."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability_assessment__date
+msgid "Date of the assessment."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -749,6 +840,7 @@ msgid "Denominator Value Field"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__department_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__department_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__department_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__department_id
@@ -772,6 +864,11 @@ msgid "Department that carries out this initiative."
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__department_id
+msgid "Department that is responsible for this capability."
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__department_id
 msgid "Department that is reviewed. Leave empty to review the whole plan."
 msgstr ""
@@ -784,6 +881,11 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__department_id
 msgid "Department that this objective is cascaded to."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__description
+msgid "Description"
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -811,6 +913,8 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__display_name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__display_name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__display_name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative_milestone__display_name
@@ -911,11 +1015,13 @@ msgid "Employee who is accountable for this initiative."
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__evidence
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative_milestone__evidence
 msgid "Evidence"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__evidence_level_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative_milestone__evidence_level_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__evidence_level_id
 msgid "Evidence Level"
@@ -925,6 +1031,11 @@ msgstr ""
 #: model:ir.actions.act_window,name:ssi_strategic_management.strategy_evidence_level_action
 #: model:ir.ui.menu,name:ssi_strategic_management.strategy_evidence_level_menu
 msgid "Evidence Levels"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability_assessment__evidence
+msgid "Evidence that backs the level of this assessment."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -948,6 +1059,7 @@ msgid "First day of the target period."
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_follower_ids
@@ -961,6 +1073,7 @@ msgid "Followers"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_channel_ids
@@ -974,6 +1087,7 @@ msgid "Followers (Channels)"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_partner_ids
@@ -987,6 +1101,7 @@ msgid "Followers (Partners)"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__activity_type_icon
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__activity_type_icon
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__activity_type_icon
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__activity_type_icon
@@ -1035,6 +1150,7 @@ msgid "Function"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_assessment_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_measurement_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_view_search
@@ -1138,6 +1254,8 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative_milestone__id
@@ -1159,6 +1277,7 @@ msgid "ID"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_exception_icon
@@ -1172,6 +1291,7 @@ msgid "Icon"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__activity_exception_icon
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__activity_exception_icon
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__activity_exception_icon
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__activity_exception_icon
@@ -1185,6 +1305,8 @@ msgid "Icon to indicate an exception activity."
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__message_needaction
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__message_unread
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__message_needaction
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__message_unread
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__message_needaction
@@ -1207,6 +1329,7 @@ msgid "If checked, new messages require your attention."
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__message_has_error
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__message_has_error
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__message_has_error
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__message_has_error
@@ -1259,8 +1382,10 @@ msgstr ""
 
 #. module: ssi_strategic_management
 #: model:ir.actions.act_window,name:ssi_strategic_management.strategy_initiative_action
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__initiative_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__initiative_ids
 #: model:ir.ui.menu,name:ssi_strategic_management.strategy_initiative_menu
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_plan_view_form
 msgid "Initiatives"
 msgstr ""
@@ -1280,11 +1405,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__initiative_ids
+msgid "Initiatives that build this capability."
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:strategy_perspective,name:ssi_strategic_management.strategy_perspective_internal_process
 msgid "Internal Process"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_is_follower
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_is_follower
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__message_is_follower
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_is_follower
@@ -1416,6 +1547,8 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment____last_update
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level____last_update
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative____last_update
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative_milestone____last_update
@@ -1437,6 +1570,8 @@ msgid "Last Modified on"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__write_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__write_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__write_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative_milestone__write_uid
@@ -1458,6 +1593,8 @@ msgid "Last Updated by"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__write_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__write_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__write_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative_milestone__write_date
@@ -1500,8 +1637,19 @@ msgid "Learning & Growth"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__level
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_assessment_view_search
+msgid "Level"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__evidence_level_id
 msgid "Level of evidence behind the measured value."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability_assessment__evidence_level_id
+msgid "Level of the evidence that backs this assessment."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -1540,6 +1688,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_main_attachment_id
@@ -1612,6 +1761,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__active
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__active
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__active
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__active
@@ -1627,6 +1777,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__code
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__code
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__code
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__code
@@ -1689,6 +1840,7 @@ msgid "Measurements"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_has_error
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_has_error
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__message_has_error
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_has_error
@@ -1702,6 +1854,7 @@ msgid "Message Delivery error"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__message_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_ids
@@ -1778,6 +1931,7 @@ msgid "Monthly"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__my_activity_date_deadline
@@ -1791,6 +1945,7 @@ msgid "My Activity Deadline"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative_milestone__name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__name
@@ -1820,6 +1975,7 @@ msgid "Need Validation"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_date_deadline
@@ -1833,6 +1989,7 @@ msgid "Next Activity Deadline"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_summary
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_summary
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__activity_summary
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_summary
@@ -1846,6 +2003,7 @@ msgid "Next Activity Summary"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_type_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_type_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__activity_type_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_type_id
@@ -1871,6 +2029,7 @@ msgid "No Actual Evidence Yet"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__note
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__note
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__note
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__note
@@ -1885,6 +2044,7 @@ msgid "Note"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_needaction_counter
@@ -1898,6 +2058,7 @@ msgid "Number of Actions"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_has_error_counter
@@ -1911,6 +2072,7 @@ msgid "Number of errors"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__message_needaction_counter
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__message_needaction_counter
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__message_needaction_counter
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__message_needaction_counter
@@ -1924,6 +2086,7 @@ msgid "Number of messages which requires an action"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__message_has_error_counter
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__message_has_error_counter
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__message_has_error_counter
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__message_has_error_counter
@@ -1937,6 +2100,7 @@ msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__message_unread_counter
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__message_unread_counter
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__message_unread_counter
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__message_unread_counter
@@ -2009,9 +2173,11 @@ msgstr ""
 
 #. module: ssi_strategic_management
 #: model:ir.actions.act_window,name:ssi_strategic_management.strategy_objective_action
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__objective_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__objective_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__objective_ids
 #: model:ir.ui.menu,name:ssi_strategic_management.strategy_objective_menu
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_plan_view_form
 msgid "Objectives"
 msgstr ""
@@ -2031,6 +2197,11 @@ msgstr ""
 msgid ""
 "Objectives that are influenced by this objective (cause and effect links of "
 "the strategy map)."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__objective_ids
+msgid "Objectives that rely on this capability."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -2148,10 +2319,12 @@ msgid "Perspectives"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__plan_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__plan_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__plan_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__plan_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__plan_id
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_assessment_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_initiative_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_search
@@ -2258,6 +2431,14 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__progress
 msgid ""
 "Progress of the initiative, from 0 to 100, according to the progress method."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability_assessment__level
+msgid ""
+"Proof of the capability: 0 = it is only mandated on paper, 1 = it is "
+"designed, 2 = it is implemented, 3 = it is applied consistently, 4 = it "
+"delivers benefits and is sustained."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -2388,6 +2569,7 @@ msgid "Responsible"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_user_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_user_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__activity_user_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_user_id
@@ -2660,6 +2842,7 @@ msgid "State"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__activity_state
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__activity_state
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__activity_state
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__activity_state
@@ -2710,6 +2893,17 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.ui.menu,name:ssi_strategic_management.menu_strategic_management_strategy
 msgid "Strategy"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_capability
+#: model:res.groups,name:ssi_strategic_management.strategy_capability_group
+msgid "Strategy Capability"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_capability_assessment
+msgid "Strategy Capability - Assessment"
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -2876,6 +3070,11 @@ msgid "Strategy plan that owns this objective."
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability_assessment__plan_id
+msgid "Strategy plan that this assessment belongs to."
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__child_ids
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_plan_view_form
 msgid "Sub-Plans"
@@ -2994,6 +3193,7 @@ msgid "Type"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__activity_exception_decoration
@@ -3025,6 +3225,7 @@ msgid "Unit label shown next to values of this measure."
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_unread
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_unread
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__message_unread
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_unread
@@ -3038,6 +3239,7 @@ msgid "Unread Messages"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_unread_counter
@@ -3185,6 +3387,7 @@ msgid "Vision statement that this plan works toward."
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__website_message_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__website_message_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__website_message_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__website_message_ids
@@ -3198,6 +3401,7 @@ msgid "Website Messages"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__website_message_ids
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__website_message_ids
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__website_message_ids
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__website_message_ids
@@ -3234,6 +3438,13 @@ msgstr ""
 msgid ""
 "Weighted score of the contributing child objectives. Cancelled children and "
 "children that only align with this objective are not counted."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__description
+msgid ""
+"What the organization must be able to do for this capability. The internal "
+"note stays available for remarks."
 msgstr ""
 
 #. module: ssi_strategic_management
