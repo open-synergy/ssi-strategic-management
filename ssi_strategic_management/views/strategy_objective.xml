@@ -253,13 +253,41 @@
                 </page>
                 <page name="influence" string="Influences">
                     <field name="influence_ids" colspan="4" nolabel="1">
-                        <tree>
-                            <field name="name" />
-                            <field name="plan_id" />
-                            <field name="perspective_id" />
-                            <field name="department_id" />
-                            <field name="state" />
+                        <tree editable="bottom">
+                            <field name="plan_id" invisible="1" />
+                            <field
+                                    name="target_objective_id"
+                                    domain="[('plan_id', '=', parent.plan_id)]"
+                                />
+                            <field name="status" />
+                            <field name="evidence" />
                         </tree>
+                        <form>
+                            <group name="influence_form_1" colspan="4" col="2">
+                                <field name="plan_id" invisible="1" />
+                                <field
+                                        name="target_objective_id"
+                                        domain="[('plan_id', '=', parent.plan_id)]"
+                                    />
+                                <field name="status" />
+                                <field name="evidence" />
+                            </group>
+                        </form>
+                    </field>
+                    <separator string="Influenced By" colspan="4" />
+                    <field name="influenced_by_ids" colspan="4" nolabel="1">
+                        <tree>
+                            <field name="source_objective_id" />
+                            <field name="status" />
+                            <field name="evidence" />
+                        </tree>
+                        <form>
+                            <group name="influenced_by_form_1" colspan="4" col="2">
+                                <field name="source_objective_id" />
+                                <field name="status" />
+                                <field name="evidence" />
+                            </group>
+                        </form>
                     </field>
                 </page>
             </xpath>

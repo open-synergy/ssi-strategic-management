@@ -123,6 +123,40 @@ class StrategyInitiative(models.Model):
         states={"draft": [("readonly", False)]},
         help="Objectives of the plan that this initiative is meant to move.",
     )
+    contribution_status = fields.Selection(
+        string="Contribution Status",
+        selection=[
+            ("hypothesis", "Hypothesis"),
+            ("candidate", "Candidate"),
+            ("proven", "Proven"),
+            ("rejected", "Rejected"),
+        ],
+        required=True,
+        default="hypothesis",
+        readonly=True,
+        states={
+            "draft": [("readonly", False)],
+            "confirm": [("readonly", False)],
+            "open": [("readonly", False)],
+            "done": [("readonly", False)],
+        },
+        help="How far the link between this initiative and its "
+        "objectives and KPIs is supported by evidence: Hypothesis = "
+        "assumed, Candidate = first evidence found, Proven = confirmed, "
+        "Rejected = refuted.",
+    )
+    contribution_evidence = fields.Text(
+        string="Contribution Evidence",
+        readonly=True,
+        states={
+            "draft": [("readonly", False)],
+            "confirm": [("readonly", False)],
+            "open": [("readonly", False)],
+            "done": [("readonly", False)],
+        },
+        help="Evidence that supports or refutes the contribution of this "
+        "initiative to its objectives and KPIs.",
+    )
     capability_ids = fields.Many2many(
         string="Capabilities",
         comodel_name="strategy_capability",

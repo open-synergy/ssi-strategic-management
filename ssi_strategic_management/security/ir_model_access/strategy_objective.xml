@@ -21,4 +21,24 @@
     <field name="perm_create" eval="1" />
     <field name="perm_unlink" eval="1" />
 </record>
+
+<record id="strategy_objective_influence_viewer_access" model="ir.model.access">
+    <field name="name">strategy_objective_influence - viewer</field>
+    <field name="model_id" ref="model_strategy_objective_influence" />
+    <field name="group_id" ref="strategy_objective_viewer_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+
+<record id="strategy_objective_influence_user_access" model="ir.model.access">
+    <field name="name">strategy_objective_influence - user</field>
+    <field name="model_id" ref="model_strategy_objective_influence" />
+    <field name="group_id" ref="strategy_objective_user_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_unlink" eval="1" />
+</record>
 </odoo>

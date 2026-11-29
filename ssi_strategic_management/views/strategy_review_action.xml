@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="strategy_review_action_view_search" model="ir.ui.view">
+    <field name="name">strategy_review.action - search</field>
+    <field name="model">strategy_review.action</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="review_id" />
+            <field name="action_type" />
+            <field name="description" />
+            <filter name="dom_open" string="Open" domain="[('state', '=', 'open')]" />
+            <filter name="dom_done" string="Done" domain="[('state', '=', 'done')]" />
+            <group name="group_by" string="Group By">
+                <filter
+                        name="grp_review_id"
+                        string="Review"
+                        context="{'group_by':'review_id'}"
+                    />
+                <filter
+                        name="grp_action_type"
+                        string="Type"
+                        context="{'group_by':'action_type'}"
+                    />
+                <filter
+                        name="grp_state"
+                        string="State"
+                        context="{'group_by':'state'}"
+                    />
+            </group>
+        </search>
+    </field>
+</record>
+
+<record id="strategy_review_action_view_tree" model="ir.ui.view">
+    <field name="name">strategy_review.action - tree</field>
+    <field name="model">strategy_review.action</field>
+    <field name="arch" type="xml">
+        <tree editable="bottom">
+            <field name="review_id" />
+            <field name="line_id" />
+            <field name="action_type" />
+            <field name="objective_id" />
+            <field name="kpi_id" />
+            <field name="initiative_id" />
+            <field name="description" />
+            <field name="state" />
+        </tree>
+    </field>
+</record>
+
+<record id="strategy_review_action_view_form" model="ir.ui.view">
+    <field name="name">strategy_review.action - form</field>
+    <field name="model">strategy_review.action</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group name="action_1" colspan="4" col="2">
+                    <field name="line_id" />
+                    <field name="review_id" />
+                    <field name="action_type" />
+                    <field name="objective_id" />
+                    <field name="kpi_id" />
+                    <field name="initiative_id" />
+                    <field name="description" />
+                    <field name="state" />
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<record id="strategy_review_corrective_action_action" model="ir.actions.act_window">
+    <field name="name">Corrective Actions</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">strategy_review.action</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="strategy_review_corrective_action_menu"
+        name="Corrective Actions"
+        parent="menu_strategic_management_monitoring"
+        action="strategy_review_corrective_action_action"
+        groups="strategy_review_viewer_group"
+        sequence="20"
+    />
+</odoo>

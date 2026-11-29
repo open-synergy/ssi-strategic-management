@@ -37,7 +37,8 @@
    for every objective of the plan, one line for every KPI of those objectives that has
    a target overlapping the review period, and one line for every initiative. Click the
    button again to refresh the snapshot — the existing lines are replaced.
-7. Optionally, type a **Comment** and a **Corrective Action** on any line.
+7. Optionally, type a **Comment** and a **Corrective Action** on any line. Structured
+   corrective actions are recorded with `strategy_review_action/01-create`.
 8. Click **Save**.
 
 ## Post-Condition
