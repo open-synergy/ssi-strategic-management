@@ -14,7 +14,10 @@ overlaps the period of the initiative. No budget figure is stored on the
 initiative: every figure is computed from the analytic budgets. While an
 initiative is in progress, a budget absorption that is ahead of its progress
 lowers its health. The analytic budget form lists the strategy initiatives that
-use its analytic account.
+use its analytic account. Every initiative also carries a cost category (core
+service, quality improvement or new development), and the plan form shows the
+planned cost and the cost realization of its initiatives per category,
+leaving out the cancelled and rejected ones.
 
 
 Work Instruction
