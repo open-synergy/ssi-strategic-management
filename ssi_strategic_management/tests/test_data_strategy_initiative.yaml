@@ -15,6 +15,8 @@ setup:
                 "REF: base.group_user",
                 "REF: ssi_strategic_management.strategy_plan_validator_group",
                 "REF: ssi_strategic_management.strategy_initiative_validator_group",
+                "REF: ssi_strategic_management.strategy_objective_validator_group",
+                "REF: ssi_strategic_management.strategy_measure_group",
               ],
             ]
     - step: "Create plan type as administrator"
@@ -839,3 +841,340 @@ scenarios:
           contribution_evidence:
             type: "value"
             expected: "First quarter results"
+
+  - name: "Work type defaults to project and drives the portfolio mode"
+    steps:
+      - step: "Create initiative"
+        action: "create"
+        model: "strategy_initiative"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test initiative title"
+          plan_id: "REC: plan_open.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Work type is a project and the mode is improve"
+        action: "assert"
+        target: "init"
+        asserts:
+          work_type:
+            type: "value"
+            expected: "project"
+          portfolio_mode:
+            type: "value"
+            expected: "improve"
+          portfolio_decision:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Change the work type to service"
+        action: "write"
+        target: "init"
+        as_user: "validator"
+        values:
+          work_type: "service"
+      - step: "A service runs"
+        action: "assert"
+        target: "init"
+        asserts:
+          portfolio_mode:
+            type: "value"
+            expected: "run"
+      - step: "Override the mode by hand"
+        action: "write"
+        target: "init"
+        as_user: "validator"
+        values:
+          portfolio_mode: "improve"
+      - step: "The overridden mode is kept"
+        action: "assert"
+        target: "init"
+        asserts:
+          work_type:
+            type: "value"
+            expected: "service"
+          portfolio_mode:
+            type: "value"
+            expected: "improve"
+      - step: "Change the work type to process"
+        action: "write"
+        target: "init"
+        as_user: "validator"
+        values:
+          work_type: "process"
+      - step: "A change of work type fills the mode again"
+        action: "assert"
+        target: "init"
+        asserts:
+          portfolio_mode:
+            type: "value"
+            expected: "run"
+      - step: "Change the work type to experiment"
+        action: "write"
+        target: "init"
+        as_user: "validator"
+        values:
+          work_type: "experiment"
+      - step: "An experiment improves"
+        action: "assert"
+        target: "init"
+        asserts:
+          portfolio_mode:
+            type: "value"
+            expected: "improve"
+
+  - name: "Portfolio decision can be recorded until the initiative is done"
+    steps:
+      - step: "Create initiative"
+        action: "create"
+        model: "strategy_initiative"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test initiative title"
+          plan_id: "REC: plan_open.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Confirm initiative"
+        action: "call"
+        target: "init"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve initiative as validator"
+        action: "call"
+        target: "init"
+        method: "action_approve_approval"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+          approved:
+            type: "value"
+            expected: true
+      - step: "Start initiative"
+        action: "call"
+        target: "init"
+        method: "action_open"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Finish initiative"
+        action: "call"
+        target: "init"
+        method: "action_done"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Record the decision on the finished initiative"
+        action: "write"
+        target: "init"
+        as_user: "validator"
+        values:
+          portfolio_decision: "stop"
+          decision_note: "The service is replaced by another one"
+      - step: "The decision and its note are kept"
+        action: "assert"
+        target: "init"
+        asserts:
+          portfolio_decision:
+            type: "value"
+            expected: "stop"
+          decision_note:
+            type: "value"
+            expected: "The service is replaced by another one"
+
+  - name: "Logic model lines point to the KPIs and outcomes of the scope"
+    steps:
+      - step: "Create department"
+        action: "create"
+        model: "hr.department"
+        save_as: "dept"
+        values:
+          name: "Logic Model Department"
+      - step: "Create measure"
+        action: "create"
+        model: "strategy_measure"
+        save_as: "measure"
+        as_user: "validator"
+        values:
+          name: "Logic model measure"
+          code: "EVAL: 'LM%s' % datetime.now().strftime('%H%M%S%f')"
+          polarity: "higher"
+          aggregation: "sum"
+      - step: "Create objective in scope"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective_in"
+        as_user: "validator"
+        values:
+          title: "Objective in scope"
+          plan_id: "REC: plan_open.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create objective out of scope"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective_out"
+        as_user: "validator"
+        values:
+          title: "Objective out of scope"
+          plan_id: "REC: plan_open.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create outcome in scope"
+        action: "create"
+        model: "strategy_outcome"
+        save_as: "outcome_in"
+        as_user: "validator"
+        values:
+          name: "Outcome in scope"
+          objective_id: "REC: objective_in.id"
+      - step: "Create outcome out of scope"
+        action: "create"
+        model: "strategy_outcome"
+        save_as: "outcome_out"
+        as_user: "validator"
+        values:
+          name: "Outcome out of scope"
+          objective_id: "REC: objective_out.id"
+      - step: "Create KPI in scope"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_in"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_in.id"
+          measure_id: "REC: measure.id"
+          name: "kpi_in"
+          weight: 0.0
+      - step: "Create KPI out of scope"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_out"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_out.id"
+          measure_id: "REC: measure.id"
+          name: "kpi_out"
+          weight: 0.0
+      - step: "Create initiative with its scope"
+        action: "create"
+        model: "strategy_initiative"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test initiative title"
+          plan_id: "REC: plan_open.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          objective_ids: [[6, 0, ["REC: objective_in.id"]]]
+          kpi_ids: [[6, 0, ["REC: kpi_in.id"]]]
+      - step: "Add the input line"
+        action: "create"
+        model: "strategy_initiative.logic_line"
+        save_as: "line_input"
+        as_user: "validator"
+        values:
+          initiative_id: "REC: init.id"
+          stage: "input"
+          description: "Budget and staff"
+          assumption: "The budget is released on time"
+      - step: "Add the short outcome line with its KPI and outcome"
+        action: "create"
+        model: "strategy_initiative.logic_line"
+        save_as: "line_outcome"
+        as_user: "validator"
+        values:
+          initiative_id: "REC: init.id"
+          stage: "short_outcome"
+          description: "Participants apply the new practice"
+          kpi_id: "REC: kpi_in.id"
+          outcome_id: "REC: outcome_in.id"
+      - step: "The line points to its KPI and outcome"
+        action: "assert"
+        target: "line_outcome"
+        asserts:
+          stage:
+            type: "value"
+            expected: "short_outcome"
+          kpi_id:
+            type: "m2o"
+            expected: "REC: kpi_in"
+          outcome_id:
+            type: "m2o"
+            expected: "REC: outcome_in"
+      - step: "The initiative lists its logic lines"
+        action: "assert"
+        target: "init"
+        asserts:
+          logic_line_ids:
+            type: "o2m"
+            check: "exact"
+            expected_records:
+              - "REC: line_input"
+              - "REC: line_outcome"
+      - step: "A KPI outside the scope is rejected"
+        action: "create"
+        model: "strategy_initiative.logic_line"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "The KPI must be one of the KPIs of the initiative."
+        values:
+          initiative_id: "REC: init.id"
+          stage: "output"
+          description: "Training delivered"
+          kpi_id: "REC: kpi_out.id"
+      - step: "An outcome outside the scope is rejected"
+        action: "create"
+        model: "strategy_initiative.logic_line"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains:
+            "The outcome must belong to one of the objectives of the initiative."
+        values:
+          initiative_id: "REC: init.id"
+          stage: "sustained_outcome"
+          description: "Practice is sustained"
+          outcome_id: "REC: outcome_out.id"
+
+  - name: "Logic line requires a stage"
+    steps:
+      - step: "Create initiative"
+        action: "create"
+        model: "strategy_initiative"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test initiative title"
+          plan_id: "REC: plan_open.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Fill the form without a stage"
+        action: "form"
+        model: "strategy_initiative.logic_line"
+        as_user: "validator"
+        expect_error:
+          type: "AssertionError"
+          message_contains: "is a required field"
+        values:
+          initiative_id: "REC: init"
+          description: "A line without a stage"

@@ -30,7 +30,13 @@ automatically: by an aggregate over Odoo data configured without code (with
 an optional ratio), by Python code, or by rolling up child KPIs. They can be
 computed on demand with the Compute button or on a schedule, and an
 automatic value can be overridden by a manual one with a dissenting note.
-Strategic initiatives belong to a plan, are linked to the objectives and KPIs
+Strategic initiatives are the units of work of the portfolio: a service, process,
+event, program, project or experiment. They belong to a plan, run in the run or
+improve mode (filled from the work type and open to override), may carry a
+portfolio decision (keep, improve, merge, defer or stop) with a note, and chain
+their input, activity, output, practice change, outcomes and North Star
+contribution in a seven stage logic model that can point to KPIs and outcomes.
+They are linked to the objectives and KPIs
 they are meant to move, and go through an approval workflow that can end in
 completion, cancellation or termination. The progress of an initiative is
 entered manually, derived from its weighted milestones, or computed by

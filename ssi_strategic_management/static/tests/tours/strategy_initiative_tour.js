@@ -118,8 +118,8 @@ odoo.define("ssi_strategic_management.strategy_initiative_tour", function (requi
                 },
 
                 // Flow 3 -- Fill in the required fields: Title, Plan, Date Start,
-                // Date End. Responsible and Progress Method keep their
-                // default values.
+                // Date End. Responsible, Progress Method and Work Type keep
+                // their default values.
                 {
                     content: "Fill in the Title",
                     trigger: ".o_field_widget[name='title']",
@@ -151,9 +151,9 @@ odoo.define("ssi_strategic_management.strategy_initiative_tour", function (requi
                     run: "text 12/31/2026",
                 },
 
-                // Flow 4 (Owner, Department, Scope) and Flow 5 (milestones,
-                // manual figure, progress code) are explicitly optional and
-                // are skipped.
+                // Flow 4 (Owner, Department, Scope, Portfolio, Logic Model) and
+                // Flow 5 (milestones, manual figure, progress code) are
+                // explicitly optional and are skipped.
 
                 // Flow 6 -- Click Save.
                 {
