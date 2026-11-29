@@ -38,7 +38,8 @@
    a target overlapping the review period, and one line for every initiative. Click the
    button again to refresh the snapshot — the existing lines are replaced.
 7. Optionally, type a **Comment** and a **Corrective Action** on any line. Structured
-   corrective actions are recorded with `strategy_review_action/01-create`.
+   corrective actions are opened and created from the **Corrective Actions** button of
+   the line (see `16-open-corrective-actions`).
 8. Click **Save**.
 
 ## Post-Condition

@@ -942,3 +942,287 @@ scenarios:
           line_id: "REC: line.id"
           action_type: "stop_initiative"
           description: "Stop the initiative"
+
+  - name: "Line counts its corrective actions"
+    steps:
+      - step: "Create objective a"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective_a"
+        as_user: "validator"
+        values:
+          title: "Test objective title a"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept_a.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create objective b"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective_b"
+        as_user: "validator"
+        values:
+          title: "Test objective title b"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept_a.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create review"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review"
+        as_user: "validator"
+        values:
+          title: "Test review title"
+          plan_id: "REC: plan.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "Take the snapshot"
+        action: "call"
+        target: "review"
+        method: "action_take_snapshot"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "Find the line of objective a"
+        action: "search"
+        model: "strategy_review.line"
+        domain:
+          - ["review_id", "=", "REC: review.id"]
+          - ["objective_id", "=", "REC: objective_a.id"]
+        save_as: "line_a"
+        expect_count: 1
+      - step: "Find the line of objective b"
+        action: "search"
+        model: "strategy_review.line"
+        domain:
+          - ["review_id", "=", "REC: review.id"]
+          - ["objective_id", "=", "REC: objective_b.id"]
+        save_as: "line_b"
+        expect_count: 1
+      - step: "Create the first action on line A"
+        action: "create"
+        model: "strategy_review.action"
+        as_user: "validator"
+        values:
+          line_id: "REC: line_a.id"
+          action_type: "other"
+          description: "First action of line A"
+      - step: "Create the second action on line A"
+        action: "create"
+        model: "strategy_review.action"
+        as_user: "validator"
+        values:
+          line_id: "REC: line_a.id"
+          action_type: "other"
+          description: "Second action of line A"
+      - step: "Line A counts two actions and line B counts none"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          action_count:
+            type: "value"
+            expected: 2
+      - step: "Line B has no action"
+        action: "assert"
+        target: "line_b"
+        asserts:
+          action_count:
+            type: "value"
+            expected: 0
+
+  - name: "Action created with the context of the button is tied to the line"
+    steps:
+      - step: "Create objective a"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective_a"
+        as_user: "validator"
+        values:
+          title: "Test objective title a"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept_a.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create review"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review"
+        as_user: "validator"
+        values:
+          title: "Test review title"
+          plan_id: "REC: plan.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "Take the snapshot"
+        action: "call"
+        target: "review"
+        method: "action_take_snapshot"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Find the line of objective a"
+        action: "search"
+        model: "strategy_review.line"
+        domain:
+          - ["review_id", "=", "REC: review.id"]
+          - ["objective_id", "=", "REC: objective_a.id"]
+        save_as: "line_a"
+        expect_count: 1
+      - step: "Create an action with the default context of the button"
+        action: "create"
+        model: "strategy_review.action"
+        save_as: "corrective"
+        as_user: "validator"
+        context:
+          default_line_id: "REC: line_a.id"
+          default_objective_id: "REC: objective_a.id"
+        values:
+          action_type: "other"
+          description: "Action created from the line button"
+      - step: "Action is tied to the line, its review and its objective"
+        action: "assert"
+        target: "corrective"
+        asserts:
+          line_id:
+            type: "m2o"
+            expected: "REC: line_a"
+          review_id:
+            type: "m2o"
+            expected: "REC: review"
+          objective_id:
+            type: "m2o"
+            expected: "REC: objective_a"
+
+  - name: "Viewer cannot create an action with the context of the button"
+    steps:
+      - step: "Create objective a"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective_a"
+        as_user: "validator"
+        values:
+          title: "Test objective title a"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept_a.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create review"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review"
+        as_user: "validator"
+        values:
+          title: "Test review title"
+          plan_id: "REC: plan.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "Take the snapshot"
+        action: "call"
+        target: "review"
+        method: "action_take_snapshot"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Find the line of objective a"
+        action: "search"
+        model: "strategy_review.line"
+        domain:
+          - ["review_id", "=", "REC: review.id"]
+          - ["objective_id", "=", "REC: objective_a.id"]
+        save_as: "line_a"
+        expect_count: 1
+      - step: "Create viewer user"
+        action: "create"
+        model: "res.users"
+        save_as: "viewer"
+        values:
+          name: "Strategy Review Viewer"
+          login: "EVAL: 'srw%s' % datetime.now().strftime('%H%M%S%f')"
+          groups_id:
+            - [
+                6,
+                0,
+                [
+                  "REF: base.group_user",
+                  "REF: ssi_strategic_management.strategy_review_viewer_group",
+                ],
+              ]
+      - step: "Viewer creates an action with the default line"
+        action: "create"
+        model: "strategy_review.action"
+        as_user: "viewer"
+        context:
+          default_line_id: "REC: line_a.id"
+        expect_error:
+          type: "AccessError"
+        values:
+          action_type: "other"
+          description: "Action of a viewer"
+
+  - name: "Comment of a line is written inline while the review is a draft"
+    steps:
+      - step: "Create objective a"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective_a"
+        as_user: "validator"
+        values:
+          title: "Test objective title a"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept_a.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create review"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review"
+        as_user: "validator"
+        values:
+          title: "Test review title"
+          plan_id: "REC: plan.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "Take the snapshot"
+        action: "call"
+        target: "review"
+        method: "action_take_snapshot"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Find the line of objective a"
+        action: "search"
+        model: "strategy_review.line"
+        domain:
+          - ["review_id", "=", "REC: review.id"]
+          - ["objective_id", "=", "REC: objective_a.id"]
+        save_as: "line_a"
+        expect_count: 1
+      - step: "Write the comment and the corrective action of the line"
+        action: "write"
+        target: "line_a"
+        as_user: "validator"
+        values:
+          comment: "Inline comment"
+          corrective_action: "Inline corrective action"
+      - step: "Both texts are kept"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          comment:
+            type: "value"
+            expected: "Inline comment"
+          corrective_action:
+            type: "value"
+            expected: "Inline corrective action"

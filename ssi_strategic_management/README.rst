@@ -137,6 +137,7 @@ Review
 * `Reset Review Document Number <docs/strategy_review/13-reset-number.html>`_
 * `Restart Review Approval Process <docs/strategy_review/14-restart-approval.html>`_
 * `Reload Review Policy Template <docs/strategy_review/15-reload-policy-template.html>`_
+* `Open Corrective Actions of a Review Line <docs/strategy_review/16-open-corrective-actions.html>`_
 
 
 Installation

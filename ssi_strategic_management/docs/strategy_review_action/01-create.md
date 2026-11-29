@@ -39,7 +39,9 @@
 - A new Strategy Review Corrective Action record is created in **Open** state and is
   listed on the **Corrective Actions** list.
 - The **Review** column shows the review of the selected line.
-- The action is listed on the **Snapshot** tab of the review, in the form of the line.
+- The action is counted in the **Actions** column of its line on the **Snapshot** tab of
+  the review, and the **Corrective Actions** button of that line lists it (see
+  `strategy_review/16-open-corrective-actions`).
 - The action only records the decision. The target, the KPI or the initiative is not
   changed by it.
 - After the review is done, open the action and set **State** to **Done** to close it.

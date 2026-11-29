@@ -143,6 +143,10 @@ class TestUiStrategyReview(HttpSavepointCase):
         # policy allows.
         cls.review_cancel = cls._create_review("TRV-CANCEL")
 
+        # Pre-Condition 16-open-corrective-actions.md: Draft with a
+        # snapshot whose KPI line has no corrective action yet.
+        cls.review_open_actions = cls._create_review("TRV-OPENACT")
+
     @classmethod
     def _create_review(cls, token):
         """Create one Draft review with a snapshot, dedicated to one tour.
@@ -239,5 +243,16 @@ class TestUiStrategyReview(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_strategic_management_strategy_review_cancel",
+            login="admin",
+        )
+
+    def test_open_corrective_actions(self):
+        """Run the open corrective actions tour for ``strategy_review``.
+
+        IK: docs/strategy_review/16-open-corrective-actions.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_strategic_management_strategy_review_open_corrective_actions",
             login="admin",
         )

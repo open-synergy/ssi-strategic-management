@@ -105,6 +105,13 @@ class StrategyReviewLine(models.Model):
         help="Corrective actions that follow from this line, each with "
         "a type, a subject and a state.",
     )
+    action_count = fields.Integer(
+        string="Actions",
+        compute="_compute_action_count",
+        store=False,
+        compute_sudo=True,
+        help="Number of corrective actions that follow from this line.",
+    )
 
     @api.depends(
         "line_type",
@@ -127,3 +134,41 @@ class StrategyReviewLine(models.Model):
             if record.line_type:
                 result = "%s: %s" % (labels[record.line_type], subject or "")
             record.name = result
+
+    @api.depends("action_ids")
+    def _compute_action_count(self):
+        """Count the corrective actions of the line."""
+        for record in self:
+            result = len(record.action_ids)
+            record.action_count = result
+
+    def action_open_corrective_actions(self):
+        """Open the corrective actions of this line.
+
+        The window action of the Corrective Actions menu is read and
+        narrowed to this line. The default values of its context tie
+        every action created from there to the line and to the
+        objective, KPI or initiative that the line reviews.
+
+        :return: window action dictionary that lists the actions of
+            the line in the current window, so that the breadcrumb
+            leads back to the review
+        :rtype: dict
+        """
+        self.ensure_one()
+        action = self.env["ir.actions.act_window"]._for_xml_id(
+            "ssi_strategic_management.strategy_review_corrective_action_action"
+        )
+        action.update(
+            {
+                "domain": [("line_id", "=", self.id)],
+                "context": {
+                    "default_line_id": self.id,
+                    "default_objective_id": self.objective_id.id,
+                    "default_kpi_id": self.kpi_id.id,
+                    "default_initiative_id": self.initiative_id.id,
+                },
+                "target": "current",
+            }
+        )
+        return action

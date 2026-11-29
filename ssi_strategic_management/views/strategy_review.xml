@@ -110,6 +110,13 @@
                             <field name="health" readonly="1" />
                             <field name="comment" />
                             <field name="corrective_action" />
+                            <field name="action_count" readonly="1" />
+                            <button
+                                    name="action_open_corrective_actions"
+                                    type="object"
+                                    icon="fa-list-ul"
+                                    string="Corrective Actions"
+                                />
                         </tree>
                         <form>
                             <group name="line_form_1" colspan="4" col="2">
