@@ -107,6 +107,15 @@
                         <field name="kpi_ids" widget="many2many_tags" />
                     </group>
                 </page>
+                <page name="capability" string="Capabilities">
+                    <field name="capability_ids" colspan="4" nolabel="1">
+                        <tree>
+                            <field name="code" />
+                            <field name="name" />
+                            <field name="department_id" />
+                        </tree>
+                    </field>
+                </page>
                 <page name="progress" string="Progress">
                     <group name="progress_1" colspan="4" col="2">
                         <field name="progress_method" />

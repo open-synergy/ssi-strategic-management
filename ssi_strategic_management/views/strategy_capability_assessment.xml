@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="strategy_capability_assessment_view_search" model="ir.ui.view">
+    <field name="name">strategy_capability.assessment - search</field>
+    <field name="model">strategy_capability.assessment</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="capability_id" />
+            <field name="plan_id" />
+            <field name="level" />
+            <group name="group_by" string="Group By">
+                <filter
+                        name="grp_capability_id"
+                        string="Capability"
+                        context="{'group_by':'capability_id'}"
+                    />
+                <filter
+                        name="grp_plan_id"
+                        string="Plan"
+                        context="{'group_by':'plan_id'}"
+                    />
+                <filter
+                        name="grp_level"
+                        string="Level"
+                        context="{'group_by':'level'}"
+                    />
+            </group>
+        </search>
+    </field>
+</record>
+
+<record id="strategy_capability_assessment_view_tree" model="ir.ui.view">
+    <field name="name">strategy_capability.assessment - tree</field>
+    <field name="model">strategy_capability.assessment</field>
+    <field name="arch" type="xml">
+        <tree>
+            <field name="capability_id" />
+            <field name="plan_id" />
+            <field name="date" />
+            <field name="level" />
+            <field name="evidence_level_id" />
+        </tree>
+    </field>
+</record>
+
+<record id="strategy_capability_assessment_view_form" model="ir.ui.view">
+    <field name="name">strategy_capability.assessment - form</field>
+    <field name="model">strategy_capability.assessment</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group name="assessment_group_1" colspan="4" col="2">
+                    <field name="capability_id" />
+                    <field name="plan_id" />
+                    <field name="date" />
+                    <field name="level" />
+                    <field name="evidence" />
+                    <field name="evidence_level_id" />
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<record id="strategy_capability_assessment_action" model="ir.actions.act_window">
+    <field name="name">Capability Assessments</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">strategy_capability.assessment</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="strategy_capability_assessment_menu"
+        name="Capability Assessments"
+        parent="menu_strategic_management_monitoring"
+        action="strategy_capability_assessment_action"
+        groups="strategy_plan_viewer_group"
+        sequence="20"
+    />
+</odoo>

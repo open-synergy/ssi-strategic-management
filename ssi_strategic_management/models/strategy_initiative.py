@@ -123,6 +123,16 @@ class StrategyInitiative(models.Model):
         states={"draft": [("readonly", False)]},
         help="Objectives of the plan that this initiative is meant to move.",
     )
+    capability_ids = fields.Many2many(
+        string="Capabilities",
+        comodel_name="strategy_capability",
+        relation="rel_strategy_capability_2_initiative",
+        column1="initiative_id",
+        column2="capability_id",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="Capabilities of the organization that this initiative " "builds.",
+    )
     kpi_ids = fields.Many2many(
         string="KPIs",
         comodel_name="strategy_kpi",

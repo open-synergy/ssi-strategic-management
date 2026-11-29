@@ -242,6 +242,15 @@
                         </form>
                     </field>
                 </page>
+                <page name="capability" string="Capabilities">
+                    <field name="capability_ids" colspan="4" nolabel="1">
+                        <tree>
+                            <field name="code" />
+                            <field name="name" />
+                            <field name="department_id" />
+                        </tree>
+                    </field>
+                </page>
                 <page name="influence" string="Influences">
                     <field name="influence_ids" colspan="4" nolabel="1">
                         <tree>

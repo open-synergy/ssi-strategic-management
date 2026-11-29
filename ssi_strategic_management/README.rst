@@ -37,6 +37,9 @@ and scores of the KPIs, the progress and health of the initiatives and the
 score of the plan, reviewers add comments and corrective actions, and the
 review goes through an approval workflow. Finishing a review locks the
 measurements recorded inside its period, and cancelling it unlocks them again.
+Capabilities of the organization are kept as master data, linked both ways to
+the objectives and initiatives that rely on them or build them, and assessed
+per plan on a 0 to 4 proof rubric with evidence and an evidence level.
 
 
 Work Instruction
@@ -66,6 +69,16 @@ Evidence Level
 --------------
 
 * `Create Evidence Level <docs/strategy_evidence_level/01-create.html>`_
+
+Capability
+----------
+
+* `Create Capability <docs/strategy_capability/01-create.html>`_
+
+Capability Assessment
+---------------------
+
+* `Create Capability Assessment <docs/strategy_capability_assessment/01-create.html>`_
 
 Plan
 ----

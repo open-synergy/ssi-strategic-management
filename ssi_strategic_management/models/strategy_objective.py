@@ -171,6 +171,14 @@ class StrategyObjective(models.Model):
         help="Objectives that are influenced by this objective (cause and "
         "effect links of the strategy map).",
     )
+    capability_ids = fields.Many2many(
+        string="Capabilities",
+        comodel_name="strategy_capability",
+        relation="rel_strategy_capability_2_objective",
+        column1="objective_id",
+        column2="capability_id",
+        help="Capabilities of the organization that this objective " "relies on.",
+    )
     kpi_ids = fields.One2many(
         string="KPIs",
         comodel_name="strategy_kpi",
