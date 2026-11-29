@@ -83,6 +83,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__action_count
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__action_ids
 msgid "Actions"
 msgstr ""
@@ -683,6 +684,7 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.actions.act_window,name:ssi_strategic_management.strategy_review_corrective_action_action
 #: model:ir.ui.menu,name:ssi_strategic_management.strategy_review_corrective_action_menu
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_view_form
 msgid "Corrective Actions"
 msgstr ""
 
@@ -2197,6 +2199,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_needaction_counter
 msgid "Number of Actions"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__action_count
+msgid "Number of corrective actions that follow from this line."
 msgstr ""
 
 #. module: ssi_strategic_management
