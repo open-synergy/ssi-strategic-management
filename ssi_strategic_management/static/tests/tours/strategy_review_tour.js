@@ -187,8 +187,9 @@ odoo.define("ssi_strategic_management.strategy_review_tour", function (require) 
                     },
                 },
 
-                // Flow 7 (comment and corrective action) is explicitly
-                // optional and is skipped.
+                // Flow 7 (comment and corrective action; structured actions are
+                // covered by docs/strategy_review/16-open-corrective-actions.md)
+                // is explicitly optional and is skipped.
 
                 // Post-Condition -- a new record is created in Draft status.
                 {
@@ -329,6 +330,104 @@ odoo.define("ssi_strategic_management.strategy_review_tour", function (require) 
                 trigger:
                     ".o_statusbar_status .o_arrow_button[data-value='cancel'].btn-primary",
                 extra_trigger: "body:not(:has(.modal))",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+        ])
+    );
+
+    // IK: docs/strategy_review/16-open-corrective-actions.md
+    tour.register(
+        "ssi_strategic_management_strategy_review_open_corrective_actions",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(openReviewList(), openReviewBySummary("TRV-OPENACT"), [
+            // Flow 3 -- Open the Snapshot tab.
+            {
+                content: "Open the Snapshot tab",
+                trigger: ".o_notebook .nav-link:contains(Snapshot)",
+                extra_trigger: ".o_form_view",
+            },
+
+            // Flow 4 -- On the line, click the Corrective Actions button.
+            {
+                content: "Click the Corrective Actions button of the KPI line",
+                trigger:
+                    ".o_field_widget[name='line_ids'] .o_data_row:contains(Tour Review KPI) button[name='action_open_corrective_actions']",
+            },
+            {
+                // Gate: wait until the TARGET action is mounted.
+                content: "Corrective Actions list of the line is displayed",
+                trigger:
+                    ".o_control_panel .breadcrumb-item.active:contains(Corrective Actions)",
+                extra_trigger: ".o_list_view",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+
+            // Flow 5 -- Click the New button. (14.0: "Create") The list is
+            // editable, so an editable row is added instead of a form.
+            {
+                content: "Click New",
+                trigger: ".o_list_button_add",
+                extra_trigger: ".o_list_view",
+            },
+            {
+                content: "An editable row is added to the list",
+                trigger: ".o_list_view .o_selected_row",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+
+            // Flow 6 -- Fill in Type and Description; the Review Line comes
+            // from the context of the button.
+            {
+                content: "Select the Type",
+                trigger: ".o_selected_row select.o_field_widget[name='action_type']",
+                run: "text Other",
+            },
+            {
+                content: "Fill in the Description",
+                trigger: ".o_selected_row .o_field_widget[name='description']",
+                run: "text Tour open action description",
+            },
+
+            // Flow 7 -- Click Save.
+            {
+                content: "Save the row",
+                trigger: ".o_list_button_save",
+            },
+            {
+                content: "The new action is listed",
+                trigger:
+                    ".o_list_view .o_data_row:not(.o_selected_row) .o_data_cell:contains(Tour open action description)",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+
+            // Flow 8 -- Click the name of the review in the breadcrumb.
+            {
+                content: "Go back to the review through the breadcrumb",
+                trigger: ".o_control_panel .breadcrumb-item:not(.active):last",
+            },
+            {
+                content: "Open the Snapshot tab again",
+                trigger: ".o_notebook .nav-link:contains(Snapshot)",
+                extra_trigger: ".o_form_view",
+            },
+
+            // Post-Condition -- the Actions column of the line counts one
+            // action. The count cannot be 1 before the action was saved.
+            {
+                content: "The Actions column of the KPI line shows 1",
+                trigger:
+                    ".o_field_widget[name='line_ids'] .o_data_row:contains(Tour Review KPI) td[data-name='action_count']:contains(1)",
                 run: function () {
                     // Assertion only.
                 },
