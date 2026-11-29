@@ -63,6 +63,34 @@ class StrategyMeasure(models.Model):
             "Leading = predicts a future outcome."
         ),
     )
+    measure_class = fields.Selection(
+        string="Measure Class",
+        selection=[
+            ("strategic_outcome", "Strategic Outcome"),
+            ("process_quality", "Process Quality"),
+            ("readiness", "Readiness / Implementation"),
+            ("guardrail", "Guardrail"),
+        ],
+        required=True,
+        default="strategic_outcome",
+        help="Class of the measure: Strategic Outcome = a result of the "
+        "strategy, Process Quality = quality of a process, Readiness / "
+        "Implementation = readiness or progress of an implementation, "
+        "Guardrail = a safety limit that must not be crossed. Separate "
+        "from the indicator type.",
+    )
+    measure_state = fields.Selection(
+        string="Measure State",
+        selection=[
+            ("draft", "Draft"),
+            ("hold", "On Hold"),
+            ("active", "Active"),
+        ],
+        required=True,
+        default="active",
+        help="Only an active measure can be used by a KPI in the "
+        "scorecard. A draft or on hold measure is still being defined.",
+    )
     aggregation = fields.Selection(
         string="Aggregation",
         selection=[
@@ -421,3 +449,40 @@ Solution: Change minimum or maximum score
         if result and self["%s_function" % prefix] != "count":
             result = bool(self["%s_field_id" % prefix])
         return result
+
+    @api.constrains("measure_state")
+    def _check_measure_state_scorecard(self):
+        """Reject deactivating a measure used by a scorecard KPI.
+
+        :raises ValidationError: when the condition method returns False
+        """
+        for measure in self.sudo():
+            if not measure._check_measure_state_scorecard_condition():
+                error_message = """
+Context: Create or update strategy measure
+Database ID: %s
+Problem: The measure is used by a KPI in the scorecard, so it must stay active.
+Solution: Take the KPIs out of the scorecard before changing the measure state
+""" % (
+                    measure.id,
+                )
+                raise ValidationError(_(error_message))
+
+    def _check_measure_state_scorecard_condition(self):
+        """Tell whether the measure state agrees with its KPIs.
+
+        Extension point: override to relax or tighten the rule.
+
+        :return: False only for a measure that is not active while a KPI
+            in the scorecard uses it
+        """
+        self.ensure_one()
+        if self.measure_state == "active":
+            return True
+        kpi_count = self.env["strategy_kpi"].search_count(
+            [
+                ("measure_id", "=", self.id),
+                ("in_scorecard", "=", True),
+            ]
+        )
+        return not kpi_count

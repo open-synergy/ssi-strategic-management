@@ -609,4 +609,100 @@ odoo.define("ssi_strategic_management.strategy_objective_tour", function (requir
             pressAndConfirm("action_restart", "Restart", "draft", "Draft")
         )
     );
+
+    // IK: docs/strategy_objective/16-browse-objective-tree.md
+    tour.register(
+        "ssi_strategic_management_strategy_objective_browse_objective_tree",
+        {
+            test: true,
+            url: "/web",
+        },
+        [
+            // Flow 1 -- Open the Strategic Management > Reporting >
+            // Objective Tree menu.
+            tour.stepUtils.showAppsMenuItem(),
+            {
+                content: "Open the Strategic Management app",
+                trigger:
+                    '.o_app[data-menu-xmlid="ssi_strategic_management.menu_strategic_management_root"]',
+            },
+            {
+                content: "Open the Reporting menu",
+                trigger:
+                    '.o_menu_sections [data-menu-xmlid="ssi_strategic_management.menu_strategic_management_reporting"]',
+            },
+            {
+                content: "Open the Objective Tree menu",
+                trigger:
+                    '.o_menu_sections [data-menu-xmlid="ssi_strategic_management.strategy_objective_tree_menu"]',
+            },
+            {
+                // Gate: the TARGET action is mounted and the root row of
+                // the fixture objective is listed.
+                content: "Objective Tree lists the root objective",
+                trigger: ".o_hierarchy_row:contains(Tour Objective Dept Tree)",
+                extra_trigger:
+                    ".o_control_panel .breadcrumb-item.active:contains(Objective Tree)",
+                run: function () {
+                    // Assertion only; do not trigger the default click action.
+                },
+            },
+
+            // Flow 2 -- Click the expand icon of the objective.
+            {
+                content: "Expand the objective",
+                trigger:
+                    ".o_hierarchy_row:contains(Tour Objective Dept Tree) .o_hierarchy_toggle",
+            },
+            {
+                content: "The outcome row is shown under the objective",
+                trigger:
+                    ".o_hierarchy_level_row[data-res-model='strategy_outcome']:contains(Tour Tree Outcome)",
+                run: function () {
+                    // Assertion only; do not trigger the default click action.
+                },
+            },
+            {
+                content: "The KPI without outcome is shown under the objective",
+                trigger:
+                    ".o_hierarchy_level_row[data-res-model='strategy_kpi']:contains(Tour Tree Loose KPI)",
+                run: function () {
+                    // Assertion only; do not trigger the default click action.
+                },
+            },
+
+            // Flow 3 -- Click the expand icon of the outcome.
+            {
+                content: "Expand the outcome",
+                trigger:
+                    ".o_hierarchy_level_row[data-res-model='strategy_outcome']:contains(Tour Tree Outcome) .o_hierarchy_toggle",
+            },
+            {
+                content: "The KPI row is shown under the outcome",
+                trigger:
+                    ".o_hierarchy_level_row[data-res-model='strategy_kpi']:contains(Tour Tree Linked KPI)",
+                run: function () {
+                    // Assertion only; do not trigger the default click action.
+                },
+            },
+
+            // Flow 4 -- Click a KPI row. The form of the KPI opens.
+            {
+                content: "Click the KPI row",
+                trigger:
+                    ".o_hierarchy_level_row[data-res-model='strategy_kpi']:contains(Tour Tree Linked KPI)",
+            },
+
+            // Post-Condition -- the form of the clicked KPI is displayed.
+            {
+                content: "The KPI form is displayed",
+                trigger:
+                    ".o_control_panel .breadcrumb-item.active:contains(Tour Tree Linked KPI)",
+                extra_trigger: ".o_form_view",
+                run: function () {
+                    // Assertion only; do not trigger the default click action.
+                },
+            },
+        ]
+    );
 });

@@ -18,7 +18,14 @@ to departments and, when the plan type allows it, to employees, from a
 parent objective down to its children. Each objective is measured by KPIs
 (including OKR key results) that have targets per period and
 measurements, and every target and KPI is scored according to the score
-method of the KPI. Measurements are recorded manually or computed
+method of the KPI. Between an objective and its KPIs sits the outcome
+layer: an objective is broken down into short term or sustained outcomes,
+a KPI can be tied to an outcome of its objective and is marked as an output
+or an outcome KPI. Measures of the library have a class (strategic outcome,
+process quality, readiness or guardrail) and a state (draft, on hold or
+active), and only the KPIs that are in the scorecard, with an active
+measure, count in the score of the objective and of the plan. The
+objective tree shows the objectives with their outcomes and KPIs. Measurements are recorded manually or computed
 automatically: by an aggregate over Odoo data configured without code (with
 an optional ratio), by Python code, or by rolling up child KPIs. They can be
 computed on demand with the Compute button or on a schedule, and an
@@ -54,6 +61,11 @@ Measure
 -------
 
 * `Create Measure <docs/strategy_measure/01-create.html>`_
+
+Outcome
+-------
+
+* `Create Strategy Outcome <docs/strategy_outcome/01-create.html>`_
 
 Score Category
 --------------
@@ -106,6 +118,7 @@ Objective
 * `Restart Objective <docs/strategy_objective/12-restart.html>`_
 * `Reset Objective Document Number <docs/strategy_objective/13-reset-number.html>`_
 * `Reload Objective Policy Template <docs/strategy_objective/15-reload-policy-template.html>`_
+* `Browse Objective Tree <docs/strategy_objective/16-browse-objective-tree.html>`_
 
 Initiative
 ----------

@@ -131,6 +131,30 @@ class TestUiStrategyObjective(HttpSavepointCase):
         # cancel policy allows.
         cls.objective_cancel = cls._create_objective("Cancel")
 
+        # Pre-Condition 16-browse-objective-tree.md: an objective with an
+        # outcome, a KPI tied to the outcome and a KPI without outcome.
+        cls.objective_tree = cls._create_objective("Tree")
+        outcome = cls.env["strategy_outcome"].create(
+            {"name": "Tour Tree Outcome", "objective_id": cls.objective_tree.id}
+        )
+        cls.env["strategy_kpi"].create(
+            {
+                "objective_id": cls.objective_tree.id,
+                "outcome_id": outcome.id,
+                "measure_id": cls.measure.id,
+                "name": "Tour Tree Linked KPI",
+                "weight": 0.0,
+            }
+        )
+        cls.env["strategy_kpi"].create(
+            {
+                "objective_id": cls.objective_tree.id,
+                "measure_id": cls.measure.id,
+                "name": "Tour Tree Loose KPI",
+                "weight": 0.0,
+            }
+        )
+
         # Pre-Condition 12-restart.md: Cancelled.
         cls.objective_restart = cls._create_objective("Reopen")
         cls._run_transition(cls.objective_restart, "action_cancel")
@@ -251,5 +275,16 @@ class TestUiStrategyObjective(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_strategic_management_strategy_objective_restart",
+            login="admin",
+        )
+
+    def test_browse_objective_tree(self):
+        """Run the browse tree tour for ``strategy_objective``.
+
+        IK: docs/strategy_objective/16-browse-objective-tree.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_strategic_management_strategy_objective_browse_objective_tree",
             login="admin",
         )

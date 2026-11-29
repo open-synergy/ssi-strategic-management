@@ -27,6 +27,8 @@
                 <field name="polarity" />
                 <field name="frequency" />
                 <field name="indicator_type" />
+                <field name="measure_class" />
+                <field name="measure_state" />
                 <field name="aggregation" />
                 <field name="realization_method" />
             </xpath>
@@ -48,6 +50,8 @@
                         <field name="polarity" />
                         <field name="frequency" />
                         <field name="indicator_type" />
+                        <field name="measure_class" />
+                        <field name="measure_state" />
                         <field name="aggregation" />
                     </group>
                 </page>

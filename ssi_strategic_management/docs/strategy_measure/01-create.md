@@ -20,9 +20,13 @@
    - **Name** _(required)_: Enter the name of the measure (e.g. "Net Profit Margin").
    - **Code** _(required)_: Enter a unique code identifying this record, or enter **/**
      to assign it later using **Generate Code**.
-   - On the **Indicator** tab, **Polarity**, **Frequency**, **Indicator Type** and
-     **Aggregation** are automatically defaulted. Change them if the measure needs a
-     different behaviour.
+   - On the **Indicator** tab, **Polarity**, **Frequency**, **Indicator Type**,
+     **Measure Class** and **Aggregation** are automatically defaulted, and **Measure
+     State** is defaulted to **Active**. Change them if the measure needs a different
+     behaviour: **Measure Class** is **Strategic Outcome**, **Process Quality**,
+     **Readiness / Implementation** or **Guardrail**; **Measure State** is **Draft**,
+     **On Hold** or **Active**. Only an **Active** measure can be used by a KPI that is
+     in the scorecard.
    - On the **Scoring** tab, **Minimum Score** and **Maximum Score** are automatically
      defaulted to **0** and **120**. The score range lines of the measure are optional
      and can be completed later.

@@ -11,6 +11,12 @@
             <field name="name" />
             <field name="objective_id" />
             <field name="measure_id" />
+            <field name="outcome_id" />
+            <filter
+                    name="dom_scorecard"
+                    string="In Scorecard"
+                    domain="[('in_scorecard', '=', True)]"
+                />
             <filter
                     name="dom_key_result"
                     string="Key Results"
@@ -39,6 +45,9 @@
         <tree create="0">
             <field name="objective_id" />
             <field name="name" />
+            <field name="outcome_id" />
+            <field name="result_level" />
+            <field name="in_scorecard" />
             <field name="measure_id" />
             <field name="weight" />
             <field name="target" />
@@ -58,6 +67,9 @@
             <field name="objective_id" readonly="1" />
             <field name="measure_id" />
             <field name="name" />
+            <field name="outcome_id" />
+            <field name="result_level" />
+            <field name="in_scorecard" />
             <field name="weight" />
             <field name="baseline" />
             <field name="target" />

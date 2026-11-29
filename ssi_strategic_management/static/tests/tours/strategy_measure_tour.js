@@ -72,6 +72,24 @@ odoo.define("ssi_strategic_management.strategy_measure_tour", function (require)
                 trigger: ".o_field_widget[name='code']",
                 run: "text /",
             },
+            {
+                content: "Open the Indicator tab",
+                trigger: ".o_notebook .nav-link:contains(Indicator)",
+            },
+            {
+                content: "Measure Class is shown with its default",
+                trigger: ".o_field_widget[name='measure_class']",
+                run: function () {
+                    // Assertion only; do not trigger the default click action.
+                },
+            },
+            {
+                content: "Measure State is shown with its default",
+                trigger: ".o_field_widget[name='measure_state']",
+                run: function () {
+                    // Assertion only; do not trigger the default click action.
+                },
+            },
 
             // ── Flow 4 — Click Generate Code in the header to assign a
             // code from the configured sequence.template.
