@@ -62,6 +62,11 @@ Plan Type
 
 * `Create Plan Type <docs/strategy_plan_type/01-create.html>`_
 
+Evidence Level
+--------------
+
+* `Create Evidence Level <docs/strategy_evidence_level/01-create.html>`_
+
 Plan
 ----
 

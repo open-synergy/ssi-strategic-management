@@ -64,6 +64,12 @@ class StrategyInitiativeMilestone(models.Model):
         string="Evidence",
         help="Evidence that the milestone has been completed.",
     )
+    evidence_level_id = fields.Many2one(
+        string="Evidence Level",
+        comodel_name="strategy_evidence_level",
+        ondelete="restrict",
+        help="Level of the evidence that the milestone has been completed.",
+    )
 
     @api.depends("is_done")
     def _compute_date_done(self):

@@ -5,6 +5,8 @@
 from . import (  # noqa: F401
     test_strategy_perspective,
     test_strategy_measure,
+    test_strategy_evidence_level,
+    test_strategy_evidence_level_restrict,
     test_strategy_score_category,
     test_strategy_plan_type,
     test_strategy_plan,
@@ -20,6 +22,7 @@ from . import (  # noqa: F401
     test_strategy_title,
     test_ui_strategy_perspective,
     test_ui_strategy_measure,
+    test_ui_strategy_evidence_level,
     test_ui_strategy_score_category,
     test_ui_strategy_plan_type,
     test_ui_strategy_plan,

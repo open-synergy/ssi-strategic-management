@@ -99,6 +99,12 @@ class StrategyKpiMeasurement(models.Model):
         string="Note",
         help="Remark about the measurement.",
     )
+    evidence_level_id = fields.Many2one(
+        string="Evidence Level",
+        comodel_name="strategy_evidence_level",
+        ondelete="restrict",
+        help="Level of evidence behind the measured value.",
+    )
 
     @api.depends("mode", "manual_value", "automatic_value", "override_automatic")
     def _compute_value(self):
