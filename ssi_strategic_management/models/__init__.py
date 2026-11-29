@@ -12,6 +12,7 @@ from . import (  # noqa: F401
     strategy_plan_type,
     strategy_plan,
     strategy_objective,
+    strategy_objective_influence,
     strategy_kpi,
     strategy_kpi_score_range,
     strategy_kpi_target,
@@ -22,4 +23,5 @@ from . import (  # noqa: F401
     strategy_capability_assessment,
     strategy_review,
     strategy_review_line,
+    strategy_review_action,
 )

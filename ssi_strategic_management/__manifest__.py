@@ -88,6 +88,7 @@
         "views/strategy_initiative.xml",
         "views/strategy_plan.xml",
         "views/strategy_review.xml",
+        "views/strategy_review_action.xml",
         "views/assets.xml",
     ],
 }

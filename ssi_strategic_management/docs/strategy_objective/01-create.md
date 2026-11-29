@@ -40,7 +40,13 @@
    - **Parent Objective**: Select the objective that this objective is cascaded from.
    - **Contribute to Parent** and **Contribution Weight (%)**: Adjust how this objective
      contributes to its parent.
-   - On the **Influences** tab, add the objectives that this objective influences.
+   - On the **Influences** tab, click **Add a line** and fill in the line:
+     - **Target Objective** _(required)_: Select the objective of the same plan that
+       this objective influences. Selecting the objective itself, an objective of
+       another plan, or a target that already has a line is rejected.
+     - **Status** _(required)_: Keep **Hypothesis** or select **Candidate**, **Proven**
+       or **Rejected**.
+     - **Evidence**: Type the evidence that supports or refutes the link.
 5. Click **Save**.
 
 ## Post-Condition
@@ -53,3 +59,6 @@
 - The objective is listed on the **Objectives** tab of its plan.
 - When a **Parent Objective** is selected, the objective is listed on the **Child
   Objectives** tab of the parent objective.
+- Every line on the **Influences** tab is saved as a link from this objective to the
+  target objective, with its status and evidence. The target objective lists the link on
+  its **Influenced By** list.

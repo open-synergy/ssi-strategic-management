@@ -162,14 +162,20 @@ class StrategyObjective(models.Model):
         "The weights of the contributing children of one parent must add "
         "up to 100%.",
     )
-    influence_ids = fields.Many2many(
+    influence_ids = fields.One2many(
         string="Influences",
-        comodel_name="strategy_objective",
-        relation="rel_strategy_objective_2_influence",
-        column1="objective_id",
-        column2="influenced_objective_id",
-        help="Objectives that are influenced by this objective (cause and "
-        "effect links of the strategy map).",
+        comodel_name="strategy_objective.influence",
+        inverse_name="source_objective_id",
+        help="Cause and effect links from this objective to the "
+        "objectives that it influences, with their status and evidence.",
+    )
+    influenced_by_ids = fields.One2many(
+        string="Influenced By",
+        comodel_name="strategy_objective.influence",
+        inverse_name="target_objective_id",
+        readonly=True,
+        help="Cause and effect links from the objectives that influence "
+        "this objective.",
     )
     capability_ids = fields.Many2many(
         string="Capabilities",

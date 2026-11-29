@@ -125,6 +125,26 @@
                                 <field name="comment" />
                                 <field name="corrective_action" />
                             </group>
+                            <field name="action_ids" colspan="4" nolabel="1">
+                                <tree>
+                                    <field name="action_type" />
+                                    <field name="objective_id" />
+                                    <field name="kpi_id" />
+                                    <field name="initiative_id" />
+                                    <field name="description" />
+                                    <field name="state" />
+                                </tree>
+                                <form>
+                                    <group name="action_form_1" colspan="4" col="2">
+                                        <field name="action_type" />
+                                        <field name="objective_id" />
+                                        <field name="kpi_id" />
+                                        <field name="initiative_id" />
+                                        <field name="description" />
+                                        <field name="state" />
+                                    </group>
+                                </form>
+                            </field>
                         </form>
                     </field>
                 </page>

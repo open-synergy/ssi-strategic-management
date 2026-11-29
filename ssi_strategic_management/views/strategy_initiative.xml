@@ -105,6 +105,8 @@
                     <group name="scope_1" colspan="4" col="2">
                         <field name="objective_ids" widget="many2many_tags" />
                         <field name="kpi_ids" widget="many2many_tags" />
+                        <field name="contribution_status" />
+                        <field name="contribution_evidence" />
                     </group>
                 </page>
                 <page name="capability" string="Capabilities">

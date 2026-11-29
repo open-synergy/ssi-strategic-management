@@ -801,3 +801,41 @@ scenarios:
           health_red_threshold:
             type: "value"
             expected: 25.0
+
+  - name: "Initiative contribution status defaults to hypothesis"
+    steps:
+      - step: "Create initiative"
+        action: "create"
+        model: "strategy_initiative"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test initiative title"
+          plan_id: "REC: plan_open.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Contribution status starts as a hypothesis"
+        action: "assert"
+        target: "init"
+        asserts:
+          contribution_status:
+            type: "value"
+            expected: "hypothesis"
+      - step: "Record the first evidence"
+        action: "write"
+        target: "init"
+        as_user: "validator"
+        values:
+          contribution_status: "candidate"
+          contribution_evidence: "First quarter results"
+      - step: "Contribution status and evidence are kept"
+        action: "assert"
+        target: "init"
+        asserts:
+          contribution_status:
+            type: "value"
+            expected: "candidate"
+          contribution_evidence:
+            type: "value"
+            expected: "First quarter results"

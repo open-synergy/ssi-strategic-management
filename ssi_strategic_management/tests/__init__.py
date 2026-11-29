@@ -21,6 +21,7 @@ from . import (  # noqa: F401
     test_strategy_initiative,
     test_strategy_review,
     test_strategy_title,
+    test_strategy_objective_influence_migration,
     test_ui_strategy_perspective,
     test_ui_strategy_measure,
     test_ui_strategy_evidence_level,
@@ -32,4 +33,5 @@ from . import (  # noqa: F401
     test_ui_strategy_objective,
     test_ui_strategy_initiative,
     test_ui_strategy_review,
+    test_ui_strategy_review_action,
 )

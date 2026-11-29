@@ -2,7 +2,7 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class StrategyReviewLine(models.Model):
@@ -19,6 +19,14 @@ class StrategyReviewLine(models.Model):
     _description = "Strategy Review - Line"
     _order = "review_id, id"
 
+    name = fields.Char(
+        string="Name",
+        compute="_compute_name",
+        store=True,
+        compute_sudo=True,
+        help="Name of the line, built from its type and the objective, "
+        "KPI or initiative it reviews.",
+    )
     review_id = fields.Many2one(
         string="Review",
         comodel_name="strategy_review",
@@ -90,3 +98,32 @@ class StrategyReviewLine(models.Model):
         "can be written while the review is a draft or waiting for "
         "approval.",
     )
+    action_ids = fields.One2many(
+        string="Actions",
+        comodel_name="strategy_review.action",
+        inverse_name="line_id",
+        help="Corrective actions that follow from this line, each with "
+        "a type, a subject and a state.",
+    )
+
+    @api.depends(
+        "line_type",
+        "objective_id.display_name",
+        "kpi_id.name",
+        "initiative_id.display_name",
+    )
+    def _compute_name(self):
+        """Build the name of the line from its type and its subject."""
+        labels = dict(self._fields["line_type"].selection)
+        for record in self:
+            result = "/"
+            subject = ""
+            if record.line_type == "objective":
+                subject = record.objective_id.display_name
+            elif record.line_type == "kpi":
+                subject = record.kpi_id.name
+            elif record.line_type == "initiative":
+                subject = record.initiative_id.display_name
+            if record.line_type:
+                result = "%s: %s" % (labels[record.line_type], subject or "")
+            record.name = result

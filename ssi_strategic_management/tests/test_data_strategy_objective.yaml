@@ -720,16 +720,42 @@ scenarios:
           plan_id: "REC: plan_dept.id"
           department_id: "REC: dept_a.id"
           perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
-          influence_ids: [[6, 0, ["REC: target.id"]]]
       - step: "Source influences target"
+        action: "create"
+        model: "strategy_objective.influence"
+        save_as: "influence"
+        as_user: "validator"
+        values:
+          source_objective_id: "REC: source.id"
+          target_objective_id: "REC: target.id"
+      - step: "Influence targets the objective with the default status"
+        action: "assert"
+        target: "influence"
+        asserts:
+          target_objective_id:
+            type: "m2o"
+            expected: "REC: target"
+          status:
+            type: "value"
+            expected: "hypothesis"
+      - step: "Source lists the influence line"
         action: "assert"
         target: "source"
         asserts:
           influence_ids:
-            type: "m2m"
+            type: "o2m"
             check: "exact"
             expected_records:
-              - "REC: target"
+              - "REC: influence"
+      - step: "Target lists the influence it undergoes"
+        action: "assert"
+        target: "target"
+        asserts:
+          influenced_by_ids:
+            type: "o2m"
+            check: "exact"
+            expected_records:
+              - "REC: influence"
 
   - name: "Parent objective may belong to an ancestor plan"
     steps:
@@ -917,3 +943,157 @@ scenarios:
           department_id: "REC: dept_a.id"
           perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
           parent_id: "REC: parent.id"
+
+  - name: "Influence status and evidence can be updated"
+    steps:
+      - step: "Create influenced objective"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "target"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan_dept.id"
+          department_id: "REC: dept_a.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create influencing objective"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "source"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan_dept.id"
+          department_id: "REC: dept_a.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create the influence"
+        action: "create"
+        model: "strategy_objective.influence"
+        save_as: "influence"
+        as_user: "validator"
+        values:
+          source_objective_id: "REC: source.id"
+          target_objective_id: "REC: target.id"
+      - step: "Influence starts as a hypothesis in the plan of the source"
+        action: "assert"
+        target: "influence"
+        asserts:
+          status:
+            type: "value"
+            expected: "hypothesis"
+          plan_id:
+            type: "m2o"
+            expected: "REC: plan_dept"
+      - step: "Prove the influence"
+        action: "write"
+        target: "influence"
+        as_user: "validator"
+        values:
+          status: "proven"
+          evidence: "Measured over two quarters"
+      - step: "Influence is proven with its evidence"
+        action: "assert"
+        target: "influence"
+        asserts:
+          status:
+            type: "value"
+            expected: "proven"
+          evidence:
+            type: "value"
+            expected: "Measured over two quarters"
+
+  - name: "An objective cannot influence itself"
+    steps:
+      - step: "Create objective"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan_dept.id"
+          department_id: "REC: dept_a.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Self influence is rejected"
+        action: "create"
+        model: "strategy_objective.influence"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "An objective cannot influence itself."
+        values:
+          source_objective_id: "REC: objective.id"
+          target_objective_id: "REC: objective.id"
+
+  - name: "An influence between two plans is rejected"
+    steps:
+      - step: "Create objective of the department plan"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "source"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan_dept.id"
+          department_id: "REC: dept_a.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create objective of the OKR plan"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "target"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan_okr.id"
+          department_id: "REC: dept_a.id"
+      - step: "Influence across plans is rejected"
+        action: "create"
+        model: "strategy_objective.influence"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Both objectives must belong to the same plan."
+        values:
+          source_objective_id: "REC: source.id"
+          target_objective_id: "REC: target.id"
+
+  - name: "A second influence for the same pair is rejected"
+    steps:
+      - step: "Create influenced objective"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "target"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan_dept.id"
+          department_id: "REC: dept_a.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create influencing objective"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "source"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan_dept.id"
+          department_id: "REC: dept_a.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create the influence"
+        action: "create"
+        model: "strategy_objective.influence"
+        save_as: "influence"
+        as_user: "validator"
+        values:
+          source_objective_id: "REC: source.id"
+          target_objective_id: "REC: target.id"
+      - step: "Duplicate influence is rejected"
+        action: "create"
+        model: "strategy_objective.influence"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "This objective already influences the selected target."
+        values:
+          source_objective_id: "REC: source.id"
+          target_objective_id: "REC: target.id"

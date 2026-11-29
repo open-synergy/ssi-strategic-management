@@ -188,8 +188,9 @@ odoo.define("ssi_strategic_management.strategy_objective_tour", function (requir
                 },
 
                 // Flow 4 (Employee, Owner, Parent Objective, contribution
-                // fields and Influences) is explicitly optional and is
-                // skipped.
+                // fields and the Influences tab, whose lines hold a Target
+                // Objective, a Status and an Evidence) is explicitly
+                // optional and is skipped.
 
                 // Flow 5 -- Click Save.
                 {

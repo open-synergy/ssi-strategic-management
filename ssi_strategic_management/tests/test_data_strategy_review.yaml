@@ -768,3 +768,177 @@ scenarios:
         expect_error:
           type: "UserError"
           message_contains: "A snapshot can only be taken while the review is a draft."
+
+  - name: "Corrective action follows from a review line and can be closed"
+    steps:
+      - step: "Create objective"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept_a.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create KPI"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective.id"
+          measure_id: "REC: measure_high.id"
+          name: "Review action KPI"
+          weight: 100.0
+      - step: "Create review"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review"
+        as_user: "validator"
+        values:
+          title: "Test review title"
+          plan_id: "REC: plan.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "Take the snapshot"
+        action: "call"
+        target: "review"
+        method: "action_take_snapshot"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Find the objective line"
+        action: "search"
+        model: "strategy_review.line"
+        domain: [["review_id", "=", "REC: review.id"]]
+        save_as: "line"
+        expect_count: 1
+      - step: "Create a KPI revision action"
+        action: "create"
+        model: "strategy_review.action"
+        save_as: "corrective"
+        as_user: "validator"
+        values:
+          line_id: "REC: line.id"
+          action_type: "revise_kpi"
+          kpi_id: "REC: kpi.id"
+          description: "Lower the weight of the KPI"
+      - step: "Action belongs to the review of its line and is open"
+        action: "assert"
+        target: "corrective"
+        asserts:
+          review_id:
+            type: "m2o"
+            expected: "REC: review"
+          state:
+            type: "value"
+            expected: "open"
+      - step: "The line lists the action"
+        action: "assert"
+        target: "line"
+        asserts:
+          action_ids:
+            type: "o2m"
+            check: "exact"
+            expected_records:
+              - "REC: corrective"
+      - step: "Confirm review"
+        action: "call"
+        target: "review"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve review as validator"
+        action: "call"
+        target: "review"
+        method: "action_approve_approval"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          approved:
+            type: "value"
+            expected: true
+      - step: "Finish review"
+        action: "call"
+        target: "review"
+        method: "action_done"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Close the action after the review is done"
+        action: "write"
+        target: "corrective"
+        as_user: "validator"
+        values:
+          state: "done"
+      - step: "The action is done"
+        action: "assert"
+        target: "corrective"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+  - name: "Stopping an initiative requires the initiative"
+    steps:
+      - step: "Create objective"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept_a.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create review"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review"
+        as_user: "validator"
+        values:
+          title: "Test review title"
+          plan_id: "REC: plan.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "Take the snapshot"
+        action: "call"
+        target: "review"
+        method: "action_take_snapshot"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Find the line"
+        action: "search"
+        model: "strategy_review.line"
+        domain: [["review_id", "=", "REC: review.id"]]
+        save_as: "line"
+        expect_count: 1
+      - step: "Stop initiative action without initiative is rejected"
+        action: "create"
+        model: "strategy_review.action"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains:
+            "The action type Stop Initiative requires the Initiative field."
+        values:
+          line_id: "REC: line.id"
+          action_type: "stop_initiative"
+          description: "Stop the initiative"
