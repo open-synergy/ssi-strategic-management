@@ -15,8 +15,8 @@ class TestStrategyEvidenceLevel(
 
     The scenarios exercise the default E0 level, the create flow of a
     configurator user, the duplicate code rule, the read-only access of
-    an internal user and the evidence level of milestones and
-    measurements.
+    any internal user (read allowed; create, write and unlink denied)
+    and the evidence level of milestones and measurements.
     """
 
     def test_strategy_evidence_level(self):

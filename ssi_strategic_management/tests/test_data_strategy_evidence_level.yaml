@@ -205,6 +205,46 @@ scenarios:
           code: "DNY"
           sequence: 30
 
+  - name: "Internal user can read but not change evidence level"
+    steps:
+      - step: "Search the E0 level as plain internal user"
+        action: "search"
+        model: "strategy_evidence_level"
+        domain: [["code", "=", "E0"]]
+        as_user: "plain_user"
+        save_as: "found_e0"
+        expect_count: 1
+      - step: "Assert the readable E0 data"
+        action: "assert"
+        target: "found_e0"
+        asserts:
+          code:
+            type: "value"
+            expected: "E0"
+      - step: "Create a level as configurator"
+        action: "create"
+        model: "strategy_evidence_level"
+        save_as: "level_ro"
+        as_user: "configurator"
+        values:
+          name: "Read Only Level"
+          code: "ROL"
+          sequence: 40
+      - step: "Write the level as plain internal user"
+        action: "write"
+        target: "level_ro"
+        as_user: "plain_user"
+        expect_error:
+          type: "AccessError"
+        values:
+          name: "Hijacked level"
+      - step: "Unlink the level as plain internal user"
+        action: "unlink"
+        target: "level_ro"
+        as_user: "plain_user"
+        expect_error:
+          type: "AccessError"
+
   - name: "Milestone and measurement store the evidence level"
     steps:
       - step: "Get the E0 level"

@@ -3,6 +3,14 @@
      Copyright 2026 PT. Simetri Sinergi Indonesia
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
+<record id="strategy_evidence_level_all_access" model="ir.model.access">
+    <field name="name">strategy_evidence_level - all</field>
+    <field name="model_id" ref="model_strategy_evidence_level" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
 <record id="strategy_evidence_level_user_access" model="ir.model.access">
     <field name="name">strategy_evidence_level - user</field>
     <field name="model_id" ref="model_strategy_evidence_level" />
