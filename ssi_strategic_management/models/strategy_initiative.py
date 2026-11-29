@@ -14,8 +14,12 @@ from odoo.addons.ssi_decorator import ssi_decorator
 class StrategyInitiative(models.Model):
     """Represents a strategic initiative of a strategy plan.
 
-    An initiative is a project that closes a gap and is meant to move
-    one or more objectives and KPIs of the plan. It moves through the
+    An initiative is a unit of work of the portfolio (service, process,
+    event, program, project or experiment) that is meant to move one or
+    more objectives and KPIs of the plan. It is classified by its work
+    type, runs in the run or improve mode and may carry a portfolio
+    decision, and its logic model chains the input of the work to its
+    contribution to the North Star. It moves through the
     standard transaction lifecycle: ``draft`` -> ``confirm`` (approval)
     -> ``open`` -> ``done``, with ``cancel`` available from ``draft``,
     ``confirm`` and ``open`` and ``terminate`` available from ``open``.
@@ -240,6 +244,79 @@ class StrategyInitiative(models.Model):
         help="Progress computed by the Compute Progress button from the "
         "progress code.",
     )
+    work_type = fields.Selection(
+        string="Work Type",
+        selection=[
+            ("service", "Service"),
+            ("process", "Process"),
+            ("event", "Event"),
+            ("program", "Program"),
+            ("project", "Project"),
+            ("experiment", "Experiment"),
+        ],
+        required=True,
+        default="project",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="Kind of work that this initiative represents. Services and "
+        "processes run in the Run mode, all other kinds in the Improve "
+        "mode.",
+    )
+    portfolio_mode = fields.Selection(
+        string="Portfolio Mode",
+        selection=[
+            ("run", "Run"),
+            ("improve", "Improve"),
+        ],
+        compute="_compute_portfolio_mode",
+        store=True,
+        readonly=False,
+        compute_sudo=True,
+        help="Run = keep the work going, Improve = change or build "
+        "something. It is filled from the work type and can be "
+        "overridden; it is filled again when the work type changes.",
+    )
+    portfolio_decision = fields.Selection(
+        string="Portfolio Decision",
+        selection=[
+            ("keep", "Keep"),
+            ("improve", "Improve"),
+            ("merge", "Merge"),
+            ("defer", "Defer"),
+            ("stop", "Stop"),
+        ],
+        readonly=True,
+        states={
+            "draft": [("readonly", False)],
+            "confirm": [("readonly", False)],
+            "open": [("readonly", False)],
+            "done": [("readonly", False)],
+        },
+        help="Decision taken on this initiative in the portfolio review.",
+    )
+    decision_note = fields.Text(
+        string="Decision Note",
+        readonly=True,
+        states={
+            "draft": [("readonly", False)],
+            "confirm": [("readonly", False)],
+            "open": [("readonly", False)],
+            "done": [("readonly", False)],
+        },
+        help="Reason behind the portfolio decision.",
+    )
+    logic_line_ids = fields.One2many(
+        string="Logic Model",
+        comodel_name="strategy_initiative.logic_line",
+        inverse_name="initiative_id",
+        readonly=True,
+        states={
+            "draft": [("readonly", False)],
+            "open": [("readonly", False)],
+        },
+        help="Stages of the logic model of the initiative, from input to "
+        "North Star contribution.",
+    )
     milestone_ids = fields.One2many(
         string="Milestones",
         comodel_name="strategy_initiative.milestone",
@@ -273,6 +350,21 @@ class StrategyInitiative(models.Model):
         "between the elapsed share of the period and the progress is "
         "compared with the thresholds of the plan type.",
     )
+
+    @api.depends("work_type")
+    def _compute_portfolio_mode(self):
+        """Fill the portfolio mode from the work type.
+
+        Services and processes keep running, so they take the Run mode;
+        every other kind of work takes the Improve mode. The compute is
+        triggered only by a change of the work type, so a mode that was
+        overridden by hand is kept until then.
+        """
+        for record in self:
+            result = "improve"
+            if record.work_type in ("service", "process"):
+                result = "run"
+            record.portfolio_mode = result
 
     @api.depends(
         "progress_method",

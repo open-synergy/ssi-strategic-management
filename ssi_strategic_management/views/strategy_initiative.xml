@@ -25,6 +25,7 @@
                 <field name="plan_id" />
                 <field name="owner_id" />
                 <field name="department_id" />
+                <field name="work_type" />
                 <field name="date_start" />
                 <field name="date_end" />
             </xpath>
@@ -38,6 +39,16 @@
                         name="grp_department_id"
                         string="Department"
                         context="{'group_by':'department_id'}"
+                    />
+                <filter
+                        name="grp_work_type"
+                        string="Work Type"
+                        context="{'group_by':'work_type'}"
+                    />
+                <filter
+                        name="grp_portfolio_decision"
+                        string="Portfolio Decision"
+                        context="{'group_by':'portfolio_decision'}"
                     />
                 <filter
                         name="grp_health"
@@ -63,6 +74,8 @@
                 <field name="plan_id" />
                 <field name="owner_id" />
                 <field name="department_id" />
+                <field name="work_type" />
+                <field name="portfolio_mode" />
                 <field name="date_start" />
                 <field name="date_end" />
                 <field name="progress" widget="progressbar" />
@@ -108,6 +121,35 @@
                         <field name="contribution_status" />
                         <field name="contribution_evidence" />
                     </group>
+                </page>
+                <page name="portfolio" string="Portfolio">
+                    <group name="portfolio_1" colspan="4" col="2">
+                        <field name="work_type" />
+                        <field name="portfolio_mode" />
+                        <field name="portfolio_decision" />
+                        <field name="decision_note" />
+                    </group>
+                </page>
+                <page name="logic_model" string="Logic Model">
+                    <field name="logic_line_ids" colspan="4" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle" />
+                            <field name="stage" />
+                            <field name="description" />
+                            <field name="kpi_id" />
+                            <field name="outcome_id" />
+                            <field name="assumption" />
+                        </tree>
+                        <form>
+                            <group name="logic_line_form_1" colspan="4" col="2">
+                                <field name="stage" />
+                                <field name="description" />
+                                <field name="kpi_id" />
+                                <field name="outcome_id" />
+                                <field name="assumption" />
+                            </group>
+                        </form>
+                    </field>
                 </page>
                 <page name="capability" string="Capabilities">
                     <field name="capability_ids" colspan="4" nolabel="1">

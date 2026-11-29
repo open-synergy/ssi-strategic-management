@@ -29,11 +29,28 @@
    - **Responsible**: automatically filled with the current user. Change if needed.
    - **Progress Method** _(required)_: automatically defaulted to **Milestones**. Choose
      **Manual** or **Python Code** instead if progress is not measured by milestones.
+   - **Work Type** _(required)_: automatically defaulted to **Project**. It is on the
+     **Portfolio** tab. Choose **Service**, **Process**, **Event**, **Program** or
+     **Experiment** instead if the initiative is another kind of work.
 4. Optionally fill in the other fields:
    - **Owner** and **Department**: Select the employee and the department that carry out
      the initiative.
    - On the **Scope** tab, select the **Objectives** of the plan and the **KPIs** of
      those objectives that the initiative is meant to move.
+   - On the **Portfolio** tab, the **Portfolio Mode** is filled from the **Work Type**
+     (**Run** for **Service** and **Process**, **Improve** for the others) and can be
+     changed. You may also choose a **Portfolio Decision** and type a **Decision Note**.
+   - Add lines in the **Logic Model** tab. Repeat the following steps as many times as
+     needed:
+     - Click **Add a line**.
+     - Fill in each line with:
+       - **Stage** _(required)_: Select the stage of the logic model, from **Input** to
+         **North Star Contribution**.
+       - **Description** _(required)_: Describe what happens at this stage.
+       - **KPI**: Select a KPI of the initiative that measures this stage.
+       - **Outcome**: Select an outcome of one of the objectives of the initiative that
+         this stage leads to.
+       - **Assumption**: Type the assumption that has to hold for this stage.
 5. On the **Progress** tab, prepare how progress is measured:
    - **Milestones**: click **Add a line** for each milestone and fill in **Name**,
      **Weight (%)** and **Deadline**. The weights must add up to 100 before the

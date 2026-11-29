@@ -17,7 +17,8 @@ class TestStrategyInitiative(
 
     The scenarios exercise the lifecycle, the cancel and terminate
     flows, the three progress methods, the health thresholds and the
-    daily cron, and the start pre-checks.
+    daily cron, the start pre-checks, the work type with its portfolio
+    mode and decision, and the logic model lines.
     """
 
     def test_strategy_initiative(self):
