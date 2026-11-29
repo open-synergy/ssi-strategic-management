@@ -1,0 +1,483 @@
+setup:
+  steps:
+    - step: "Create validator user"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Strategy Outcome Validator"
+        login: "EVAL: 'oco%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_strategic_management.strategy_plan_validator_group",
+                "REF: ssi_strategic_management.strategy_objective_validator_group",
+                "REF: ssi_strategic_management.strategy_measure_group",
+              ],
+            ]
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "dept"
+      values:
+        name: "Outcome Department"
+    - step: "Create Balanced Scorecard plan type"
+      action: "create"
+      model: "strategy_plan_type"
+      save_as: "type_bsc"
+      as_user: "base.user_admin"
+      values:
+        name: "Outcome plan type"
+        code: "EVAL: 'OT%s' % datetime.now().strftime('%H%M%S%f')"
+        methodology: "bsc"
+        cascade_level: "department"
+    - step: "Create plan"
+      action: "create"
+      model: "strategy_plan"
+      save_as: "plan"
+      as_user: "validator"
+      values:
+        title: "Test plan title"
+        type_id: "REC: type_bsc.id"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Start plan"
+      action: "call"
+      target: "plan"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create active measure"
+      action: "create"
+      model: "strategy_measure"
+      save_as: "measure_high"
+      as_user: "validator"
+      values:
+        name: "Outcome measure active"
+        code: "EVAL: 'OM%s' % datetime.now().strftime('%H%M%S%f')"
+        polarity: "higher"
+        aggregation: "sum"
+    - step: "Create on hold measure"
+      action: "create"
+      model: "strategy_measure"
+      save_as: "measure_hold"
+      as_user: "validator"
+      values:
+        name: "Outcome measure on hold"
+        code: "EVAL: 'OH%s' % datetime.now().strftime('%H%M%S%f')"
+        measure_state: "hold"
+
+scenarios:
+  - name: "Score counts only the KPIs in the scorecard"
+    steps:
+      - step: "Create objective objective"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create KPI kpi_a"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_a"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective.id"
+          measure_id: "REC: measure_high.id"
+          name: "kpi_a"
+          weight: 60.0
+      - step: "Create target of kpi_a"
+        action: "create"
+        model: "strategy_kpi.target"
+        save_as: "kpi_a_t"
+        as_user: "validator"
+        values:
+          kpi_id: "REC: kpi_a.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+          target: 100.0
+      - step: "Create measurement of kpi_a"
+        action: "create"
+        model: "strategy_kpi.measurement"
+        save_as: "kpi_a_m"
+        as_user: "validator"
+        values:
+          target_id: "REC: kpi_a_t.id"
+          date: 2026-02-15
+          manual_value: 80.0
+      - step: "Create KPI kpi_b"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_b"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective.id"
+          measure_id: "REC: measure_high.id"
+          name: "kpi_b"
+          weight: 40.0
+      - step: "Create target of kpi_b"
+        action: "create"
+        model: "strategy_kpi.target"
+        save_as: "kpi_b_t"
+        as_user: "validator"
+        values:
+          kpi_id: "REC: kpi_b.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+          target: 100.0
+      - step: "Create measurement of kpi_b"
+        action: "create"
+        model: "strategy_kpi.measurement"
+        save_as: "kpi_b_m"
+        as_user: "validator"
+        values:
+          target_id: "REC: kpi_b_t.id"
+          date: 2026-02-15
+          manual_value: 60.0
+      - step: "Both KPIs are counted"
+        action: "assert"
+        target: "objective"
+        asserts:
+          kpi_score:
+            type: "value"
+            expected: 72.0
+          score:
+            type: "value"
+            expected: 72.0
+      - step: "Take the second KPI out of the scorecard"
+        action: "write"
+        target: "kpi_b"
+        as_user: "validator"
+        values:
+          in_scorecard: false
+      - step: "Only the first KPI is counted"
+        action: "assert"
+        target: "objective"
+        asserts:
+          kpi_score:
+            type: "value"
+            expected: 48.0
+          score:
+            type: "value"
+            expected: 48.0
+      - step: "Plan score follows the objective"
+        action: "assert"
+        target: "plan"
+        asserts:
+          score:
+            type: "value"
+            expected: 48.0
+
+  - name: "KPI weight check counts only the KPIs in the scorecard"
+    steps:
+      - step: "Create objective objective_bad"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective_bad"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create KPI kpi_a"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_a"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_bad.id"
+          measure_id: "REC: measure_high.id"
+          name: "kpi_a"
+          weight: 60.0
+      - step: "Create KPI kpi_b"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_b"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_bad.id"
+          measure_id: "REC: measure_high.id"
+          name: "kpi_b"
+          weight: 40.0
+          in_scorecard: false
+      - step: "Start objective with a scorecard weight of 60"
+        action: "call"
+        target: "objective_bad"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        expect_error:
+          type: "UserError"
+          message_contains: "Total KPI weight of an objective must be 100%."
+      - step: "Create objective objective_ok"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective_ok"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create KPI kpi_c"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_c"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_ok.id"
+          measure_id: "REC: measure_high.id"
+          name: "kpi_c"
+          weight: 100.0
+      - step: "Create KPI kpi_d"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_d"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_ok.id"
+          measure_id: "REC: measure_high.id"
+          name: "kpi_d"
+          weight: 50.0
+          in_scorecard: false
+      - step: "Start objective with a scorecard weight of 100"
+        action: "call"
+        target: "objective_ok"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+  - name: "KPI in the scorecard requires an active measure"
+    steps:
+      - step: "Create objective objective"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create KPI kpi_rejected"
+        action: "create"
+        model: "strategy_kpi"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "A KPI in the scorecard requires an active measure."
+        values:
+          objective_id: "REC: objective.id"
+          measure_id: "REC: measure_hold.id"
+          name: "kpi_rejected"
+          weight: 0.0
+      - step: "Create KPI kpi_free"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_free"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective.id"
+          measure_id: "REC: measure_hold.id"
+          name: "kpi_free"
+          weight: 0.0
+          in_scorecard: false
+      - step: "KPI outside the scorecard is created"
+        action: "assert"
+        target: "kpi_free"
+        asserts:
+          in_scorecard:
+            type: "value"
+            expected: false
+
+  - name: "Measure used by a scorecard KPI cannot leave the active state"
+    steps:
+      - step: "Create objective objective"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create KPI kpi"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective.id"
+          measure_id: "REC: measure_high.id"
+          name: "kpi"
+          weight: 100.0
+      - step: "Put the measure on draft"
+        action: "write"
+        target: "measure_high"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must stay active"
+        values:
+          measure_state: "draft"
+
+  - name: "KPI is tied to an outcome of its own objective"
+    steps:
+      - step: "Create objective objective_a"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective_a"
+        as_user: "validator"
+        values:
+          title: "Test objective A"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create objective objective_b"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective_b"
+        as_user: "validator"
+        values:
+          title: "Test objective B"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create outcome of objective A"
+        action: "create"
+        model: "strategy_outcome"
+        save_as: "outcome_a"
+        as_user: "validator"
+        values:
+          name: "Outcome A"
+          objective_id: "REC: objective_a.id"
+      - step: "Create KPI kpi_a"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_a"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_a.id"
+          measure_id: "REC: measure_high.id"
+          name: "kpi_a"
+          weight: 0.0
+          outcome_id: "REC: outcome_a.id"
+      - step: "Create KPI kpi_a2"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_a2"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_a.id"
+          measure_id: "REC: measure_high.id"
+          name: "kpi_a2"
+          weight: 0.0
+      - step: "Outcome lists its KPI"
+        action: "assert"
+        target: "outcome_a"
+        asserts:
+          kpi_ids:
+            type: "o2m"
+            check: "exact"
+            expected_records:
+              - "REC: kpi_a"
+      - step: "Objective lists the KPI without outcome"
+        action: "assert"
+        target: "objective_a"
+        asserts:
+          unassigned_kpi_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: kpi_a2"
+          outcome_ids:
+            type: "o2m"
+            check: "exact"
+            expected_records:
+              - "REC: outcome_a"
+      - step: "Create KPI kpi_b"
+        action: "create"
+        model: "strategy_kpi"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "The outcome must belong to the objective of the KPI."
+        values:
+          objective_id: "REC: objective_b.id"
+          measure_id: "REC: measure_high.id"
+          name: "kpi_b"
+          weight: 0.0
+          outcome_id: "REC: outcome_a.id"
+
+  - name: "New measure and KPI take their defaults"
+    steps:
+      - step: "Create measure without the new values"
+        action: "create"
+        model: "strategy_measure"
+        save_as: "measure_default"
+        as_user: "validator"
+        values:
+          name: "Outcome measure default"
+          code: "EVAL: 'OD%s' % datetime.now().strftime('%H%M%S%f')"
+      - step: "Measure defaults"
+        action: "assert"
+        target: "measure_default"
+        asserts:
+          measure_class:
+            type: "value"
+            expected: "strategic_outcome"
+          measure_state:
+            type: "value"
+            expected: "active"
+      - step: "Create objective objective"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "objective"
+        as_user: "validator"
+        values:
+          title: "Test objective title"
+          plan_id: "REC: plan.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create KPI kpi"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective.id"
+          measure_id: "REC: measure_default.id"
+          name: "kpi"
+          weight: 0.0
+      - step: "KPI defaults"
+        action: "assert"
+        target: "kpi"
+        asserts:
+          result_level:
+            type: "value"
+            expected: "outcome"
+          in_scorecard:
+            type: "value"
+            expected: true

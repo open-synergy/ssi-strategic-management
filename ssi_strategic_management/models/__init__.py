@@ -13,6 +13,7 @@ from . import (  # noqa: F401
     strategy_plan,
     strategy_objective,
     strategy_objective_influence,
+    strategy_outcome,
     strategy_kpi,
     strategy_kpi_score_range,
     strategy_kpi_target,

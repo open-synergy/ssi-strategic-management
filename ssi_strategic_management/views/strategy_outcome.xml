@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="strategy_outcome_view_search" model="ir.ui.view">
+    <field name="name">strategy_outcome - search</field>
+    <field name="model">strategy_outcome</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="name" />
+            <field name="objective_id" />
+            <field name="plan_id" />
+            <filter
+                    name="dom_short"
+                    string="Short Term"
+                    domain="[('term', '=', 'short')]"
+                />
+            <filter
+                    name="dom_sustained"
+                    string="Sustained"
+                    domain="[('term', '=', 'sustained')]"
+                />
+            <group name="group_by" string="Group By">
+                <filter
+                        name="grp_plan_id"
+                        string="Plan"
+                        context="{'group_by':'plan_id'}"
+                    />
+                <filter
+                        name="grp_objective_id"
+                        string="Objective"
+                        context="{'group_by':'objective_id'}"
+                    />
+                <filter name="grp_term" string="Term" context="{'group_by':'term'}" />
+            </group>
+        </search>
+    </field>
+</record>
+
+<record id="strategy_outcome_view_tree" model="ir.ui.view">
+    <field name="name">strategy_outcome - tree</field>
+    <field name="model">strategy_outcome</field>
+    <field name="arch" type="xml">
+        <tree>
+            <field name="sequence" widget="handle" />
+            <field name="name" />
+            <field name="objective_id" />
+            <field name="plan_id" />
+            <field name="term" />
+        </tree>
+    </field>
+</record>
+
+<record id="strategy_outcome_view_form" model="ir.ui.view">
+    <field name="name">strategy_outcome - form</field>
+    <field name="model">strategy_outcome</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group name="outcome_group_1" colspan="4" col="2">
+                    <field name="name" />
+                    <field name="objective_id" />
+                    <field name="plan_id" />
+                    <field name="term" />
+                    <field name="sequence" />
+                </group>
+                <notebook>
+                    <page name="description" string="Description">
+                        <field name="description" colspan="4" nolabel="1" />
+                    </page>
+                    <page name="kpi" string="KPIs">
+                        <field name="kpi_ids" colspan="4" nolabel="1" readonly="1">
+                            <tree>
+                                <field name="name" />
+                                <field name="measure_id" />
+                                <field name="result_level" />
+                                <field name="in_scorecard" />
+                                <field name="weight" />
+                                <field name="score" />
+                            </tree>
+                            <form>
+                                <group name="kpi_form_1" colspan="4" col="2">
+                                    <field name="name" />
+                                    <field name="measure_id" />
+                                    <field name="result_level" />
+                                    <field name="in_scorecard" />
+                                    <field name="weight" />
+                                    <field name="score" />
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+                </notebook>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<record id="strategy_outcome_action" model="ir.actions.act_window">
+    <field name="name">Outcomes</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">strategy_outcome</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="strategy_outcome_menu"
+        name="Outcomes"
+        parent="menu_strategic_management_strategy"
+        action="strategy_outcome_action"
+        groups="strategy_objective_viewer_group"
+        sequence="25"
+    />
+</odoo>

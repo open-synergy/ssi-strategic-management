@@ -110,10 +110,30 @@
                 <field name="score_category_range_id" />
             </xpath>
             <xpath expr="//page[@name='note']" position="before">
+                <page name="outcome" string="Outcomes">
+                    <field name="outcome_ids" colspan="4" nolabel="1">
+                        <tree>
+                            <field name="sequence" widget="handle" />
+                            <field name="name" />
+                            <field name="term" />
+                        </tree>
+                        <form>
+                            <group name="outcome_form_1" colspan="4" col="2">
+                                <field name="name" />
+                                <field name="term" />
+                                <field name="sequence" />
+                                <field name="description" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
                 <page name="kpi" string="KPIs">
                     <field name="kpi_ids" colspan="4" nolabel="1">
                         <tree>
                             <field name="name" />
+                            <field name="outcome_id" />
+                            <field name="result_level" />
+                            <field name="in_scorecard" />
                             <field name="measure_id" />
                             <field name="weight" />
                             <field name="target" />
@@ -124,6 +144,9 @@
                             <group name="kpi_group_1" colspan="4" col="2">
             <field name="measure_id" />
             <field name="name" />
+            <field name="outcome_id" domain="[('objective_id', '=', parent.id)]" />
+            <field name="result_level" />
+            <field name="in_scorecard" />
             <field name="weight" />
             <field name="baseline" />
             <field name="target" />
@@ -349,6 +372,30 @@
             <field name="perspective_id" />
             <field name="score" />
             <field name="state" />
+            <level
+                    model="strategy_outcome"
+                    relation_field="outcome_ids"
+                    string="Outcomes"
+                >
+                <field name="name" />
+                <field name="term" />
+                <level model="strategy_kpi" relation_field="kpi_ids" string="KPIs">
+                    <field name="name" />
+                    <field name="measure_id" />
+                    <field name="result_level" />
+                    <field name="score" />
+                </level>
+            </level>
+            <level
+                    model="strategy_kpi"
+                    relation_field="unassigned_kpi_ids"
+                    string="KPIs without Outcome"
+                >
+                <field name="name" />
+                <field name="measure_id" />
+                <field name="result_level" />
+                <field name="score" />
+            </level>
         </hierarchy>
     </field>
 </record>

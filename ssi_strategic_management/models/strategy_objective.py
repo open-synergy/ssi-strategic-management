@@ -192,6 +192,22 @@ class StrategyObjective(models.Model):
         help="Key performance indicators that measure this objective. "
         "Their weights must add up to 100% before the objective starts.",
     )
+    outcome_ids = fields.One2many(
+        string="Outcomes",
+        comodel_name="strategy_outcome",
+        inverse_name="objective_id",
+        help="Outcomes that this objective is meant to deliver. The KPIs "
+        "of the objective can be tied to them.",
+    )
+    unassigned_kpi_ids = fields.Many2many(
+        string="KPIs without Outcome",
+        comodel_name="strategy_kpi",
+        compute="_compute_unassigned_kpi_ids",
+        compute_sudo=True,
+        help="KPIs of this objective that are not tied to an outcome. "
+        "They are shown directly under the objective in the objective "
+        "tree.",
+    )
     objective_type = fields.Selection(
         string="Objective Type",
         related="plan_id.type_id.methodology",
@@ -269,6 +285,25 @@ class StrategyObjective(models.Model):
         "the score of this objective.",
     )
 
+    @api.depends("kpi_ids", "kpi_ids.outcome_id")
+    def _compute_unassigned_kpi_ids(self):
+        """Collect the KPIs that are not tied to an outcome."""
+        for record in self:
+            record.unassigned_kpi_ids = record.kpi_ids.filtered(
+                lambda r: not r.outcome_id
+            )
+
+    def _get_scorecard_kpis(self):
+        """Return the KPIs of this objective that count in the scorecard.
+
+        Extension point: override to change which KPIs are counted in the
+        score and in the KPI weight check.
+
+        :return: the ``kpi_ids`` whose ``in_scorecard`` flag is set
+        """
+        self.ensure_one()
+        return self.kpi_ids.filtered(lambda r: r.in_scorecard)
+
     def _get_contributive_children(self):
         """Return the child objectives that contribute to this objective.
 
@@ -282,19 +317,20 @@ class StrategyObjective(models.Model):
 
     @api.depends(
         "kpi_ids",
+        "kpi_ids.in_scorecard",
         "child_ids.contribute_to_parent",
         "child_ids.state",
     )
     def _compute_kpi_portion(self):
         """Default the KPI portion from the KPIs and contributing children.
 
-        100 with KPIs only (or with neither), 0 with contributing
+        100 with scorecard KPIs only (or with neither), 0 with contributing
         children only, 50 with both. Cancelled children are ignored.
         Recomputed only when the set of KPIs or of contributing
         children changes, so a value edited by the user is kept.
         """
         for record in self:
-            has_kpi = bool(record.kpi_ids)
+            has_kpi = bool(record._get_scorecard_kpis())
             has_child = bool(record._get_contributive_children())
             result = 100.0
             if has_kpi and has_child:
@@ -307,6 +343,7 @@ class StrategyObjective(models.Model):
         "kpi_portion",
         "kpi_ids.score",
         "kpi_ids.weight",
+        "kpi_ids.in_scorecard",
         "child_ids.score",
         "child_ids.weight",
         "child_ids.contribute_to_parent",
@@ -321,7 +358,7 @@ class StrategyObjective(models.Model):
         """
         for record in self:
             kpi_score = 0.0
-            for kpi in record.kpi_ids:
+            for kpi in record._get_scorecard_kpis():
                 kpi_score += kpi.score * kpi.weight / 100.0
             child_score = 0.0
             for child in record._get_contributive_children():
@@ -575,15 +612,17 @@ Solution: Change the weights of the child objectives so that they add up to 100%
         """Reject starting an objective whose KPI weights are not 100%.
 
         Runs in the ``pre_open_check`` slot, after the child weight
-        check. An objective without KPIs passes.
+        check. Only the KPIs in the scorecard are counted, and an
+        objective without KPIs in the scorecard passes.
 
-        :raises UserError: when the total weight of the KPIs differs
-            from 100%
+        :raises UserError: when the total weight of the KPIs in the
+            scorecard differs from 100%
         """
         self.ensure_one()
-        if not self.kpi_ids:
+        scorecard_kpis = self._get_scorecard_kpis()
+        if not scorecard_kpis:
             return
-        total_weight = sum(self.kpi_ids.mapped("weight"))
+        total_weight = sum(scorecard_kpis.mapped("weight"))
         if float_compare(total_weight, 100.0, precision_digits=2) != 0:
             error_message = """
 Context: Start objective

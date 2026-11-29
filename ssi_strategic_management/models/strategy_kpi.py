@@ -9,11 +9,12 @@ from odoo.exceptions import AccessError, ValidationError
 class StrategyKpi(models.Model):
     """Represents a key performance indicator of a strategy objective.
 
-    A KPI measures the achievement of an objective through a measure of
-    the measure library. It carries a weight, a default target and the
-    score method used to turn a realization into a score. Its targets
-    per period collect the manual measurements, and its own score is the
-    score of the latest measured target.
+    A KPI measures the achievement of an objective, optionally through
+    one of its outcomes, using a measure of the measure library. It
+    carries a weight, a default target and the score method used to
+    turn a realization into a score. Its targets per period collect the
+    manual measurements, and its own score is the score of the latest
+    measured target.
     """
 
     _name = "strategy_kpi"
@@ -31,6 +32,32 @@ class StrategyKpi(models.Model):
         string="Name",
         required=True,
         help="Name of the KPI.",
+    )
+    outcome_id = fields.Many2one(
+        string="Outcome",
+        comodel_name="strategy_outcome",
+        ondelete="set null",
+        domain="[('objective_id', '=', objective_id)]",
+        help="Outcome of the objective that this KPI measures. Leave "
+        "empty when the KPI is not tied to a specific outcome.",
+    )
+    result_level = fields.Selection(
+        string="Result Level",
+        selection=[
+            ("output", "Output"),
+            ("outcome", "Outcome"),
+        ],
+        required=True,
+        default="outcome",
+        help="Output = measures what is produced. Outcome = measures the "
+        "change that the output brings about.",
+    )
+    in_scorecard = fields.Boolean(
+        string="In Scorecard",
+        default=True,
+        help="Only KPIs in the scorecard are counted in the score of the "
+        "objective and in the check of the KPI weights. The measure of a "
+        "KPI in the scorecard must be active.",
     )
     measure_id = fields.Many2one(
         string="Measure",
@@ -445,3 +472,65 @@ Solution: Select a KPI of the parent objective as the parent KPI
         if not self.parent_kpi_id:
             return True
         return self.parent_kpi_id.objective_id == self.objective_id.parent_id
+
+    @api.constrains("outcome_id", "objective_id")
+    def _check_outcome_objective(self):
+        """Require the outcome to belong to the objective of the KPI.
+
+        :raises ValidationError: when the condition method returns False
+        """
+        for record in self.sudo():
+            if not record._check_outcome_objective_condition():
+                error_message = """
+Context: Create or update strategy KPI
+Database ID: %s
+Problem: The outcome must belong to the objective of the KPI.
+Solution: Select an outcome of the same objective or clear the outcome
+""" % (
+                    record.id,
+                )
+                raise ValidationError(_(error_message))
+
+    def _check_outcome_objective_condition(self):
+        """Tell whether the outcome sits on the objective of this KPI.
+
+        Extension point: override to relax or tighten the rule.
+
+        :return: True when there is no outcome or its objective is the
+            objective of this KPI
+        """
+        self.ensure_one()
+        if not self.outcome_id:
+            return True
+        return self.outcome_id.objective_id == self.objective_id
+
+    @api.constrains("in_scorecard", "measure_id")
+    def _check_scorecard_measure(self):
+        """Require the measure of a scorecard KPI to be active.
+
+        :raises ValidationError: when the condition method returns False
+        """
+        for record in self.sudo():
+            if not record._check_scorecard_measure_condition():
+                error_message = """
+Context: Create or update strategy KPI
+Database ID: %s
+Problem: A KPI in the scorecard requires an active measure.
+Solution: Activate the measure or take the KPI out of the scorecard
+""" % (
+                    record.id,
+                )
+                raise ValidationError(_(error_message))
+
+    def _check_scorecard_measure_condition(self):
+        """Tell whether the measure of a scorecard KPI is active.
+
+        Extension point: override to relax or tighten the rule.
+
+        :return: False only for a KPI in the scorecard whose measure is
+            not active
+        """
+        self.ensure_one()
+        if not self.in_scorecard:
+            return True
+        return self.measure_id.measure_state == "active"
