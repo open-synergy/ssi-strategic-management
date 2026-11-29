@@ -4,5 +4,6 @@
 
 from . import (  # noqa: F401
     strategy_initiative,
+    strategy_plan,
     analytic_budget_budget,
 )

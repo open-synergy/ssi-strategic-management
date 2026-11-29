@@ -25,6 +25,23 @@ class StrategyInitiative(models.Model):
         help="Analytic account whose budgets fund this initiative. The "
         "budgets of its child accounts are counted as well.",
     )
+    cost_category = fields.Selection(
+        string="Cost Category",
+        selection=[
+            ("core_service", "Core Service"),
+            ("quality_improvement", "Quality Improvement"),
+            ("new_development", "New Development"),
+        ],
+        required=True,
+        default="core_service",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        tracking=True,
+        help="Kind of cost that the initiative spends. Core Service "
+        "keeps the core services running, Quality Improvement raises the "
+        "quality of existing services and New Development builds "
+        "something new. Every cost falls in exactly one category.",
+    )
     analytic_budget_ids = fields.Many2many(
         string="Analytic Budgets",
         comodel_name="analytic_budget.budget",

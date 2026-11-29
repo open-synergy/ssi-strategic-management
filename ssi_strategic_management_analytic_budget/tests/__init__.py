@@ -4,5 +4,6 @@
 
 from . import (  # noqa: F401
     test_strategy_initiative_analytic_budget,
+    test_strategy_plan_cost_category,
     test_ui_strategy_initiative,
 )

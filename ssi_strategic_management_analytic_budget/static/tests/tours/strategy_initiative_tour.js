@@ -16,8 +16,8 @@ odoo.define(
         // Flow steps 1-2 -- see skill odoo-development-ui-test,
         // scope-and-boundaries.md §1 ("Backing dua file: tour extension =
         // base IK U delta IK"). The delta assertion comes from this
-        // module's own IK: the Analytic Account field is on the create form.
-        // The tour stops there; it does not fill, save, or confirm
+        // module's own IK: the Analytic Account and Cost Category fields are on
+        // the create form. The tour stops there; it does not fill, save, or confirm
         // (E1 delta-only).
         tour.register(
             "ssi_strategic_management_analytic_budget_strategy_initiative_create",
@@ -74,6 +74,17 @@ odoo.define(
                     content: "Analytic Account field is visible on the form",
                     trigger:
                         ".o_form_view.o_form_editable .o_field_widget[name='analytic_account_id']",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+
+                // -- Delta assertion -- the Cost Category field is on the
+                // create form. The tour stops here (E1 delta-only).
+                {
+                    content: "Cost Category field is visible on the form",
+                    trigger:
+                        ".o_form_view.o_form_editable .o_field_widget[name='cost_category']",
                     run: function () {
                         // Assertion only; do not trigger the default click.
                     },
