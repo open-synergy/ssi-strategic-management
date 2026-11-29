@@ -4,6 +4,7 @@
 
 from . import (  # noqa: F401
     strategy_perspective,
+    strategy_evidence_level,
     strategy_measure,
     strategy_measure_score_range,
     strategy_score_category,

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="strategy_evidence_level_user_access" model="ir.model.access">
+    <field name="name">strategy_evidence_level - user</field>
+    <field name="model_id" ref="model_strategy_evidence_level" />
+    <field name="group_id" ref="strategy_evidence_level_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_unlink" eval="1" />
+</record>
+<record id="strategy_evidence_level_objective_viewer_access" model="ir.model.access">
+    <field name="name">strategy_evidence_level - objective viewer</field>
+    <field name="model_id" ref="model_strategy_evidence_level" />
+    <field name="group_id" ref="strategy_objective_viewer_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+<record id="strategy_evidence_level_initiative_viewer_access" model="ir.model.access">
+    <field name="name">strategy_evidence_level - initiative viewer</field>
+    <field name="model_id" ref="model_strategy_evidence_level" />
+    <field name="group_id" ref="strategy_initiative_viewer_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+</odoo>

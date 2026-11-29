@@ -1,0 +1,239 @@
+setup:
+  steps:
+    - step: "Create configurator user"
+      action: "create"
+      model: "res.users"
+      save_as: "configurator"
+      values:
+        name: "Strategy Evidence Configurator"
+        login: "EVAL: 'cfg%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_strategic_management.strategy_evidence_level_group",
+              ],
+            ]
+    - step: "Create plain internal user"
+      action: "create"
+      model: "res.users"
+      save_as: "plain_user"
+      values:
+        name: "Strategy Evidence Plain User"
+        login: "EVAL: 'pln%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [6, 0, ["REF: base.group_user"]]
+    - step: "Create validator user"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Strategy Evidence Validator"
+        login: "EVAL: 'val%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_strategic_management.strategy_plan_validator_group",
+                "REF: ssi_strategic_management.strategy_objective_validator_group",
+                "REF: ssi_strategic_management.strategy_initiative_validator_group",
+                "REF: ssi_strategic_management.strategy_measure_group",
+              ],
+            ]
+    - step: "Create department"
+      action: "create"
+      model: "hr.department"
+      save_as: "dept"
+      values:
+        name: "Evidence Department"
+    - step: "Create plan type as administrator"
+      action: "create"
+      model: "strategy_plan_type"
+      save_as: "plan_type"
+      as_user: "base.user_admin"
+      values:
+        name: "Evidence test plan type"
+        code: "EVAL: 'EP%s' % datetime.now().strftime('%H%M%S%f')"
+        methodology: "bsc"
+        cascade_level: "department"
+    - step: "Create plan"
+      action: "create"
+      model: "strategy_plan"
+      save_as: "plan"
+      as_user: "validator"
+      values:
+        title: "Test plan title"
+        type_id: "REC: plan_type.id"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create objective"
+      action: "create"
+      model: "strategy_objective"
+      save_as: "objective"
+      as_user: "validator"
+      values:
+        title: "Test objective title"
+        plan_id: "REC: plan.id"
+        department_id: "REC: dept.id"
+        perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+    - step: "Create measure"
+      action: "create"
+      model: "strategy_measure"
+      save_as: "measure"
+      as_user: "validator"
+      values:
+        name: "Evidence measure"
+        code: "EVAL: 'EM%s' % datetime.now().strftime('%H%M%S%f')"
+        polarity: "higher"
+        aggregation: "sum"
+    - step: "Create KPI"
+      action: "create"
+      model: "strategy_kpi"
+      save_as: "kpi"
+      as_user: "validator"
+      values:
+        objective_id: "REC: objective.id"
+        measure_id: "REC: measure.id"
+        name: "Evidence KPI"
+        weight: 100.0
+        target: 200.0
+    - step: "Create target"
+      action: "create"
+      model: "strategy_kpi.target"
+      save_as: "target"
+      as_user: "validator"
+      values:
+        kpi_id: "REC: kpi.id"
+        date_start: 2026-01-01
+        date_end: 2026-03-31
+        target: 200.0
+    - step: "Create measurement"
+      action: "create"
+      model: "strategy_kpi.measurement"
+      save_as: "measurement"
+      as_user: "validator"
+      values:
+        target_id: "REC: target.id"
+        date: 2026-02-15
+        manual_value: 150.0
+    - step: "Create initiative"
+      action: "create"
+      model: "strategy_initiative"
+      save_as: "init"
+      as_user: "validator"
+      values:
+        title: "Test initiative title"
+        plan_id: "REC: plan.id"
+        progress_method: "milestone"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create milestone"
+      action: "create"
+      model: "strategy_initiative.milestone"
+      save_as: "milestone"
+      as_user: "validator"
+      values:
+        initiative_id: "REC: init.id"
+        name: "Evidence milestone"
+        weight: 100.0
+
+scenarios:
+  - name: "Default E0 evidence level exists"
+    steps:
+      - step: "Get the E0 level"
+        action: "ref"
+        xml_id: "ssi_strategic_management.strategy_evidence_level_e0"
+        save_as: "level_e0"
+      - step: "Assert E0 data"
+        action: "assert"
+        target: "level_e0"
+        asserts:
+          code:
+            type: "value"
+            expected: "E0"
+          sequence:
+            type: "value"
+            expected: 0
+
+  - name: "Create evidence level and reject a duplicate code"
+    steps:
+      - step: "Create level E1 as configurator"
+        action: "create"
+        model: "strategy_evidence_level"
+        save_as: "level_e1"
+        as_user: "configurator"
+        values:
+          name: "Self Declared"
+          code: "E1"
+          sequence: 10
+      - step: "Assert created"
+        action: "assert"
+        target: "level_e1"
+        asserts:
+          code:
+            type: "value"
+            expected: "E1"
+          sequence:
+            type: "value"
+            expected: 10
+      - step: "Create a second level with the same code"
+        action: "create"
+        model: "strategy_evidence_level"
+        as_user: "configurator"
+        expect_error:
+          type: "UserError"
+          message_contains: "Dupilicate code"
+        values:
+          name: "Duplicate Level"
+          code: "E1"
+          sequence: 20
+
+  - name: "Internal user cannot create evidence level"
+    steps:
+      - step: "Create level as plain internal user"
+        action: "create"
+        model: "strategy_evidence_level"
+        as_user: "plain_user"
+        expect_error:
+          type: "AccessError"
+        values:
+          name: "Denied level"
+          code: "DNY"
+          sequence: 30
+
+  - name: "Milestone and measurement store the evidence level"
+    steps:
+      - step: "Get the E0 level"
+        action: "ref"
+        xml_id: "ssi_strategic_management.strategy_evidence_level_e0"
+        save_as: "level_e0"
+      - step: "Set the level on the milestone"
+        action: "write"
+        target: "milestone"
+        as_user: "validator"
+        values:
+          evidence_level_id: "REC: level_e0.id"
+      - step: "Assert the milestone level"
+        action: "assert"
+        target: "milestone"
+        asserts:
+          evidence_level_id:
+            type: "m2o"
+            expected: "REC: level_e0"
+      - step: "Set the level on the measurement"
+        action: "write"
+        target: "measurement"
+        as_user: "validator"
+        values:
+          evidence_level_id: "REC: level_e0.id"
+      - step: "Assert the measurement level"
+        action: "assert"
+        target: "measurement"
+        asserts:
+          evidence_level_id:
+            type: "m2o"
+            expected: "REC: level_e0"

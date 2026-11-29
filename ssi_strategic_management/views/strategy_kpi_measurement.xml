@@ -37,6 +37,7 @@
             <field name="mode" />
             <field name="date" />
             <field name="value" />
+            <field name="evidence_level_id" />
             <field name="user_id" />
         </tree>
     </field>
@@ -57,6 +58,7 @@
                     <field name="override_automatic" />
                     <field name="dissenting_note" />
                     <field name="value" />
+                    <field name="evidence_level_id" />
                     <field name="user_id" />
                     <field name="note" />
                 </group>

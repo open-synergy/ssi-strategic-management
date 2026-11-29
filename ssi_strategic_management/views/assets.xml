@@ -27,6 +27,10 @@
             />
             <script
                 type="text/javascript"
+                src="/ssi_strategic_management/static/tests/tours/strategy_evidence_level_tour.js"
+            />
+            <script
+                type="text/javascript"
                 src="/ssi_strategic_management/static/tests/tours/strategy_plan_tour.js"
             />
             <script

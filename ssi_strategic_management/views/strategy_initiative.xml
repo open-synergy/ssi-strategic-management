@@ -148,6 +148,7 @@
                             <field name="is_done" />
                             <field name="date_done" />
                             <field name="evidence" />
+                            <field name="evidence_level_id" />
                         </tree>
                         <form>
                             <group name="milestone_form_1" colspan="4" col="2">
@@ -157,6 +158,7 @@
                                 <field name="is_done" />
                                 <field name="date_done" />
                                 <field name="evidence" />
+                                <field name="evidence_level_id" />
                             </group>
                         </form>
                     </field>
