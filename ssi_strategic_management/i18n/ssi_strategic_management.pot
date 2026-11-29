@@ -83,6 +83,11 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__action_ids
+msgid "Actions"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__active
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__active
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__active
@@ -423,6 +428,12 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_initiative__contribution_status__candidate
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_objective_influence__status__candidate
+msgid "Candidate"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.actions.act_window,name:ssi_strategic_management.strategy_capability_action
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__capability_ids
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__capability_ids
@@ -467,6 +478,19 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__cascade_method
 msgid "Cascade Method"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__influenced_by_ids
+msgid ""
+"Cause and effect links from the objectives that influence this objective."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__influence_ids
+msgid ""
+"Cause and effect links from this objective to the objectives that it "
+"influences, with their status and evidence."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -632,6 +656,16 @@ msgid "Contribute to Parent"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__contribution_evidence
+msgid "Contribution Evidence"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__contribution_status
+msgid "Contribution Status"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__weight
 msgid "Contribution Weight (%)"
 msgstr ""
@@ -644,6 +678,19 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__corrective_action
 msgid "Corrective Action"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_review_corrective_action_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_review_corrective_action_menu
+msgid "Corrective Actions"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__action_ids
+msgid ""
+"Corrective actions that follow from this line, each with a type, a subject "
+"and a state."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -665,10 +712,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__create_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__create_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__create_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__create_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__create_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__create_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__create_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__create_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__create_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__create_uid
@@ -688,10 +737,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__create_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__create_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__create_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__create_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__create_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__create_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__create_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__create_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__create_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__create_date
@@ -885,6 +936,7 @@ msgstr ""
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__description
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__description
 msgid "Description"
 msgstr ""
 
@@ -925,10 +977,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__display_name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__display_name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__display_name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__display_name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__display_name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__display_name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__display_name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__display_name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__display_name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__display_name
@@ -965,6 +1019,8 @@ msgstr ""
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative_milestone__is_done
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__state__done
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_action_view_search
 msgid "Done"
 msgstr ""
 
@@ -1017,6 +1073,7 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__evidence
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative_milestone__evidence
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__evidence
 msgid "Evidence"
 msgstr ""
 
@@ -1036,6 +1093,18 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability_assessment__evidence
 msgid "Evidence that backs the level of this assessment."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__contribution_evidence
+msgid ""
+"Evidence that supports or refutes the contribution of this initiative to its"
+" objectives and KPIs."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective_influence__evidence
+msgid "Evidence that supports or refutes this link."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -1154,6 +1223,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_measurement_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_action_view_search
 msgid "Group By"
 msgstr ""
 
@@ -1194,6 +1264,22 @@ msgstr ""
 msgid ""
 "Highest score a realization can receive. Copied from the measure and "
 "editable."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective_influence__status
+msgid ""
+"How far the cause and effect link is supported by evidence: Hypothesis = "
+"assumed, Candidate = first evidence found, Proven = confirmed, Rejected = "
+"refuted."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__contribution_status
+msgid ""
+"How far the link between this initiative and its objectives and KPIs is "
+"supported by evidence: Hypothesis = assumed, Candidate = first evidence "
+"found, Proven = confirmed, Rejected = refuted."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -1254,6 +1340,12 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_initiative__contribution_status__hypothesis
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_objective_influence__status__hypothesis
+msgid "Hypothesis"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__id
@@ -1266,10 +1358,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__id
@@ -1353,15 +1447,24 @@ msgid "Indicator Type"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__influenced_by_ids
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_form
+msgid "Influenced By"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__influence_ids
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_form
 msgid "Influences"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_review_action.py:0
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative_milestone__initiative_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__initiative_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__initiative_id
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_line__line_type__initiative
+#, python-format
 msgid "Initiative"
 msgstr ""
 
@@ -1373,6 +1476,13 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__initiative_id
 msgid "Initiative that is reviewed."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__initiative_id
+msgid ""
+"Initiative that this action is about. Required to revise or stop an "
+"initiative."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -1429,12 +1539,15 @@ msgid "Is Follower"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_review_action.py:0
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__kpi_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__kpi_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__kpi_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__kpi_id
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_line__line_type__kpi
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_measurement_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_search
+#, python-format
 msgid "KPI"
 msgstr ""
 
@@ -1476,6 +1589,11 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_score_range__kpi_id
 msgid "KPI that owns this score range line."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__kpi_id
+msgid "KPI that this action is about. Required to revise a target or a KPI."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -1525,6 +1643,11 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__action_type
+msgid "Kind of correction that is decided."
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__name
 msgid "Label"
 msgstr ""
@@ -1559,10 +1682,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure____last_update
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range____last_update
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence____last_update
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective____last_update
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan____last_update
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type____last_update
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action____last_update
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line____last_update
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category____last_update
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range____last_update
@@ -1582,10 +1707,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__write_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__write_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__write_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__write_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__write_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__write_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__write_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__write_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__write_uid
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__write_uid
@@ -1605,10 +1732,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__write_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__write_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__write_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__write_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__write_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__write_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__write_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__write_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__write_date
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__write_date
@@ -1953,6 +2082,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__name
 msgid "Name"
 msgstr ""
@@ -1960,6 +2090,13 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__name
 msgid "Name of the KPI."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__name
+msgid ""
+"Name of the line, built from its type and the objective, KPI or initiative "
+"it reviews."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -1972,6 +2109,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__need_validation
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__need_validation
 msgid "Need Validation"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__action_type__new_initiative
+msgid "New Initiative"
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -2132,6 +2274,7 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__objective_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__objective_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__objective_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__objective_id
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_line__line_type__objective
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_search
@@ -2160,8 +2303,23 @@ msgid "Objective Type"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective_influence__source_objective_id
+msgid "Objective that influences the target objective."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective_influence__target_objective_id
+msgid "Objective that is influenced by the source objective."
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__objective_id
 msgid "Objective that is reviewed, or the objective of the reviewed KPI."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__objective_id
+msgid "Objective that this action is about."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -2190,13 +2348,6 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__child_ids
 msgid "Objectives that are cascaded from this objective."
-msgstr ""
-
-#. module: ssi_strategic_management
-#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__influence_ids
-msgid ""
-"Objectives that are influenced by this objective (cause and effect links of "
-"the strategy map)."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -2237,6 +2388,12 @@ msgid "On Track"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__state__open
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_action_view_search
+msgid "Open"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__sequence
 msgid ""
 "Order of the evidence level. Lower values are weaker evidence and appear "
@@ -2246,6 +2403,11 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative_milestone__sequence
 msgid "Order of the milestone inside the initiative."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__action_type__other
+msgid "Other"
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -2323,6 +2485,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__plan_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__plan_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__plan_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__plan_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__plan_id
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_assessment_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_initiative_view_search
@@ -2442,6 +2605,12 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_initiative__contribution_status__proven
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_objective_influence__status__proven
+msgid "Proven"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__python_code
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__python_code
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_initiative__progress_method__python
@@ -2547,6 +2716,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_initiative__rejected
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__rejected
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__rejected
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_initiative__contribution_status__rejected
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_objective_influence__status__rejected
 msgid "Rejected"
 msgstr ""
 
@@ -2604,8 +2775,25 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__review_id
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__review_id
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_action_view_search
 msgid "Review"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__line_id
+msgid "Review Line"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__line_id
+msgid "Review line that this action follows from."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__review_id
+msgid "Review that this action belongs to."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -2625,6 +2813,21 @@ msgstr ""
 #: model:ir.actions.act_window,name:ssi_strategic_management.strategy_review_action
 #: model:ir.ui.menu,name:ssi_strategic_management.strategy_review_menu
 msgid "Reviews"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__action_type__revise_initiative
+msgid "Revise Initiative"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__action_type__revise_kpi
+msgid "Revise KPI"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__action_type__revise_target
+msgid "Revise Target"
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -2824,6 +3027,11 @@ msgid "Snapshot Lines"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__source_objective_id
+msgid "Source Objective"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_initiative__open_ok
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__open_ok
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__open_ok
@@ -2838,7 +3046,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__state
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__state
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__state
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__state
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_action_view_search
 msgid "State"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__status
+msgid "Status"
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -2857,6 +3072,11 @@ msgid ""
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__action_type__stop_initiative
+msgid "Stop Initiative"
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -2998,6 +3218,11 @@ msgid "Strategy Objective"
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_objective_influence
+msgid "Strategy Objective - Influence"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model,name:ssi_strategic_management.model_strategy_perspective
 #: model:res.groups,name:ssi_strategic_management.strategy_perspective_group
 msgid "Strategy Perspective"
@@ -3021,6 +3246,11 @@ msgstr ""
 #: model:ir.module.category,name:ssi_strategic_management.strategy_review_data_ownership_module_category
 #: model:ir.module.category,name:ssi_strategic_management.strategy_review_workflow_module_category
 msgid "Strategy Review"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_review_action
+msgid "Strategy Review - Corrective Action"
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -3052,6 +3282,11 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__plan_id
 msgid "Strategy plan of the objective of the KPI."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective_influence__plan_id
+msgid "Strategy plan of the source objective."
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -3105,6 +3340,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__target
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_measurement_view_search
 msgid "Target"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__target_objective_id
+msgid "Target Objective"
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -3188,7 +3428,9 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__action_type
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__line_type
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_action_view_search
 msgid "Type"
 msgstr ""
 
@@ -3441,6 +3683,11 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__description
+msgid "What has to be done."
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__description
 msgid ""
 "What the organization must be able to do for this capability. The internal "
@@ -3455,6 +3702,11 @@ msgstr ""
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__data_source
 msgid "Where the realization data of this measure comes from."
+msgstr ""
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__state
+msgid "Whether the action is still to be done or already done."
 msgstr ""
 
 #. module: ssi_strategic_management
