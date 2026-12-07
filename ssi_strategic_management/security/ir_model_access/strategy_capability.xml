@@ -21,15 +21,6 @@
     <field name="perm_write" eval="0" />
     <field name="perm_unlink" eval="0" />
 </record>
-<record id="strategy_capability_initiative_viewer_access" model="ir.model.access">
-    <field name="name">strategy_capability - initiative viewer</field>
-    <field name="model_id" ref="model_strategy_capability" />
-    <field name="group_id" ref="strategy_initiative_viewer_group" />
-    <field name="perm_read" eval="1" />
-    <field name="perm_create" eval="0" />
-    <field name="perm_write" eval="0" />
-    <field name="perm_unlink" eval="0" />
-</record>
 <record id="strategy_capability_plan_viewer_access" model="ir.model.access">
     <field name="name">strategy_capability - plan viewer</field>
     <field name="model_id" ref="model_strategy_capability" />

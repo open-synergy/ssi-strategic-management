@@ -25,9 +25,8 @@
    the corrective actions of that line.
 5. Click the **New** button. **(14.0: "Create")**
 6. Fill in the required fields. The **Review Line** is already filled in with the line,
-   and so are the **Objective**, the **KPI** and the **Initiative** of the line:
-   - **Type** _(required)_: Select **Revise Target**, **Revise KPI**, **Revise
-     Initiative**, **Stop Initiative**, **New Initiative** or **Other**.
+   and so are the **Objective** and the **KPI** of the line:
+   - **Type** _(required)_: Select **Revise Target**, **Revise KPI** or **Other**.
    - **Description** _(required)_: Describe what has to be done.
 7. Click **Save**.
 8. Click the name of the review in the breadcrumb to go back to the review.

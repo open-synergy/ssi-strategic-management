@@ -102,12 +102,9 @@
                             <field name="line_type" readonly="1" />
                             <field name="objective_id" readonly="1" />
                             <field name="kpi_id" readonly="1" />
-                            <field name="initiative_id" readonly="1" />
                             <field name="target" readonly="1" />
                             <field name="realization" readonly="1" />
                             <field name="score" readonly="1" />
-                            <field name="progress" readonly="1" />
-                            <field name="health" readonly="1" />
                             <field name="comment" />
                             <field name="corrective_action" />
                             <field name="action_count" readonly="1" />
@@ -123,12 +120,9 @@
                                 <field name="line_type" readonly="1" />
                                 <field name="objective_id" readonly="1" />
                                 <field name="kpi_id" readonly="1" />
-                                <field name="initiative_id" readonly="1" />
                                 <field name="target" readonly="1" />
                                 <field name="realization" readonly="1" />
                                 <field name="score" readonly="1" />
-                                <field name="progress" readonly="1" />
-                                <field name="health" readonly="1" />
                                 <field name="comment" />
                                 <field name="corrective_action" />
                             </group>
@@ -137,7 +131,6 @@
                                     <field name="action_type" />
                                     <field name="objective_id" />
                                     <field name="kpi_id" />
-                                    <field name="initiative_id" />
                                     <field name="description" />
                                     <field name="state" />
                                 </tree>
@@ -146,7 +139,6 @@
                                         <field name="action_type" />
                                         <field name="objective_id" />
                                         <field name="kpi_id" />
-                                        <field name="initiative_id" />
                                         <field name="description" />
                                         <field name="state" />
                                     </group>

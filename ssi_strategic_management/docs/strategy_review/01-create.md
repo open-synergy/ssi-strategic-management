@@ -9,11 +9,11 @@
 
 ## Pre-Condition
 
-- **Data:** A **Plan** exists (see `strategy_plan`) with the objectives, the KPI targets
-  and the initiatives to review.
-- **Data:** For the Take Snapshot step, the plan has at least one objective, KPI target
-  or initiative that falls inside the review period (and inside the department, when one
-  is chosen).
+- **Data:** A **Plan** exists (see `strategy_plan`) with the objectives and the KPI
+  targets to review.
+- **Data:** For the Take Snapshot step, the plan has at least one objective or KPI
+  target that falls inside the review period (and inside the department, when one is
+  chosen).
 - **Access:** User is in group `User` (`strategy_review_user_group`) or the higher
   `Validator` group, which includes it.
 
@@ -29,14 +29,14 @@
    - **Date End** _(required)_: Enter the last day of the reviewed period.
    - **Responsible**: automatically filled with the current user. Change if needed.
 4. Optionally fill in the other fields:
-   - **Department**: Select a department to review only its objectives and initiatives.
-     Leave it empty to review the whole plan.
+   - **Department**: Select a department to review only its objectives. Leave it empty
+     to review the whole plan.
    - On the **Summary** tab, type the conclusion of the review.
 5. Click **Save**.
 6. On the **Snapshot** tab, click the **Take Snapshot** button. The tab lists one line
    for every objective of the plan, one line for every KPI of those objectives that has
-   a target overlapping the review period, and one line for every initiative. Click the
-   button again to refresh the snapshot — the existing lines are replaced.
+   a target overlapping the review period. Click the button again to refresh the
+   snapshot — the existing lines are replaced.
 7. Optionally, type a **Comment** and a **Corrective Action** on any line. Structured
    corrective actions are opened and created from the **Corrective Actions** button of
    the line (see `16-open-corrective-actions`).

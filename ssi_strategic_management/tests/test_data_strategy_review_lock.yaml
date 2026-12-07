@@ -15,7 +15,6 @@ setup:
                 "REF: base.group_user",
                 "REF: ssi_strategic_management.strategy_plan_validator_group",
                 "REF: ssi_strategic_management.strategy_objective_validator_group",
-                "REF: ssi_strategic_management.strategy_initiative_validator_group",
                 "REF: ssi_strategic_management.strategy_review_validator_group",
                 "REF: ssi_strategic_management.strategy_measure_group",
               ],

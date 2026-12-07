@@ -31,7 +31,6 @@ setup:
                 "REF: base.group_user",
                 "REF: ssi_strategic_management.strategy_plan_validator_group",
                 "REF: ssi_strategic_management.strategy_objective_validator_group",
-                "REF: ssi_strategic_management.strategy_initiative_validator_group",
                 "REF: ssi_strategic_management.strategy_capability_group",
               ],
             ]
@@ -71,17 +70,6 @@ setup:
         plan_id: "REC: plan.id"
         department_id: "REC: dept.id"
         perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
-    - step: "Create initiative"
-      action: "create"
-      model: "strategy_initiative"
-      save_as: "init"
-      as_user: "validator"
-      values:
-        title: "Test initiative title"
-        plan_id: "REC: plan.id"
-        progress_method: "milestone"
-        date_start: 2026-01-01
-        date_end: 2026-12-31
     - step: "Get the E0 evidence level"
       action: "ref"
       xml_id: "ssi_strategic_management.strategy_evidence_level_e0"
@@ -119,31 +107,6 @@ scenarios:
             check: "contains"
             expected_records:
               - "REC: capability"
-
-  - name: "Capability linked from an initiative shows on the capability"
-    steps:
-      - step: "Create capability"
-        action: "create"
-        model: "strategy_capability"
-        save_as: "capability"
-        values:
-          name: "Financial governance"
-          code: "EVAL: 'CAP%s' % datetime.now().strftime('%H%M%S%f')"
-      - step: "Link the capability from the initiative"
-        action: "write"
-        target: "init"
-        as_user: "validator"
-        values:
-          capability_ids: [[6, 0, ["REC: capability.id"]]]
-      - step: "Assert the capability lists the initiative"
-        action: "assert"
-        target: "capability"
-        asserts:
-          initiative_ids:
-            type: "m2m"
-            check: "contains"
-            expected_records:
-              - "REC: init"
 
   - name: "Assessment stores level, evidence and evidence level"
     steps:

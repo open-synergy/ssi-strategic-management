@@ -15,9 +15,9 @@ class StrategyReview(models.Model):
     A review freezes the scores of a plan for a period, optionally for
     one department only. Taking a snapshot copies the score of every
     objective, the target, the realization and the score of every KPI
-    target that overlaps the period, and the progress and health of
-    every initiative, together with the score of the plan. The copies
-    stay untouched when their sources change afterwards.
+    target that overlaps the period, together with the score of the
+    plan. The copies stay untouched when their sources change
+    afterwards.
 
     The review moves through ``draft`` -> ``confirm`` (approval) ->
     ``done``, with ``cancel`` available from ``draft``, ``confirm`` and
@@ -179,20 +179,6 @@ class StrategyReview(models.Model):
             domain.append(("department_id", "=", self.department_id.id))
         return self.env["strategy_objective"].sudo().search(domain)
 
-    def _get_snapshot_initiatives(self):
-        """Return the initiatives that the snapshot copies.
-
-        When the review has a department only the initiatives of that
-        department are copied.
-
-        :return: recordset of initiatives of the plan of the review
-        """
-        self.ensure_one()
-        domain = [("plan_id", "=", self.plan_id.id)]
-        if self.department_id:
-            domain.append(("department_id", "=", self.department_id.id))
-        return self.env["strategy_initiative"].sudo().search(domain)
-
     def _get_snapshot_target(self, kpi):
         """Pick the target of a KPI that the snapshot copies.
 
@@ -214,8 +200,8 @@ class StrategyReview(models.Model):
 
         Every objective gives a line with its score, followed by one
         line for each of its KPIs that has a target in the period, with
-        the target, the realization and the score of that target. The
-        initiatives follow, with their progress and health.
+        the target, the realization and the score of that target.
+        Extension point: glue modules append their own lines.
 
         :return: list of ``create`` commands for ``line_ids``
         """
@@ -250,19 +236,6 @@ class StrategyReview(models.Model):
                             },
                         )
                     )
-        for initiative in self._get_snapshot_initiatives():
-            result.append(
-                (
-                    0,
-                    0,
-                    {
-                        "line_type": "initiative",
-                        "initiative_id": initiative.id,
-                        "progress": initiative.progress,
-                        "health": initiative.health,
-                    },
-                )
-            )
         return result
 
     def action_take_snapshot(self):

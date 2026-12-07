@@ -14,7 +14,7 @@ class TestStrategyEvidenceLevelRestrict(YamlTransactionCase):
     """Cover the delete restriction of ``strategy_evidence_level``."""
 
     def setUp(self):
-        """Create a milestone that uses an evidence level.
+        """Create a capability assessment that uses an evidence level.
 
         :return: None
         """
@@ -36,30 +36,23 @@ class TestStrategyEvidenceLevelRestrict(YamlTransactionCase):
                 "date_end": "2026-12-31",
             }
         )
-        department = env["hr.department"].create({"name": "Evidence Test Dept"})
-        initiative = env["strategy_initiative"].create(
-            {
-                "title": "Evidence test initiative",
-                "plan_id": plan.id,
-                "department_id": department.id,
-                "progress_method": "manual",
-                "date_start": "2026-01-01",
-                "date_end": "2026-12-31",
-            }
+        capability = env["strategy_capability"].create(
+            {"name": "Evidence test capability", "code": "EVC"}
         )
         self.level = env["strategy_evidence_level"].create(
             {"name": "Restrict level", "code": "RST", "sequence": 5}
         )
-        self.milestone = env["strategy_initiative.milestone"].create(
+        self.assessment = env["strategy_capability.assessment"].create(
             {
-                "initiative_id": initiative.id,
-                "name": "Evidence milestone",
+                "capability_id": capability.id,
+                "plan_id": plan.id,
+                "level": "2",
                 "evidence_level_id": self.level.id,
             }
         )
 
     def test_unlink_used_level_is_restricted(self):
-        """Reject deleting an evidence level that a milestone uses.
+        """Reject deleting an evidence level that an assessment uses.
 
         Pure Python because of P5 and L-22: ``ondelete="restrict"`` fails
         in PostgreSQL with ``IntegrityError``, which ``expect_error`` does

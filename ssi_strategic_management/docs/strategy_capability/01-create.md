@@ -30,5 +30,5 @@
 ## Post-Condition
 
 - A new Capability record is created and active.
-- The new Capability becomes selectable on the **Capabilities** tab of objectives and
-  initiatives, and on capability assessments.
+- The new Capability becomes selectable on the **Capabilities** tab of objectives and on
+  capability assessments.

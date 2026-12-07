@@ -16,14 +16,13 @@ MODULE = "ssi_strategic_management"
 TABLES = (
     "strategy_plan",
     "strategy_objective",
-    "strategy_initiative",
     "strategy_review",
 )
 
 
 @tagged("post_install", "-at_install")
 class TestStrategyTitle(YamlTransactionCase):
-    """Cover the title of plan, objective, initiative and review.
+    """Cover the title of plan, objective and review.
 
     The positive display name scenarios live in YAML. This class holds
     the checks the YAML runner cannot express: the database level
@@ -32,7 +31,7 @@ class TestStrategyTitle(YamlTransactionCase):
     """
 
     def setUp(self):
-        """Create one titled document of each of the four models.
+        """Create one titled document of each of the three models.
 
         :return: None
         """
@@ -54,15 +53,12 @@ class TestStrategyTitle(YamlTransactionCase):
         self.objective = env["strategy_objective"].create(
             self._vals("strategy_objective", True)
         )
-        self.initiative = env["strategy_initiative"].create(
-            self._vals("strategy_initiative", True)
-        )
         self.review = env["strategy_review"].create(self._vals("strategy_review", True))
 
     def _vals(self, model, with_title, title="Growth"):
         """Return valid create values for a model.
 
-        :param model: technical name of one of the four models
+        :param model: technical name of one of the three models
         :param with_title: whether the ``title`` key is included
         :param title: the title to write when it is included
         :return: dict of values for ``create``
@@ -80,14 +76,6 @@ class TestStrategyTitle(YamlTransactionCase):
                 "department_id": self.department.id,
                 "perspective_id": self.perspective.id,
             }
-        elif model == "strategy_initiative":
-            vals = {
-                "plan_id": self.plan.id,
-                "department_id": self.department.id,
-                "progress_method": "manual",
-                "date_start": "2026-01-01",
-                "date_end": "2026-12-31",
-            }
         elif model == "strategy_review":
             vals = {
                 "plan_id": self.plan.id,
@@ -99,7 +87,7 @@ class TestStrategyTitle(YamlTransactionCase):
         return vals
 
     def test_title_is_required(self):
-        """Reject a create without title in all four models.
+        """Reject a create without title in all three models.
 
         Pure Python because of P5 and L-22: a ``required`` column without
         a value fails in PostgreSQL with ``IntegrityError``, which
@@ -120,7 +108,7 @@ class TestStrategyTitle(YamlTransactionCase):
         return value of ``name_search``, so the YAML runner cannot assert
         on it.
         """
-        for record in (self.plan, self.objective, self.initiative, self.review):
+        for record in (self.plan, self.objective, self.review):
             found = self.env[record._name].name_search("Grow")
             self.assertIn(record.id, [item[0] for item in found], record._name)
             missing = self.env[record._name].name_search("No such title")
@@ -146,10 +134,15 @@ class TestStrategyTitle(YamlTransactionCase):
         """Fill a NULL title with the document number.
 
         Pure Python because of P10 and L-11: the script must be loaded
-        from its file, which ``EVAL:`` cannot do.
+        from its file, which ``EVAL:`` cannot do. The old initiative
+        table is planted, because the script still fills it on an
+        upgrade from a version older than 14.0.1.9.0, before the
+        version 14.0.2.0.0 renames it.
         """
         cr = self.env.cr
         self.env["strategy_plan"].flush()
+        cr.execute("CREATE TABLE strategy_initiative (id SERIAL, name VARCHAR)")
+        cr.execute("INSERT INTO strategy_initiative (name) VALUES ('MIG-INI')")
         for index, table in enumerate(TABLES):
             cr.execute("ALTER TABLE %s ALTER COLUMN title DROP NOT NULL" % table)
             cr.execute(
@@ -162,6 +155,8 @@ class TestStrategyTitle(YamlTransactionCase):
                 "SELECT title FROM %s" % table + " WHERE name = %s", ("MIG-%s" % index,)
             )
             self.assertEqual(cr.fetchone()[0], "MIG-%s" % index, table)
+        cr.execute("SELECT title FROM strategy_initiative")
+        self.assertEqual(cr.fetchone()[0], "MIG-INI")
 
     def test_post_migration_rebuilds_display_name(self):
         """Rebuild a stale stored display name from number and title.
@@ -178,5 +173,5 @@ class TestStrategyTitle(YamlTransactionCase):
         self._load_script("post-migration.py").migrate(cr, "14.0.1.8.1")
         for model in TABLES:
             self.env[model].invalidate_cache()
-        for record in (self.plan, self.objective, self.initiative, self.review):
+        for record in (self.plan, self.objective, self.review):
             self.assertEqual(record.display_name, "Growth", record._name)

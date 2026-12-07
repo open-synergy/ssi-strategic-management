@@ -8,8 +8,8 @@ from odoo import api, fields, models
 class StrategyReviewLine(models.Model):
     """Represents one snapshot line of a strategy review.
 
-    A line copies the figures of an objective, of a KPI target or of an
-    initiative at the time the snapshot was taken. The figures are plain
+    A line copies the figures of an objective or of a KPI target at the
+    time the snapshot was taken. The figures are plain
     copies, not related or computed fields, so they stay as they were
     when their sources change. Only the comment and the corrective
     action are written by the reviewers.
@@ -25,7 +25,7 @@ class StrategyReviewLine(models.Model):
         store=True,
         compute_sudo=True,
         help="Name of the line, built from its type and the objective, "
-        "KPI or initiative it reviews.",
+        "KPI it reviews.",
     )
     review_id = fields.Many2one(
         string="Review",
@@ -39,10 +39,9 @@ class StrategyReviewLine(models.Model):
         selection=[
             ("objective", "Objective"),
             ("kpi", "KPI"),
-            ("initiative", "Initiative"),
         ],
         required=True,
-        help="What this line reviews: an objective, a KPI or an " "initiative.",
+        help="What this line reviews: an objective or a KPI.",
     )
     objective_id = fields.Many2one(
         string="Objective",
@@ -56,12 +55,6 @@ class StrategyReviewLine(models.Model):
         ondelete="set null",
         help="KPI that is reviewed.",
     )
-    initiative_id = fields.Many2one(
-        string="Initiative",
-        comodel_name="strategy_initiative",
-        ondelete="set null",
-        help="Initiative that is reviewed.",
-    )
     target = fields.Float(
         string="Target",
         help="Target of the KPI at the time of the snapshot.",
@@ -74,19 +67,6 @@ class StrategyReviewLine(models.Model):
         string="Score",
         help="Score of the objective or of the KPI target at the time of "
         "the snapshot.",
-    )
-    progress = fields.Float(
-        string="Progress (%)",
-        help="Progress of the initiative at the time of the snapshot.",
-    )
-    health = fields.Selection(
-        string="Health",
-        selection=[
-            ("green", "On Track"),
-            ("yellow", "At Risk"),
-            ("red", "Off Track"),
-        ],
-        help="Health of the initiative at the time of the snapshot.",
     )
     comment = fields.Text(
         string="Comment",
@@ -117,7 +97,6 @@ class StrategyReviewLine(models.Model):
         "line_type",
         "objective_id.display_name",
         "kpi_id.name",
-        "initiative_id.display_name",
     )
     def _compute_name(self):
         """Build the name of the line from its type and its subject."""
@@ -129,8 +108,6 @@ class StrategyReviewLine(models.Model):
                 subject = record.objective_id.display_name
             elif record.line_type == "kpi":
                 subject = record.kpi_id.name
-            elif record.line_type == "initiative":
-                subject = record.initiative_id.display_name
             if record.line_type:
                 result = "%s: %s" % (labels[record.line_type], subject or "")
             record.name = result
@@ -148,7 +125,7 @@ class StrategyReviewLine(models.Model):
         The window action of the Corrective Actions menu is read and
         narrowed to this line. The default values of its context tie
         every action created from there to the line and to the
-        objective, KPI or initiative that the line reviews.
+        objective or KPI that the line reviews.
 
         :return: window action dictionary that lists the actions of
             the line in the current window, so that the breadcrumb
@@ -166,7 +143,6 @@ class StrategyReviewLine(models.Model):
                     "default_line_id": self.id,
                     "default_objective_id": self.objective_id.id,
                     "default_kpi_id": self.kpi_id.id,
-                    "default_initiative_id": self.initiative_id.id,
                 },
                 "target": "current",
             }

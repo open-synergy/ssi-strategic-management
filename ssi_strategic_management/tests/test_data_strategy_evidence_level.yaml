@@ -40,7 +40,6 @@ setup:
                 "REF: base.group_user",
                 "REF: ssi_strategic_management.strategy_plan_validator_group",
                 "REF: ssi_strategic_management.strategy_objective_validator_group",
-                "REF: ssi_strategic_management.strategy_initiative_validator_group",
                 "REF: ssi_strategic_management.strategy_measure_group",
               ],
             ]
@@ -120,26 +119,6 @@ setup:
         target_id: "REC: target.id"
         date: 2026-02-15
         manual_value: 150.0
-    - step: "Create initiative"
-      action: "create"
-      model: "strategy_initiative"
-      save_as: "init"
-      as_user: "validator"
-      values:
-        title: "Test initiative title"
-        plan_id: "REC: plan.id"
-        progress_method: "milestone"
-        date_start: 2026-01-01
-        date_end: 2026-12-31
-    - step: "Create milestone"
-      action: "create"
-      model: "strategy_initiative.milestone"
-      save_as: "milestone"
-      as_user: "validator"
-      values:
-        initiative_id: "REC: init.id"
-        name: "Evidence milestone"
-        weight: 100.0
 
 scenarios:
   - name: "Default E0 evidence level exists"
@@ -245,25 +224,12 @@ scenarios:
         expect_error:
           type: "AccessError"
 
-  - name: "Milestone and measurement store the evidence level"
+  - name: "Measurement stores the evidence level"
     steps:
       - step: "Get the E0 level"
         action: "ref"
         xml_id: "ssi_strategic_management.strategy_evidence_level_e0"
         save_as: "level_e0"
-      - step: "Set the level on the milestone"
-        action: "write"
-        target: "milestone"
-        as_user: "validator"
-        values:
-          evidence_level_id: "REC: level_e0.id"
-      - step: "Assert the milestone level"
-        action: "assert"
-        target: "milestone"
-        asserts:
-          evidence_level_id:
-            type: "m2o"
-            expected: "REC: level_e0"
       - step: "Set the level on the measurement"
         action: "write"
         target: "measurement"

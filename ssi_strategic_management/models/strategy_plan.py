@@ -12,7 +12,7 @@ from odoo.addons.ssi_decorator import ssi_decorator
 class StrategyPlan(models.Model):
     """Represents a strategic plan of the company.
 
-    A plan is the parent document of every objective, KPI and initiative.
+    A plan is the parent document of every objective and KPI.
     It moves through the standard transaction lifecycle: ``draft`` ->
     ``confirm`` (approval) -> ``open`` -> ``done``, with ``cancel``
     available from ``draft``, ``confirm`` and ``open``.
@@ -125,13 +125,6 @@ class StrategyPlan(models.Model):
         inverse_name="plan_id",
         readonly=True,
         help="Strategic objectives that belong to this plan.",
-    )
-    initiative_ids = fields.One2many(
-        string="Initiatives",
-        comodel_name="strategy_initiative",
-        inverse_name="plan_id",
-        readonly=True,
-        help="Strategic initiatives that belong to this plan.",
     )
     vision = fields.Text(
         string="Vision",
