@@ -13,10 +13,5 @@
         "ssi_analytic_budget",
         "web_tour",
     ],
-    "data": [
-        "views/strategy_initiative.xml",
-        "views/strategy_plan.xml",
-        "views/analytic_budget_budget.xml",
-        "views/assets.xml",
-    ],
+    "data": [],
 }
