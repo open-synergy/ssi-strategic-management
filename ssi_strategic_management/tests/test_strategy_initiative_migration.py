@@ -98,8 +98,8 @@ class TestStrategyInitiativeMigration(YamlTransactionCase):
         """
         cr = self.env.cr
         cr.execute(
-            "INSERT INTO ir_model (model, name, state, transient) "
-            "VALUES (%s, %s, 'base', false) RETURNING id",
+            'INSERT INTO ir_model (model, name, state, transient, "order") '
+            "VALUES (%s, %s, 'base', false, 'id') RETURNING id",
             (model, model),
         )
         return cr.fetchone()[0]
