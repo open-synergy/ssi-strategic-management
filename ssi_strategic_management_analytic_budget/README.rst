@@ -6,24 +6,18 @@
 Strategic Management + Analytic Budget Integration
 ==================================================
 
-Glue module between ``ssi_strategic_management`` and ``ssi_analytic_budget``.
-A strategy initiative can be linked to an analytic account and then shows the
-planned cost, the cost realization and the budget absorption of the open and
-done analytic budgets of that account (child accounts included) whose period
-overlaps the period of the initiative. No budget figure is stored on the
-initiative: every figure is computed from the analytic budgets. While an
-initiative is in progress, a budget absorption that is ahead of its progress
-lowers its health. The analytic budget form lists the strategy initiatives that
-use its analytic account. Every initiative also carries a cost category (core
-service, quality improvement or new development), and the plan form shows the
-planned cost and the cost realization of its initiatives per category,
-leaving out the cancelled and rejected ones.
+This module no longer carries any feature. The extension of the strategy
+initiative (analytic account, cost category and budget figures) and the cost
+summary of the strategy plan have moved to the repository
+https://github.com/open-synergy/ssi-portfolio-management, module
+``ssi_portfolio_management_analytic_budget``.
 
-
-Work Instruction
-================
-
-* `Create Initiative <docs/strategy_initiative/01-create.html>`_
+This module stays installed only as a container for the upgrade: its
+migration script hands the ownership of the columns ``analytic_account_id``
+and ``cost_category`` over to ``ssi_portfolio_management_analytic_budget``
+without losing data. Install ``ssi_portfolio_management_analytic_budget``
+instead, and do not uninstall this module before the upgrade to this
+version has finished.
 
 
 Installation
