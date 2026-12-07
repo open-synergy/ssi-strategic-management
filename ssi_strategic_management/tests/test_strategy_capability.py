@@ -14,7 +14,7 @@ class TestStrategyCapability(
     """Cover the capability and capability assessment models.
 
     The scenarios exercise the two-way links of a capability with
-    objectives and initiatives, the data of an assessment, the rule that
+    objectives, the data of an assessment, the rule that
     allows one assessment per capability, plan and date, and the required
     plan and level of an assessment.
     """

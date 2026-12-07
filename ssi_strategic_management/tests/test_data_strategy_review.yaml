@@ -15,7 +15,6 @@ setup:
                 "REF: base.group_user",
                 "REF: ssi_strategic_management.strategy_plan_validator_group",
                 "REF: ssi_strategic_management.strategy_objective_validator_group",
-                "REF: ssi_strategic_management.strategy_initiative_validator_group",
                 "REF: ssi_strategic_management.strategy_review_validator_group",
                 "REF: ssi_strategic_management.strategy_measure_group",
               ],
@@ -105,19 +104,6 @@ scenarios:
           target_id: "REC: target.id"
           date: 2026-02-15
           manual_value: 80.0
-      - step: "Create initiative"
-        action: "create"
-        model: "strategy_initiative"
-        save_as: "initiative"
-        as_user: "validator"
-        values:
-          title: "Test initiative title"
-          plan_id: "REC: plan.id"
-          department_id: "REC: dept_a.id"
-          progress_method: "manual"
-          manual_progress: 40.0
-          date_start: 2026-01-01
-          date_end: 2026-12-31
       - step: "Plan score follows the objective"
         action: "assert"
         target: "plan"
@@ -162,7 +148,7 @@ scenarios:
           line_ids:
             type: "o2m"
             check: "count"
-            expected_count: 3
+            expected_count: 2
       - step: "Find the objective line"
         action: "search"
         model: "strategy_review.line"
@@ -204,37 +190,12 @@ scenarios:
           score:
             type: "value"
             expected: 80.0
-      - step: "Find the initiative line"
-        action: "search"
-        model: "strategy_review.line"
-        domain: [["review_id", "=", "REC: review.id"], ["line_type", "=", "initiative"]]
-        save_as: "line_initiative"
-        expect_count: 1
-      - step: "Initiative line copies progress and health"
-        action: "assert"
-        target: "line_initiative"
-        asserts:
-          initiative_id:
-            type: "m2o"
-            expected: "REC: initiative"
-          progress:
-            type: "value"
-            expected: 40.0
-          health:
-            type: "value"
-            operator: "is_falsy"
       - step: "Change the measurement after the snapshot"
         action: "write"
         target: "measurement"
         as_user: "validator"
         values:
           manual_value: 50.0
-      - step: "Change the initiative progress after the snapshot"
-        action: "write"
-        target: "initiative"
-        as_user: "validator"
-        values:
-          manual_progress: 90.0
       - step: "Sources moved on"
         action: "assert"
         target: "plan"
@@ -259,13 +220,6 @@ scenarios:
           score:
             type: "value"
             expected: 80.0
-      - step: "Initiative line did not change"
-        action: "assert"
-        target: "line_initiative"
-        asserts:
-          progress:
-            type: "value"
-            expected: 40.0
       - step: "Take the snapshot again"
         action: "call"
         target: "review"
@@ -279,7 +233,7 @@ scenarios:
           line_ids:
             type: "o2m"
             check: "count"
-            expected_count: 3
+            expected_count: 2
       - step: "Find the refreshed KPI line"
         action: "search"
         model: "strategy_review.line"
@@ -362,30 +316,6 @@ scenarios:
           date_start: 2026-07-01
           date_end: 2026-09-30
           target: 100.0
-      - step: "Create initiative of department A"
-        action: "create"
-        model: "strategy_initiative"
-        save_as: "initiative_a"
-        as_user: "validator"
-        values:
-          title: "Test initiative title"
-          plan_id: "REC: plan.id"
-          department_id: "REC: dept_a.id"
-          progress_method: "manual"
-          date_start: 2026-01-01
-          date_end: 2026-12-31
-      - step: "Create initiative of department B"
-        action: "create"
-        model: "strategy_initiative"
-        save_as: "initiative_b"
-        as_user: "validator"
-        values:
-          title: "Test initiative title"
-          plan_id: "REC: plan.id"
-          department_id: "REC: dept_b.id"
-          progress_method: "manual"
-          date_start: 2026-01-01
-          date_end: 2026-12-31
       - step: "Create review of department A"
         action: "create"
         model: "strategy_review"
@@ -407,7 +337,7 @@ scenarios:
           line_ids:
             type: "o2m"
             check: "count"
-            expected_count: 2
+            expected_count: 1
       - step: "Find the objective line"
         action: "search"
         model: "strategy_review.line"
@@ -421,19 +351,6 @@ scenarios:
           objective_id:
             type: "m2o"
             expected: "REC: objective_a"
-      - step: "Find the initiative line"
-        action: "search"
-        model: "strategy_review.line"
-        domain: [["review_id", "=", "REC: review.id"], ["line_type", "=", "initiative"]]
-        save_as: "line_initiative"
-        expect_count: 1
-      - step: "Only the initiative of department A is copied"
-        action: "assert"
-        target: "line_initiative"
-        asserts:
-          initiative_id:
-            type: "m2o"
-            expected: "REC: initiative_a"
       - step: "No KPI line without a target in the period"
         action: "search"
         model: "strategy_review.line"
@@ -890,58 +807,6 @@ scenarios:
           state:
             type: "value"
             expected: "done"
-
-  - name: "Stopping an initiative requires the initiative"
-    steps:
-      - step: "Create objective"
-        action: "create"
-        model: "strategy_objective"
-        save_as: "objective"
-        as_user: "validator"
-        values:
-          title: "Test objective title"
-          plan_id: "REC: plan.id"
-          department_id: "REC: dept_a.id"
-          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
-      - step: "Create review"
-        action: "create"
-        model: "strategy_review"
-        save_as: "review"
-        as_user: "validator"
-        values:
-          title: "Test review title"
-          plan_id: "REC: plan.id"
-          date_start: 2026-01-01
-          date_end: 2026-03-31
-      - step: "Take the snapshot"
-        action: "call"
-        target: "review"
-        method: "action_take_snapshot"
-        as_user: "validator"
-        refresh: true
-        asserts:
-          line_ids:
-            type: "o2m"
-            check: "count"
-            expected_count: 1
-      - step: "Find the line"
-        action: "search"
-        model: "strategy_review.line"
-        domain: [["review_id", "=", "REC: review.id"]]
-        save_as: "line"
-        expect_count: 1
-      - step: "Stop initiative action without initiative is rejected"
-        action: "create"
-        model: "strategy_review.action"
-        as_user: "validator"
-        expect_error:
-          type: "ValidationError"
-          message_contains:
-            "The action type Stop Initiative requires the Initiative field."
-        values:
-          line_id: "REC: line.id"
-          action_type: "stop_initiative"
-          description: "Stop the initiative"
 
   - name: "Line counts its corrective actions"
     steps:

@@ -51,7 +51,16 @@ class TestHandoffMigration(YamlTransactionCase):
         """
         cr = self.env.cr
         cr.execute("SELECT id FROM ir_model WHERE model = %s", (MODEL,))
-        model_id = cr.fetchone()[0]
+        row = cr.fetchone()
+        if not row:
+            # The model left the module that owned it, so no row remains.
+            cr.execute(
+                'INSERT INTO ir_model (model, name, state, transient, "order") '
+                "VALUES (%s, %s, 'base', false, 'id') RETURNING id",
+                (MODEL, MODEL),
+            )
+            row = cr.fetchone()
+        model_id = row[0]
         cr.execute(
             "DELETE FROM ir_model_data WHERE module IN %s "
             "AND model IN ('ir.model.fields', 'ir.model.fields.selection') "

@@ -119,4 +119,3 @@ class TestStrategyReview(YamlTransactionCase):  # pylint: disable=too-few-public
         self.assertEqual(result["context"]["default_line_id"], line.id)
         self.assertEqual(result["context"]["default_objective_id"], objective.id)
         self.assertFalse(result["context"]["default_kpi_id"])
-        self.assertFalse(result["context"]["default_initiative_id"])

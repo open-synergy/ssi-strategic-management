@@ -84,7 +84,7 @@ odoo.define("ssi_strategic_management.strategy_review_action_tour", function (re
                 run: "text Tour corrective action description",
             },
 
-            // Flow 4 (KPI, Initiative, Objective) is explicitly optional and
+            // Flow 4 (KPI, Objective) is explicitly optional and
             // is skipped.
 
             // Flow 5 -- Click Save.

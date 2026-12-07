@@ -13,7 +13,7 @@ class StrategyCapability(models.Model):
     It is master data shared by every strategic plan of the company.
     Each plan assesses a capability on a 0 to 4 scale through
     capability assessments, and the capability is linked both ways to
-    the objectives and the initiatives that rely on it or build it.
+    the objectives that rely on it.
     """
 
     _name = "strategy_capability"
@@ -38,14 +38,6 @@ class StrategyCapability(models.Model):
         column1="capability_id",
         column2="objective_id",
         help="Objectives that rely on this capability.",
-    )
-    initiative_ids = fields.Many2many(
-        string="Initiatives",
-        comodel_name="strategy_initiative",
-        relation="rel_strategy_capability_2_initiative",
-        column1="capability_id",
-        column2="initiative_id",
-        help="Initiatives that build this capability.",
     )
     assessment_ids = fields.One2many(
         string="Assessments",

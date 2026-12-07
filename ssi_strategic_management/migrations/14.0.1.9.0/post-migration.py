@@ -24,13 +24,18 @@ MODELS = (
 
 @openupgrade.migrate()
 def migrate(env, version):
-    """Recompute the stored ``display_name`` of the four models.
+    """Recompute the stored ``display_name`` of the models in the registry.
 
     :param env: the migration environment
     :param version: the version being migrated to (unused)
     :return: nothing; recomputes ``display_name`` of every record
     """
     for model in MODELS:
+        if model not in env:
+            # The model left this module (14.0.2.0.0), so a jump from an
+            # older version straight to this one must skip it.
+            _logger.info("Model %s is not in the registry, skipped.", model)
+            continue
         records = env[model].with_context(active_test=False).search([])
         env.add_to_compute(records._fields["display_name"], records)
         records.flush(["display_name"])

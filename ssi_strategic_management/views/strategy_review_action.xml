@@ -44,7 +44,6 @@
             <field name="action_type" />
             <field name="objective_id" />
             <field name="kpi_id" />
-            <field name="initiative_id" />
             <field name="description" />
             <field name="state" />
         </tree>
@@ -63,7 +62,6 @@
                     <field name="action_type" />
                     <field name="objective_id" />
                     <field name="kpi_id" />
-                    <field name="initiative_id" />
                     <field name="description" />
                     <field name="state" />
                 </group>

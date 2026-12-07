@@ -31,5 +31,5 @@
 ## Post-Condition
 
 - A new Evidence Level record is created and active.
-- The new Evidence Level becomes selectable on KPI measurements and initiative
-  milestones.
+- The new Evidence Level becomes selectable on KPI measurements and capability
+  assessments.

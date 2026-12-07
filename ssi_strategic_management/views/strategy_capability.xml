@@ -56,15 +56,6 @@
                         </tree>
                     </field>
                 </page>
-                <page name="initiative" string="Initiatives">
-                    <field name="initiative_ids" colspan="4" nolabel="1">
-                        <tree>
-                            <field name="name" />
-                            <field name="plan_id" />
-                            <field name="state" />
-                        </tree>
-                    </field>
-                </page>
                 <page name="assessment" string="Assessments">
                     <field name="assessment_ids" colspan="4" nolabel="1">
                         <tree>
