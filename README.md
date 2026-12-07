@@ -22,7 +22,7 @@ Available addons
 addon | version | maintainers | summary
 --- | --- | --- | ---
 [ssi_strategic_management](ssi_strategic_management/) | 14.0.1.15.0 |  | Strategic Management
-[ssi_strategic_management_analytic_budget](ssi_strategic_management_analytic_budget/) | 14.0.1.2.0 |  | Strategic Management + Analytic Budget Integration
+[ssi_strategic_management_analytic_budget](ssi_strategic_management_analytic_budget/) | 14.0.2.0.0 |  | Strategic Management + Analytic Budget Integration
 
 [//]: # (end addons)
 
