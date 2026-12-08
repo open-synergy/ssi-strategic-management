@@ -624,3 +624,38 @@ class TestStrategyInitiativeMigration(YamlTransactionCase):
         cr.execute("CREATE TABLE portfolio_component (id SERIAL PRIMARY KEY)")
         with self.assertRaises(RuntimeError):
             script.migrate(cr, "14.0.1.15.0")
+
+    def test_stored_model_names_skip_sql_views(self):
+        """Rename the model names in tables and skip an SQL view.
+
+        Pure Python because of P10 and L-11: the script must be loaded
+        from its file, which ``EVAL:`` cannot do, and the view must be
+        planted with DDL. The view joins two tables, so PostgreSQL
+        cannot update it.
+        """
+        script = self._load_script()
+        cr = self.env.cr
+        cr.execute(
+            "CREATE TABLE test_migration_plain "
+            "(id SERIAL PRIMARY KEY, res_model VARCHAR)"
+        )
+        cr.execute(
+            "INSERT INTO test_migration_plain (res_model) "
+            "VALUES ('strategy_initiative'), ('res.partner')"
+        )
+        cr.execute("CREATE TABLE test_migration_a (id SERIAL, res_model VARCHAR)")
+        cr.execute("CREATE TABLE test_migration_b (id INTEGER)")
+        cr.execute(
+            "CREATE VIEW test_migration_view AS "
+            "SELECT a.id, a.res_model FROM test_migration_a a "
+            "JOIN test_migration_b b ON b.id = a.id"
+        )
+        for model in ("test.migration.plain", "test.migration.view"):
+            model_id = self._model_id(model)
+            self._field_id(model, model_id, "res_model", "char", MODULE)
+        script._rename_stored_model_names(cr)
+        cr.execute("SELECT res_model FROM test_migration_plain ORDER BY id")
+        self.assertEqual(
+            [row[0] for row in cr.fetchall()],
+            ["portfolio_component", "res.partner"],
+        )
