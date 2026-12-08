@@ -389,12 +389,38 @@ def _rename_xmlids(cr):
     openupgrade.rename_xmlids(cr, spec)
 
 
+def _is_plain_table(cr, table):
+    """Tell whether a relation is an ordinary or partitioned table.
+
+    A view, a materialized view or a missing relation is not.
+
+    :param cr: the database cursor
+    :param table: the name of the relation
+    :return: True when the relation is a table in the current schema
+    """
+    cr.execute(
+        """
+        SELECT 1
+        FROM pg_class c
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+        WHERE c.relname = %s
+            AND n.nspname = current_schema()
+            AND c.relkind IN ('r', 'p')
+        """,
+        (table,),
+    )
+    return bool(cr.fetchone())
+
+
 def _rename_stored_model_names(cr):
     """Replace the old model names kept in stored character columns.
 
     Columns such as ``model``, ``model_name`` and ``res_model``, and
     columns related to a ``.model`` field, hold model names as text.
-    The renaming of the models does not reach them.
+    The renaming of the models does not reach them. Relations that are
+    not plain tables, such as the SQL views of the models with
+    ``_auto = False``, are skipped because PostgreSQL refuses to
+    update them.
 
     :param cr: the database cursor
     :return: nothing; updates the matching columns
@@ -415,6 +441,9 @@ def _rename_stored_model_names(cr):
     mapping = dict(MODELS)
     for model, column in cr.fetchall():
         table = openupgrade.get_model2table(model)
+        if not _is_plain_table(cr, table):
+            _logger.debug("Skipped %s.%s: not a plain table.", table, column)
+            continue
         if not openupgrade.column_exists(cr, table, column):
             continue
         cases = sql.SQL(" ").join(
