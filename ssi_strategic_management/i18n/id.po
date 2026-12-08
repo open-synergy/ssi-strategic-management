@@ -1,0 +1,3466 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_strategic_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__name
+msgid "# Document"
+msgstr "No. Dokumen"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_score_range__kpi_id
+msgid "# KPI"
+msgstr "# KPI"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__measure_id
+msgid "# Measure"
+msgstr "# Ukuran"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__category_id
+msgid "# Score Category"
+msgstr "# Kategori Skor"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_capability_assessment__level__0
+msgid "0 - Mandated"
+msgstr "0 - Diwajibkan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_capability_assessment__level__1
+msgid "1 - Designed"
+msgstr "1 - Dirancang"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_capability_assessment__level__2
+msgid "2 - Implemented"
+msgstr "2 - Diimplementasikan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_capability_assessment__level__3
+msgid "3 - Consistent"
+msgstr "3 - Konsisten"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_capability_assessment__level__4
+msgid "4 - Beneficial and Sustained"
+msgstr "4 - Bermanfaat dan Berkelanjutan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_needaction
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_needaction
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_needaction
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__message_needaction
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__message_needaction
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__message_needaction
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__message_needaction
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_needaction
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__corrective_action
+msgid ""
+"Action decided to correct the gap found on this line. It can be written "
+"while the review is a draft or waiting for approval."
+msgstr "Tindakan yang diputuskan untuk memperbaiki kesenjangan yang ditemukan pada baris ini. Dapat diisi selama tinjauan masih berstatus draf atau menunggu persetujuan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__action_count
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__action_ids
+msgid "Actions"
+msgstr "Tindakan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__active
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__active
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__active
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__active
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__active
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__active
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__measure_state__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__active_approval_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__active_approval_ids
+msgid "Active Approvals"
+msgstr "Persetujuan Aktif"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__active_approver_partner_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__active_approver_partner_ids
+msgid "Active Partners"
+msgstr "Mitra Aktif"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__active_approver_user_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__active_approver_user_ids
+msgid "Active Users"
+msgstr "Pengguna Aktif"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__activity_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__activity_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__activity_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__activity_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__activity_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_state
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_state
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_state
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__activity_state
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__activity_state
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__activity_state
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__activity_state
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__activity_state
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: ssi_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_measure_view_form
+msgid "Aggregate"
+msgstr "Agregat"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__realization_method__aggregate
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__realization_method__aggregate
+msgid "Aggregate (no code)"
+msgstr "Agregat (tanpa kode)"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__aggregation
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__aggregation
+msgid "Aggregation"
+msgstr "Agregasi"
+
+#. module: ssi_strategic_management
+#: model:res.groups,name:ssi_strategic_management.strategy_objective_all_group
+#: model:res.groups,name:ssi_strategic_management.strategy_plan_all_group
+#: model:res.groups,name:ssi_strategic_management.strategy_review_all_group
+msgid "All"
+msgstr "Semua"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__allowed_policy_template_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__allowed_policy_template_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr "Templat Kebijakan yang Diizinkan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__approval_template_id
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__approval_template_id
+msgid "Approval Configuration"
+msgstr "Konfigurasi Persetujuan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__approval_template_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__approval_template_id
+msgid "Approval Template"
+msgstr "Templat Persetujuan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__approval_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__approval_ids
+msgid "Approvals"
+msgstr "Persetujuan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__approve_ok
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr "Kebijakan persetujuan\n\n* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Setujui'"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__approved
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__approved
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__key_result_type__aspirational
+msgid "Aspirational"
+msgstr "Aspiratif"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__assessment_ids
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_view_form
+msgid "Assessments"
+msgstr "Penilaian"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__assessment_ids
+msgid "Assessments of this capability, one per plan and date."
+msgstr "Penilaian atas kapabilitas ini, satu per rencana dan tanggal."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi_measurement__mode__auto
+msgid "Automatic"
+msgstr "Otomatis"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__is_automatic
+msgid "Automatic Realization"
+msgstr "Realisasi Otomatis"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__automatic_value
+msgid "Automatic Value"
+msgstr "Nilai Otomatis"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__aggregation__avg
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__aggregate_function__avg
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__aggregation__avg
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__denominator_function__avg
+msgid "Average"
+msgstr "Rata-rata"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_plan_type__methodology__bsc
+msgid "Balanced Scorecard"
+msgstr "Balanced Scorecard"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__perspective_id
+msgid "Balanced Scorecard perspective of the objective of the KPI."
+msgstr "Perspektif Balanced Scorecard dari sasaran KPI."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__perspective_id
+msgid ""
+"Balanced Scorecard perspective of this objective. Required for plans that "
+"follow the Balanced Scorecard methodology."
+msgstr "Perspektif Balanced Scorecard dari sasaran ini. Wajib diisi untuk rencana yang mengikuti metodologi Balanced Scorecard."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__baseline
+msgid "Baseline"
+msgstr "Garis Dasar"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__definition
+msgid "Business definition and formula of the measure."
+msgstr "Definisi bisnis dan rumus dari ukuran."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__approve_ok
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__approve_ok
+msgid "Can Approve"
+msgstr "Dapat Menyetujui"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__cancel_ok
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__cancel_ok
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__cancel_ok
+msgid "Can Cancel"
+msgstr "Dapat Membatalkan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__confirm_ok
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__confirm_ok
+msgid "Can Confirm"
+msgstr "Dapat Mengonfirmasi"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__done_ok
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__done_ok
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__done_ok
+msgid "Can Finished"
+msgstr "Dapat Diselesaikan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__manual_number_ok
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__manual_number_ok
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr "Dapat Memasukkan Nomor Dokumen Manual"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__reject_ok
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__reject_ok
+msgid "Can Reject"
+msgstr "Dapat Menolak"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__restart_ok
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__restart_ok
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__restart_ok
+msgid "Can Restart"
+msgstr "Dapat Memulai Ulang"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__restart_approval_ok
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr "Dapat Memulai Ulang Persetujuan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__open_ok
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__open_ok
+msgid "Can Start"
+msgstr "Dapat Memulai"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__cancel_reason_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__cancel_reason_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__cancel_reason_id
+msgid "Cancel Reason"
+msgstr "Alasan Pembatalan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__cancel_ok
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__cancel_ok
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr "Kebijakan batal\n\n* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_objective_influence__status__candidate
+msgid "Candidate"
+msgstr "Kandidat"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_capability_action
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__capability_ids
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_capability_menu
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_form
+msgid "Capabilities"
+msgstr "Kapabilitas"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__capability_ids
+msgid "Capabilities of the organization that this objective relies on."
+msgstr "Kapabilitas organisasi yang menjadi sandaran sasaran ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__capability_id
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_assessment_view_search
+msgid "Capability"
+msgstr "Kapabilitas"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_capability_assessment_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_capability_assessment_menu
+msgid "Capability Assessments"
+msgstr "Penilaian Kapabilitas"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability_assessment__capability_id
+msgid "Capability that this assessment grades."
+msgstr "Kapabilitas yang dinilai oleh penilaian ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__cascade_level
+msgid "Cascade Level"
+msgstr "Tingkat Kaskade"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__cascade_method
+msgid "Cascade Method"
+msgstr "Metode Kaskade"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__influenced_by_ids
+msgid ""
+"Cause and effect links from the objectives that influence this objective."
+msgstr "Hubungan sebab-akibat dari sasaran-sasaran yang memengaruhi sasaran ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__influence_ids
+msgid ""
+"Cause and effect links from this objective to the objectives that it "
+"influences, with their status and evidence."
+msgstr "Hubungan sebab-akibat dari sasaran ini ke sasaran-sasaran yang dipengaruhinya, beserta status dan buktinya."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__use_ratio
+msgid ""
+"Check to divide the aggregate above by a second aggregate (the denominator) "
+"and express the result as a percentage."
+msgstr "Centang untuk membagi agregat di atas dengan agregat kedua (penyebut) dan menyatakan hasilnya sebagai persentase."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__is_key_result
+msgid "Check to mark this KPI as a Key Result of an OKR objective."
+msgstr "Centang untuk menandai KPI ini sebagai Hasil Kunci dari sasaran OKR."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__override_automatic
+msgid ""
+"Check to use the manual value instead of the automatic value. A dissenting "
+"note is then required."
+msgstr "Centang untuk memakai nilai manual sebagai pengganti nilai otomatis. Catatan perbedaan pendapat kemudian wajib diisi."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__is_automatic
+msgid ""
+"Checked when the realization of this target can be computed: the KPI is not "
+"manual, or it has child KPIs."
+msgstr "Tercentang bila realisasi target ini dapat dihitung: KPI tidak manual, atau memiliki KPI anak."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__child_kpi_ids
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_view_form
+msgid "Child KPIs"
+msgstr "KPI Anak"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__child_ids
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_form
+msgid "Child Objectives"
+msgstr "Sasaran Anak"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__child_score
+msgid "Child Score"
+msgstr "Skor Anak"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__measure_class
+msgid ""
+"Class of the measure: Strategic Outcome = a result of the strategy, Process "
+"Quality = quality of a process, Readiness / Implementation = readiness or "
+"progress of an implementation, Guardrail = a safety limit that must not be "
+"crossed. Separate from the indicator type."
+msgstr "Kelas ukuran: Hasil Strategis = hasil dari strategi, Kualitas Proses = kualitas suatu proses, Kesiapan / Implementasi = kesiapan atau kemajuan suatu implementasi, Pagar Pengaman = batas aman yang tidak boleh dilampaui. Terpisah dari jenis indikator."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__code
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__code
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__code
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__code
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__code
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__code
+msgid "Code"
+msgstr "Kode"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__color
+msgid "Color Index"
+msgstr "Indeks Warna"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__color
+msgid "Color index used to tint the perspective on dashboards."
+msgstr "Indeks warna yang dipakai untuk mewarnai perspektif pada dasbor."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__comment
+msgid "Comment"
+msgstr "Komentar"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__key_result_type__committed
+msgid "Committed"
+msgstr "Berkomitmen"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__key_result_type
+msgid ""
+"Committed = must be achieved fully, Aspirational = a stretch goal. Required "
+"for key results."
+msgstr "Berkomitmen = harus dicapai sepenuhnya, Aspiratif = target yang menantang. Wajib diisi untuk hasil kunci."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__company_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__company_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__company_id
+#: model:res.groups,name:ssi_strategic_management.strategy_objective_company_group
+#: model:res.groups,name:ssi_strategic_management.strategy_plan_company_group
+#: model:res.groups,name:ssi_strategic_management.strategy_review_company_group
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__company_partner_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__company_partner_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__company_partner_id
+msgid "Company Partner"
+msgstr "Mitra Perusahaan"
+
+#. module: ssi_strategic_management
+#: model:res.groups,name:ssi_strategic_management.strategy_objective_company_child_group
+#: model:res.groups,name:ssi_strategic_management.strategy_plan_company_child_group
+#: model:res.groups,name:ssi_strategic_management.strategy_review_company_child_group
+msgid "Company and All Child Companies"
+msgstr "Perusahaan dan Semua Anak Perusahaan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__company_id
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__company_id
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr "Perusahaan pemilik dokumen\n\n* Otomatis diisi dengan perusahaan pengguna.\n  Perusahaan default dapat diubah"
+
+#. module: ssi_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_form
+msgid "Compute"
+msgstr "Hitung"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__summary
+msgid "Conclusion of the review."
+msgstr "Kesimpulan tinjauan."
+
+#. module: ssi_strategic_management
+#: model:ir.ui.menu,name:ssi_strategic_management.menu_strategic_management_configuration
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_plan_type_view_form
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__confirm_ok
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr "Kebijakan konfirmasi\n\n* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Konfirmasi'"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__contribute_to_parent
+msgid "Contribute to Parent"
+msgstr "Berkontribusi ke Induk"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__weight
+msgid "Contribution Weight (%)"
+msgstr "Bobot Kontribusi (%)"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_objective__cascade_method__contributive
+msgid "Contributive"
+msgstr "Kontributif"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__corrective_action
+msgid "Corrective Action"
+msgstr "Tindakan Korektif"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_review_corrective_action_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_review_corrective_action_menu
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_view_form
+msgid "Corrective Actions"
+msgstr "Tindakan Korektif"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__action_ids
+msgid ""
+"Corrective actions that follow from this line, each with a type, a subject "
+"and a state."
+msgstr "Tindakan korektif yang berasal dari baris ini, masing-masing dengan jenis, subjek, dan status."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__aggregate_function__count
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__denominator_function__count
+msgid "Count"
+msgstr "Jumlah"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_score_range__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__create_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_score_range__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__create_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: ssi_strategic_management
+#: model:strategy_perspective,name:ssi_strategic_management.strategy_perspective_customer
+msgid "Customer"
+msgstr "Pelanggan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__data_source
+msgid "Data Source"
+msgstr "Sumber Data"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__date
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__date_end
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__date_end
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__date_end
+msgid "Date End"
+msgstr "Tanggal Selesai"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__aggregate_date_field_id
+msgid "Date Field"
+msgstr "Bidang Tanggal"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__date_start
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__date_start
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__date_start
+msgid "Date Start"
+msgstr "Tanggal Mulai"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability_assessment__date
+msgid "Date of the assessment."
+msgstr "Tanggal penilaian."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__aggregate_date_field_id
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__denominator_date_field_id
+msgid ""
+"Date or datetime field that places a record in the period of the target."
+msgstr "Bidang tanggal atau tanggal-waktu yang menempatkan sebuah catatan pada periode target."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__date_range_id
+msgid "Date range that fills the start and end date of the target."
+msgstr "Rentang tanggal yang mengisi tanggal mulai dan tanggal selesai target."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__date
+msgid ""
+"Date that the value was observed. It must lie within the period of the "
+"target."
+msgstr "Tanggal nilai diamati. Harus berada dalam periode target."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__cascade_level
+msgid ""
+"Deepest organization level objectives can be cascaded to: Department = stop "
+"at departments, Employee = continue down to employees."
+msgstr "Tingkat organisasi terdalam tempat sasaran dapat dikaskadekan: Departemen = berhenti di departemen, Karyawan = lanjut hingga ke karyawan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__target
+msgid "Default Target"
+msgstr "Target Bawaan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__definition
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_measure_view_form
+msgid "Definition"
+msgstr "Definisi"
+
+#. module: ssi_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_measure_view_form
+msgid "Denominator"
+msgstr "Penyebut"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__denominator_date_field_id
+msgid "Denominator Date Field"
+msgstr "Bidang Tanggal Penyebut"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__denominator_department_field_id
+msgid "Denominator Department Field"
+msgstr "Bidang Departemen Penyebut"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__denominator_domain
+msgid "Denominator Domain"
+msgstr "Domain Penyebut"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__denominator_employee_field_id
+msgid "Denominator Employee Field"
+msgstr "Bidang Karyawan Penyebut"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__denominator_function
+msgid "Denominator Function"
+msgstr "Fungsi Penyebut"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__denominator_model_id
+msgid "Denominator Model"
+msgstr "Model Penyebut"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__denominator_field_id
+msgid "Denominator Value Field"
+msgstr "Bidang Nilai Penyebut"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__department_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__department_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__department_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__department_id
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_plan_type__cascade_level__department
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_view_search
+msgid "Department"
+msgstr "Departemen"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__aggregate_department_field_id
+msgid "Department Field"
+msgstr "Bidang Departemen"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__department_id
+msgid "Department that is responsible for this capability."
+msgstr "Departemen yang bertanggung jawab atas kapabilitas ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__department_id
+msgid "Department that is reviewed. Leave empty to review the whole plan."
+msgstr "Departemen yang ditinjau. Kosongkan untuk meninjau seluruh rencana."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__department_id
+msgid "Department that the objective of the KPI is cascaded to."
+msgstr "Departemen tempat sasaran KPI dikaskadekan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__department_id
+msgid "Department that this objective is cascaded to."
+msgstr "Departemen tempat sasaran ini dikaskadekan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__description
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome__description
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__description
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_outcome_view_form
+msgid "Description"
+msgstr "Deskripsi"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_outcome__description
+msgid "Description of the outcome."
+msgstr "Deskripsi hasil."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_objective__cascade_method__direct
+msgid "Direct"
+msgstr "Langsung"
+
+#. module: ssi_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_plan_view_form
+msgid "Direction"
+msgstr "Arah"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__polarity
+msgid ""
+"Direction in which the KPI improves. Copied from the measure and editable."
+msgstr "Arah perbaikan KPI. Disalin dari ukuran dan dapat diubah."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__polarity
+msgid ""
+"Direction in which the measure improves: Higher is Better = larger values "
+"score better, Lower is Better = smaller values score better, Within Range = "
+"values must stay inside a target range."
+msgstr "Arah perbaikan ukuran: Makin Tinggi Makin Baik = nilai lebih besar mendapat skor lebih baik, Makin Rendah Makin Baik = nilai lebih kecil mendapat skor lebih baik, Dalam Rentang = nilai harus tetap berada dalam rentang target."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_score_range__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__display_name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__sequence
+msgid "Display order of the perspective. Lower values appear first."
+msgstr "Urutan tampil perspektif. Nilai yang lebih kecil tampil lebih dahulu."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category_range__sequence
+msgid "Display order of the range inside its category."
+msgstr "Urutan tampil rentang di dalam kategorinya."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__dissenting_note
+msgid "Dissenting Note"
+msgstr "Catatan Perbedaan Pendapat"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__aggregate_domain
+msgid "Domain"
+msgstr "Domain"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__aggregate_domain
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__denominator_domain
+msgid ""
+"Domain that selects the records of the model. Evaluated as Python; the "
+"period filter of the target is added to it."
+msgstr "Domain yang memilih catatan dari model. Dievaluasi sebagai Python; filter periode target ditambahkan ke dalamnya."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__state__done
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_action_view_search
+msgid "Done"
+msgstr "Selesai"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__done_ok
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__done_ok
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr "Kebijakan selesai\n\n* Jika aktif, pengguna dapat melihat dan menekan tombol 'Selesai'"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__measure_state__draft
+msgid "Draft"
+msgstr "Draf"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__employee_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__employee_id
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_plan_type__cascade_level__employee
+msgid "Employee"
+msgstr "Karyawan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__aggregate_employee_field_id
+msgid "Employee Field"
+msgstr "Bidang Karyawan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__employee_id
+msgid "Employee that the objective of the KPI is cascaded to."
+msgstr "Karyawan tempat sasaran KPI dikaskadekan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__employee_id
+msgid ""
+"Employee that this objective is cascaded to. Only plans whose type cascades "
+"down to employees allow it, and the employee must belong to the department "
+"of the objective."
+msgstr "Karyawan tempat sasaran ini dikaskadekan. Hanya rencana yang tipenya mengaskade hingga karyawan yang mengizinkannya, dan karyawan harus berada di departemen sasaran."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__owner_id
+msgid "Employee who is accountable for achieving this objective."
+msgstr "Karyawan yang bertanggung jawab atas pencapaian sasaran ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__evidence
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__evidence
+msgid "Evidence"
+msgstr "Bukti"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__evidence_level_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__evidence_level_id
+msgid "Evidence Level"
+msgstr "Tingkat Bukti"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_evidence_level_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_evidence_level_menu
+msgid "Evidence Levels"
+msgstr "Tingkat Bukti"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability_assessment__evidence
+msgid "Evidence that backs the level of this assessment."
+msgstr "Bukti yang mendukung tingkat penilaian ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective_influence__evidence
+msgid "Evidence that supports or refutes this link."
+msgstr "Bukti yang mendukung atau membantah hubungan ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__final_score
+msgid "Final Score"
+msgstr "Nilai Akhir"
+
+#. module: ssi_strategic_management
+#: model:strategy_perspective,name:ssi_strategic_management.strategy_perspective_financial
+msgid "Financial"
+msgstr "Keuangan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__date_start
+msgid "First day of the target period."
+msgstr "Hari pertama periode target."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_channel_ids
+msgid "Followers (Channels)"
+msgstr "Pengikut (Saluran)"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__activity_type_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__activity_type_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__activity_type_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__activity_type_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__activity_type_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__activity_type_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__activity_type_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__activity_type_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ikon Font Awesome mis. fa-tasks"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__score_method
+msgid ""
+"Formula that turns a realization into a score: Higher is Better = "
+"realization / target, Lower is Better = target / realization, Within Range = "
+"score of the matching score range. Derived from the polarity and editable."
+msgstr "Rumus yang mengubah realisasi menjadi skor: Makin Tinggi Makin Baik = realisasi / target, Makin Rendah Makin Baik = target / realisasi, Dalam Rentang = skor dari rentang skor yang sesuai. Diturunkan dari polaritas dan dapat diubah."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__note
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__note
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr "Catatan bebas yang dilampirkan pada dokumen, dipakai untuk keterangan atau informasi tambahan terkait transaksi."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__frequency
+msgid "Frequency"
+msgstr "Frekuensi"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_score_range__min_value
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__min_value
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__min_value
+msgid "From"
+msgstr "Dari"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__aggregate_function
+msgid "Function"
+msgstr "Fungsi"
+
+#. module: ssi_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_assessment_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_measurement_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_outcome_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_action_view_search
+msgid "Group By"
+msgstr "Kelompokkan Berdasarkan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__measure_class__guardrail
+msgid "Guardrail"
+msgstr "Pagar Pengaman"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__polarity__higher
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__score_method__higher
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__polarity__higher
+msgid "Higher is Better"
+msgstr "Makin Tinggi Makin Baik"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__score_max
+msgid "Highest score a realization can receive."
+msgstr "Skor tertinggi yang dapat diperoleh sebuah realisasi."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__score_max
+msgid ""
+"Highest score a realization can receive. Copied from the measure and "
+"editable."
+msgstr "Skor tertinggi yang dapat diperoleh sebuah realisasi. Disalin dari ukuran dan dapat diubah."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective_influence__status
+msgid ""
+"How far the cause and effect link is supported by evidence: Hypothesis = "
+"assumed, Candidate = first evidence found, Proven = confirmed, Rejected = "
+"refuted."
+msgstr "Seberapa jauh hubungan sebab-akibat didukung bukti: Hipotesis = diasumsikan, Kandidat = bukti pertama ditemukan, Terbukti = dikonfirmasi, Ditolak = dibantah."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__frequency
+msgid "How often a realization of this measure is expected."
+msgstr "Seberapa sering realisasi ukuran ini diharapkan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__aggregation
+msgid ""
+"How periodic realizations roll up into a longer period: Sum = add them, "
+"Average = mean value, Last Value = value of the latest period."
+msgstr "Cara realisasi periodik dirangkum ke periode yang lebih panjang: Jumlah = dijumlahkan, Rata-rata = nilai rata-rata, Nilai Terakhir = nilai periode terakhir."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__aggregation
+msgid ""
+"How the measurements of a target roll up into its realization: Sum = add "
+"them, Average = mean value, Last Value = value of the latest measurement. "
+"Copied from the measure and editable."
+msgstr "Cara pengukuran sebuah target dirangkum menjadi realisasinya: Jumlah = dijumlahkan, Rata-rata = nilai rata-rata, Nilai Terakhir = nilai pengukuran terakhir. Disalin dari ukuran dan dapat diubah."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__realization_method
+msgid ""
+"How the realization of a KPI using this measure is obtained: Manual = "
+"recorded by hand, Aggregate (no code) = computed from Odoo data with a "
+"count, sum, average, minimum or maximum, Python Code = computed by the code "
+"below."
+msgstr "Cara realisasi KPI yang memakai ukuran ini diperoleh: Manual = dicatat manual, Agregat (tanpa kode) = dihitung dari data Odoo dengan jumlah, total, rata-rata, minimum, atau maksimum, Kode Python = dihitung oleh kode di bawah."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__realization_method
+msgid ""
+"How the realization of this KPI is obtained. Copied from the measure and "
+"editable. The aggregate definition is always read from the measure."
+msgstr "Cara realisasi KPI ini diperoleh. Disalin dari ukuran dan dapat diubah. Definisi agregat selalu dibaca dari ukuran."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__aggregate_function
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__denominator_function
+msgid "How the records are reduced to one number."
+msgstr "Cara catatan diringkas menjadi satu angka."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__cascade_method
+msgid ""
+"How this objective is derived from its parent: Direct = taken over as is, "
+"Contributive = a share of the parent objective."
+msgstr "Cara sasaran ini diturunkan dari induknya: Langsung = diambil apa adanya, Kontributif = sebagian dari sasaran induk."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_objective_influence__status__hypothesis
+msgid "Hypothesis"
+msgstr "Hipotesis"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_score_range__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__activity_exception_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__activity_exception_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__activity_exception_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__activity_exception_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__activity_exception_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__activity_exception_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__activity_exception_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__activity_exception_icon
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon untuk menandai aktivitas pengecualian."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__message_needaction
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__message_unread
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__message_needaction
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__message_unread
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__message_needaction
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__message_unread
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__message_needaction
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__message_unread
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__message_needaction
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__message_unread
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__message_needaction
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__message_unread
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__message_needaction
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__message_unread
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__message_needaction
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__message_unread
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__message_needaction
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__message_unread
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__message_has_error
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__message_has_error
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__message_has_error
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__message_has_error
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__message_has_error
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__message_has_error
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__message_has_error
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__message_has_error
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__in_scorecard
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_view_search
+msgid "In Scorecard"
+msgstr "Dalam Scorecard"
+
+#. module: ssi_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_measure_view_form
+msgid "Indicator"
+msgstr "Indikator"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__indicator_type
+msgid "Indicator Type"
+msgstr "Jenis Indikator"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__influenced_by_ids
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_form
+msgid "Influenced By"
+msgstr "Dipengaruhi Oleh"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__influence_ids
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_form
+msgid "Influences"
+msgstr "Memengaruhi"
+
+#. module: ssi_strategic_management
+#: model:strategy_perspective,name:ssi_strategic_management.strategy_perspective_internal_process
+msgid "Internal Process"
+msgstr "Proses Internal"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_is_follower
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_is_follower
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_is_follower
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__message_is_follower
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__message_is_follower
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__message_is_follower
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__message_is_follower
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_is_follower
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_review_action.py:0
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__kpi_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__kpi_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__kpi_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__kpi_id
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_line__line_type__kpi
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_measurement_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_search
+#, python-format
+msgid "KPI"
+msgstr "KPI"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__kpi_portion
+msgid "KPI Portion (%)"
+msgstr "Porsi KPI (%)"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__kpi_score
+msgid "KPI Score"
+msgstr "Skor KPI"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_kpi_target_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_kpi_target_menu
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_graph
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_pivot
+msgid "KPI Scorecard"
+msgstr "Scorecard KPI"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__parent_kpi_id
+msgid ""
+"KPI of the parent objective that this KPI feeds. The realization of the "
+"parent KPI is then rolled up from its child KPIs (direct cascade)."
+msgstr "KPI dari sasaran induk yang disuplai oleh KPI ini. Realisasi KPI induk kemudian dirangkum dari KPI anaknya (kaskade langsung)."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__kpi_id
+msgid "KPI of the target."
+msgstr "KPI dari target."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__kpi_id
+msgid "KPI that is reviewed."
+msgstr "KPI yang ditinjau."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_score_range__kpi_id
+msgid "KPI that owns this score range line."
+msgstr "KPI pemilik baris rentang skor ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__kpi_id
+msgid "KPI that this action is about. Required to revise a target or a KPI."
+msgstr "KPI yang menjadi pokok tindakan ini. Wajib diisi untuk merevisi target atau KPI."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__kpi_id
+msgid "KPI that this target belongs to."
+msgstr "KPI pemilik target ini."
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_kpi_action
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__kpi_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome__kpi_ids
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_kpi_menu
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_hierarchy
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_outcome_view_form
+msgid "KPIs"
+msgstr "KPI"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__child_kpi_ids
+msgid "KPIs of the child objectives that feed this KPI."
+msgstr "KPI dari sasaran anak yang menyuplai KPI ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__unassigned_kpi_ids
+msgid ""
+"KPIs of this objective that are not tied to an outcome. They are shown "
+"directly under the objective in the objective tree."
+msgstr "KPI sasaran ini yang tidak terkait dengan suatu hasil. Ditampilkan langsung di bawah sasaran pada pohon sasaran."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_outcome__kpi_ids
+msgid "KPIs that measure this outcome."
+msgstr "KPI yang mengukur hasil ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__unassigned_kpi_ids
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_hierarchy
+msgid "KPIs without Outcome"
+msgstr "KPI tanpa Hasil"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__is_key_result
+msgid "Key Result"
+msgstr "Hasil Kunci"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__key_result_type
+msgid "Key Result Type"
+msgstr "Jenis Hasil Kunci"
+
+#. module: ssi_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_view_search
+msgid "Key Results"
+msgstr "Hasil Kunci"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__kpi_ids
+msgid ""
+"Key performance indicators that measure this objective. Their weights must "
+"add up to 100% before the objective starts."
+msgstr "Indikator kinerja utama yang mengukur sasaran ini. Total bobotnya harus 100% sebelum sasaran dimulai."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__action_type
+msgid "Kind of correction that is decided."
+msgstr "Jenis koreksi yang diputuskan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__name
+msgid "Label"
+msgstr "Label"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category_range__name
+msgid "Label given to scores that fall in this range."
+msgstr "Label yang diberikan untuk skor yang berada dalam rentang ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__indicator_type__lagging
+msgid "Lagging"
+msgstr "Tertinggal"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__indicator_type
+msgid ""
+"Lagging = reports an outcome that already happened. Leading = predicts a "
+"future outcome."
+msgstr "Tertinggal = melaporkan hasil yang sudah terjadi. Memimpin = memprediksi hasil di masa depan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_score_range____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category____last_update
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_score_range__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__write_uid
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_score_range__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__write_date
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__aggregation__last
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__aggregation__last
+msgid "Last Value"
+msgstr "Nilai Terakhir"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__date_end
+msgid "Last day of the target period."
+msgstr "Hari terakhir periode target."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__indicator_type__leading
+msgid "Leading"
+msgstr "Memimpin"
+
+#. module: ssi_strategic_management
+#: model:strategy_perspective,name:ssi_strategic_management.strategy_perspective_learning_growth
+msgid "Learning & Growth"
+msgstr "Pembelajaran & Pertumbuhan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__level
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_assessment_view_search
+msgid "Level"
+msgstr "Tingkat"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__evidence_level_id
+msgid "Level of evidence behind the measured value."
+msgstr "Tingkat bukti di balik nilai yang diukur."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability_assessment__evidence_level_id
+msgid "Level of the evidence that backs this assessment."
+msgstr "Tingkat bukti yang mendukung penilaian ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_score_range__min_value
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure_score_range__min_value
+msgid "Lower bound of the realization value range."
+msgstr "Batas bawah rentang nilai realisasi."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category_range__min_value
+msgid "Lower bound of the score range."
+msgstr "Batas bawah rentang skor."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__polarity__lower
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__score_method__lower
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__polarity__lower
+msgid "Lower is Better"
+msgstr "Makin Rendah Makin Baik"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__score_min
+msgid "Lowest score a realization can receive."
+msgstr "Skor terendah yang dapat diperoleh sebuah realisasi."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__score_min
+msgid ""
+"Lowest score a realization can receive. Copied from the measure and editable."
+msgstr "Skor terendah yang dapat diperoleh sebuah realisasi. Disalin dari ukuran dan dapat diubah."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Lampiran Utama"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__realization_method__manual
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi_measurement__mode__manual
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__realization_method__manual
+msgid "Manual"
+msgstr "Manual"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__mode
+msgid ""
+"Manual = entered by a user, Automatic = computed by the realization engine "
+"of the KPI."
+msgstr "Manual = dimasukkan oleh pengguna, Otomatis = dihitung oleh mesin realisasi KPI."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__manual_number_ok
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__manual_number_ok
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr "Kebijakan penetapan nomor manual\n\n* Jika pengguna aktif dapat mengubah nomor dokumen"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__aggregate_department_field_id
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__denominator_department_field_id
+msgid ""
+"Many2one field to departments. When set, only records of the department of "
+"the objective are taken."
+msgstr "Bidang Many2one ke departemen. Bila diisi, hanya catatan dari departemen sasaran yang diambil."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__aggregate_employee_field_id
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__denominator_employee_field_id
+msgid ""
+"Many2one field to employees. When set and the objective has an employee, "
+"only records of that employee are taken."
+msgstr "Bidang Many2one ke karyawan. Bila diisi dan sasaran memiliki karyawan, hanya catatan milik karyawan tersebut yang diambil."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__score_range_ids
+msgid "Mapping from realization value ranges to scores."
+msgstr "Pemetaan dari rentang nilai realisasi ke skor."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__score_range_ids
+msgid ""
+"Mapping from realization value ranges to scores. Filled from the measure and "
+"editable."
+msgstr "Pemetaan dari rentang nilai realisasi ke skor. Diisi dari ukuran dan dapat diubah."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__active
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__active
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__active
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__active
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__active
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__active
+msgid ""
+"Master data status\n"
+"\n"
+"* Inactive data can not be selected when creating new transaction\n"
+"* Transaction with inactive master data can still be viewed\n"
+"* Set master data as inactive if master data no longger needed,\n"
+"but master data already used on transaction"
+msgstr "Status data master\n\n* Data nonaktif tidak dapat dipilih saat membuat transaksi baru\n* Transaksi dengan data master nonaktif tetap dapat dilihat\n* Atur data master sebagai nonaktif jika data master tidak lagi diperlukan,\ntetapi data master sudah digunakan pada transaksi"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__code
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__code
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__code
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__code
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__code
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__code
+msgid ""
+"Master data unique identifier.\n"
+"\n"
+"* Fill with '/' if You do not need unique identifier\n"
+"* Click 'Generate Code' button to automatically assign code.\n"
+"  Sequence template mush be set to perform this action\n"
+"  Only master data with '/' code will be assign automatic code"
+msgstr "Pengenal unik data master.\n\n* Isi dengan '/' jika Anda tidak memerlukan pengenal unik\n* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n  Templat urutan harus diatur untuk menjalankan tindakan ini\n  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__aggregate_function__max
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__denominator_function__max
+msgid "Maximum"
+msgstr "Maksimum"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__score_max
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__score_max
+msgid "Maximum Score"
+msgstr "Skor Maksimum"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__measure_id
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_view_search
+msgid "Measure"
+msgstr "Ukuran"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__measure_class
+msgid "Measure Class"
+msgstr "Kelas Ukuran"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_measure_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_measure_menu
+msgid "Measure Library"
+msgstr "Pustaka Ukuran"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__measure_state
+msgid "Measure State"
+msgstr "Status Ukuran"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__measure_id
+msgid ""
+"Measure of the library that defines how this KPI is expressed and scored."
+msgstr "Ukuran dari pustaka yang menentukan cara KPI ini dinyatakan dan dinilai."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure_score_range__measure_id
+msgid "Measure that owns this score range line."
+msgstr "Ukuran pemilik baris rentang skor ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__value
+msgid "Measured Value"
+msgstr "Nilai Terukur"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_kpi_measurement_action
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__measurement_ids
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_kpi_measurement_menu
+msgid "Measurements"
+msgstr "Pengukuran"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_has_error
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_has_error
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_has_error
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__message_has_error
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__message_has_error
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__message_has_error
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__message_has_error
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_has_error
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__methodology
+msgid "Methodology"
+msgstr "Metodologi"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__objective_type
+msgid "Methodology of the plan type of the plan: Balanced Scorecard or OKR."
+msgstr "Metodologi dari tipe rencana: Balanced Scorecard atau OKR."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__aggregate_function__min
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__denominator_function__min
+msgid "Minimum"
+msgstr "Minimum"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__score_min
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__score_min
+msgid "Minimum Score"
+msgstr "Skor Minimum"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__mission
+msgid "Mission"
+msgstr "Misi"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__mission
+msgid "Mission statement that this plan carries out."
+msgstr "Pernyataan misi yang dijalankan rencana ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__mode
+msgid "Mode"
+msgstr "Mode"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__aggregate_model_id
+msgid "Model"
+msgstr "Model"
+
+#. module: ssi_strategic_management
+#: model:ir.ui.menu,name:ssi_strategic_management.menu_strategic_management_monitoring
+msgid "Monitoring"
+msgstr "Pemantauan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__frequency__monthly
+msgid "Monthly"
+msgstr "Bulanan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Batas Waktu Aktivitas Saya"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome__name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__name
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__name
+msgid "Name of the KPI."
+msgstr "Nama KPI."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__name
+msgid ""
+"Name of the line, built from its type and the objective, KPI it reviews."
+msgstr "Nama baris, dibentuk dari jenisnya serta sasaran dan KPI yang ditinjaunya."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_outcome__name
+msgid "Name of the outcome."
+msgstr "Nama hasil."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__name
+msgid "Name of the target, built from the KPI and the period."
+msgstr "Nama target, dibentuk dari KPI dan periode."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__need_validation
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__need_validation
+msgid "Need Validation"
+msgstr "Perlu Validasi"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Batas Waktu Aktivitas Berikutnya"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_summary
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_summary
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_summary
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__activity_summary
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__activity_summary
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__activity_summary
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__activity_summary
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__activity_summary
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_type_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_type_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_type_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__activity_type_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__activity_type_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__activity_type_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__activity_type_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__activity_type_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__next_approval_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__next_approval_ids
+msgid "Next Approvals"
+msgstr "Persetujuan Berikutnya"
+
+#. module: ssi_strategic_management
+#: model:strategy_evidence_level,name:ssi_strategic_management.strategy_evidence_level_e0
+msgid "No Actual Evidence Yet"
+msgstr "Belum Ada Bukti Nyata"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__note
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__note
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__note
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__note
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__note
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__note
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__note
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__note
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__note
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__action_count
+msgid "Number of corrective actions that follow from this line."
+msgstr "Jumlah tindakan korektif yang berasal dari baris ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__message_needaction_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__message_needaction_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__message_needaction_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__message_needaction_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__message_needaction_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__message_needaction_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__message_needaction_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__message_needaction_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__message_has_error_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__message_has_error_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__message_has_error_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__message_has_error_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__message_has_error_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__message_has_error_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__message_has_error_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__message_has_error_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__message_unread_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__message_unread_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__message_unread_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__message_unread_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__message_unread_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__message_unread_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__message_unread_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__message_unread_counter
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__message_unread_counter
+msgid "Number of unread messages"
+msgstr "Jumlah pesan yang belum dibaca"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__aggregate_field_id
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__denominator_field_id
+msgid "Numeric stored field to aggregate. Not needed for count."
+msgstr "Bidang numerik tersimpan yang diagregasi. Tidak diperlukan untuk jumlah."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_plan_type__methodology__okr
+msgid "OKR"
+msgstr "OKR"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_plan_type__score_scale__okr
+msgid "OKR (0.0-1.0)"
+msgstr "OKR (0,0-1,0)"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__objective_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__objective_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome__objective_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__objective_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__objective_id
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_line__line_type__objective
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_outcome_view_search
+msgid "Objective"
+msgstr "Sasaran"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_objective_scorecard_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_objective_scorecard_menu
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_graph
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_pivot
+msgid "Objective Scorecard"
+msgstr "Scorecard Sasaran"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_objective_tree_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_objective_tree_menu
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_hierarchy
+msgid "Objective Tree"
+msgstr "Pohon Sasaran"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__objective_type
+msgid "Objective Type"
+msgstr "Jenis Sasaran"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective_influence__source_objective_id
+msgid "Objective that influences the target objective."
+msgstr "Sasaran yang memengaruhi sasaran tujuan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective_influence__target_objective_id
+msgid "Objective that is influenced by the source objective."
+msgstr "Sasaran yang dipengaruhi oleh sasaran sumber."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__objective_id
+msgid "Objective that is reviewed, or the objective of the reviewed KPI."
+msgstr "Sasaran yang ditinjau, atau sasaran dari KPI yang ditinjau."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__objective_id
+msgid "Objective that this action is about."
+msgstr "Sasaran yang menjadi pokok tindakan ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__parent_id
+msgid ""
+"Objective that this objective is cascaded from. It must belong to the same "
+"plan or to an ancestor plan."
+msgstr "Sasaran asal kaskade sasaran ini. Harus berada pada rencana yang sama atau rencana leluhur."
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_objective_action
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__objective_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__objective_ids
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_objective_menu
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_plan_view_form
+msgid "Objectives"
+msgstr "Sasaran"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__child_ids
+msgid "Objectives that are cascaded from this objective."
+msgstr "Sasaran yang dikaskadekan dari sasaran ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__objective_ids
+msgid "Objectives that rely on this capability."
+msgstr "Sasaran yang bersandar pada kapabilitas ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__comment
+msgid "Observation of the reviewers about this line."
+msgstr "Pengamatan pemeriksa tentang baris ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__denominator_model_id
+msgid "Odoo model whose records are counted or aggregated as the divisor."
+msgstr "Model Odoo yang catatannya dihitung atau diagregasi sebagai pembagi."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__aggregate_model_id
+msgid "Odoo model whose records are counted or aggregated."
+msgstr "Model Odoo yang catatannya dihitung atau diagregasi."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__measure_state__hold
+msgid "On Hold"
+msgstr "Ditahan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__in_scorecard
+msgid ""
+"Only KPIs in the scorecard are counted in the score of the objective and in "
+"the check of the KPI weights. The measure of a KPI in the scorecard must be "
+"active."
+msgstr "Hanya KPI dalam scorecard yang dihitung dalam skor sasaran dan dalam pemeriksaan bobot KPI. Ukuran KPI dalam scorecard harus aktif."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__measure_state
+msgid ""
+"Only an active measure can be used by a KPI in the scorecard. A draft or on "
+"hold measure is still being defined."
+msgstr "Hanya ukuran aktif yang dapat dipakai KPI dalam scorecard. Ukuran berstatus draf atau ditahan masih dalam penyusunan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__state__open
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_action_view_search
+msgid "Open"
+msgstr "Terbuka"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__sequence
+msgid ""
+"Order of the evidence level. Lower values are weaker evidence and appear "
+"first."
+msgstr "Urutan tingkat bukti. Nilai yang lebih kecil berarti bukti lebih lemah dan tampil lebih dahulu."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_outcome__sequence
+msgid "Order of the outcome among the outcomes of its objective."
+msgstr "Urutan hasil di antara hasil-hasil sasarannya."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__action_type__other
+msgid "Other"
+msgstr "Lainnya"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__outcome_id
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__result_level__outcome
+msgid "Outcome"
+msgstr "Hasil"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__outcome_id
+msgid ""
+"Outcome of the objective that this KPI measures. Leave empty when the KPI is "
+"not tied to a specific outcome."
+msgstr "Hasil dari sasaran yang diukur KPI ini. Kosongkan bila KPI tidak terkait dengan hasil tertentu."
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_outcome_action
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__outcome_ids
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_outcome_menu
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_hierarchy
+msgid "Outcomes"
+msgstr "Hasil"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__outcome_ids
+msgid ""
+"Outcomes that this objective is meant to deliver. The KPIs of the objective "
+"can be tied to them."
+msgstr "Hasil yang ditargetkan untuk dicapai sasaran ini. KPI sasaran dapat dikaitkan dengannya."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__result_level__output
+msgid "Output"
+msgstr "Keluaran"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__result_level
+msgid ""
+"Output = measures what is produced. Outcome = measures the change that the "
+"output brings about."
+msgstr "Keluaran = mengukur apa yang dihasilkan. Hasil = mengukur perubahan yang ditimbulkan oleh keluaran."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__override_automatic
+msgid "Override Automatic Value"
+msgstr "Timpa Nilai Otomatis"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__owner_id
+msgid "Owner"
+msgstr "Pemilik"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__parent_kpi_id
+msgid "Parent KPI"
+msgstr "KPI Induk"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__parent_id
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_search
+msgid "Parent Objective"
+msgstr "Sasaran Induk"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__parent_id
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_plan_view_search
+msgid "Parent Plan"
+msgstr "Rencana Induk"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__company_partner_id
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__company_partner_id
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr "Mitra (res.partner) yang terhubung dengan perusahaan pemilik dokumen\n\n* Otomatis mengikuti 'company_id.partner_id'.\n* Dipakai untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat perusahaan\n  alih-alih mitra milik pengguna penanggung jawab."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_plan_type__score_scale__percent
+msgid "Percentage (0-100+)"
+msgstr "Persentase (0-100+)"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__date_range_id
+msgid "Period"
+msgstr "Periode"
+
+#. module: ssi_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_search
+msgid "Period (Month)"
+msgstr "Periode (Bulan)"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__perspective_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__perspective_id
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_search
+msgid "Perspective"
+msgstr "Perspektif"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_perspective_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_perspective_menu
+msgid "Perspectives"
+msgstr "Perspektif"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability_assessment__plan_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__plan_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__plan_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__plan_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome__plan_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__plan_id
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_capability_assessment_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_target_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_outcome_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_view_search
+msgid "Plan"
+msgstr "Rencana"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__plan_score
+msgid "Plan Score"
+msgstr "Skor Rencana"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__type_id
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_plan_view_search
+msgid "Plan Type"
+msgstr "Tipe Rencana"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_plan_type_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_plan_type_menu
+msgid "Plan Types"
+msgstr "Tipe Rencana"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__parent_id
+msgid "Plan that contains this plan, e.g. the yearly plan of a quarterly plan."
+msgstr "Rencana yang memuat rencana ini, mis. rencana tahunan dari rencana triwulanan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__type_id
+msgid "Plan type that fixes the methodology of this plan."
+msgstr "Tipe rencana yang menetapkan metodologi rencana ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__methodology
+msgid "Planning methodology that plans of this type follow."
+msgstr "Metodologi perencanaan yang diikuti rencana bertipe ini."
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_plan_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_plan_menu
+msgid "Plans"
+msgstr "Rencana"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__child_ids
+msgid "Plans that are contained in this plan."
+msgstr "Rencana yang termuat dalam rencana ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__polarity
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__polarity
+msgid "Polarity"
+msgstr "Polaritas"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__policy_template_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__policy_template_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__policy_template_id
+msgid "Policy Template"
+msgstr "Templat Kebijakan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__measure_class__process_quality
+msgid "Process Quality"
+msgstr "Kualitas Proses"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability_assessment__level
+msgid ""
+"Proof of the capability: 0 = it is only mandated on paper, 1 = it is "
+"designed, 2 = it is implemented, 3 = it is applied consistently, 4 = it "
+"delivers benefits and is sustained."
+msgstr "Bukti kapabilitas: 0 = hanya diwajibkan di atas kertas, 1 = sudah dirancang, 2 = sudah diimplementasikan, 3 = diterapkan secara konsisten, 4 = memberikan manfaat dan berkelanjutan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_objective_influence__status__proven
+msgid "Proven"
+msgstr "Terbukti"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__python_code
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__python_code
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__realization_method__python
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__realization_method__python
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_measure_view_form
+msgid "Python Code"
+msgstr "Kode Python"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__python_code
+msgid ""
+"Python code that computes the realization when the method is Python Code. "
+"Copied from the measure and editable."
+msgstr "Kode Python yang menghitung realisasi bila metodenya Kode Python. Disalin dari ukuran dan dapat diubah."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__python_code
+msgid ""
+"Python code that computes the realization. Assign the figure to the variable "
+"``result``. Available variables: document (the KPI target), date_start, "
+"date_end, department, employee, company, env, time, datetime and dateutil."
+msgstr "Kode Python yang menghitung realisasi. Isikan angkanya ke variabel ``result``. Variabel yang tersedia: document (target KPI), date_start, date_end, department, employee, company, env, time, datetime, dan dateutil."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__frequency__quarterly
+msgid "Quarterly"
+msgstr "Triwulanan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__score_category_range_id
+msgid ""
+"Range of the score category of the plan type that contains the score of this "
+"objective."
+msgstr "Rentang kategori skor pada tipe rencana yang memuat skor sasaran ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__score_category_range_id
+msgid ""
+"Range of the score category of the plan type that contains the score of this "
+"plan."
+msgstr "Rentang kategori skor pada tipe rencana yang memuat skor rencana ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__range_ids
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_score_category_view_form
+msgid "Ranges"
+msgstr "Rentang"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__measure_class__readiness
+msgid "Readiness / Implementation"
+msgstr "Kesiapan / Implementasi"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__realization
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__realization
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_measure_view_form
+msgid "Realization"
+msgstr "Realisasi"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__realization_method
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__realization_method
+msgid "Realization Method"
+msgstr "Metode Realisasi"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__realization
+msgid "Realization of the KPI target at the time of the snapshot."
+msgstr "Realisasi target KPI pada saat snapshot."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__measurement_ids
+msgid "Realizations recorded for this target."
+msgstr "Realisasi yang tercatat untuk target ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__dissenting_note
+msgid "Reason why the automatic value is overridden."
+msgstr "Alasan nilai otomatis ditimpa."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__user_id
+msgid "Recorded By"
+msgstr "Dicatat Oleh"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__reject_ok
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr "Kebijakan penolakan\n\n* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Tolak'"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__rejected
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__rejected
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_objective_influence__status__rejected
+msgid "Rejected"
+msgstr "Ditolak"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__note
+msgid "Remark about the measurement."
+msgstr "Keterangan tentang pengukuran."
+
+#. module: ssi_strategic_management
+#: model:ir.ui.menu,name:ssi_strategic_management.menu_strategic_management_reporting
+msgid "Reporting"
+msgstr "Pelaporan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__user_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__user_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__user_id
+msgid "Responsible"
+msgstr "Penanggung Jawab"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__activity_user_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__activity_user_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__activity_user_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__activity_user_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__activity_user_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__activity_user_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__activity_user_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__activity_user_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__activity_user_id
+msgid "Responsible User"
+msgstr "Pengguna Penanggung Jawab"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__restart_approval_ok
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr "Kebijakan mulai ulang persetujuan\n\n* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang Persetujuan'"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__restart_ok
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__restart_ok
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr "Kebijakan mulai ulang\n\n* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang'"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__result_level
+msgid "Result Level"
+msgstr "Tingkat Hasil"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__review_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__review_id
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_action_view_search
+msgid "Review"
+msgstr "Tinjauan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__line_id
+msgid "Review Line"
+msgstr "Baris Tinjauan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__line_id
+msgid "Review line that this action follows from."
+msgstr "Baris tinjauan asal tindakan ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__review_id
+msgid "Review that this action belongs to."
+msgstr "Tinjauan pemilik tindakan ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__review_id
+msgid "Review that this line belongs to."
+msgstr "Tinjauan pemilik baris ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__reviewer_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__reviewer_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__reviewer_id
+msgid "Reviewer"
+msgstr "Pemeriksa"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_review_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_review_menu
+msgid "Reviews"
+msgstr "Tinjauan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__action_type__revise_kpi
+msgid "Revise KPI"
+msgstr "Revisi KPI"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__action_type__revise_target
+msgid "Revise Target"
+msgstr "Revisi Target"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__score_scale
+msgid "Scale in which scores of plans of this type are expressed."
+msgstr "Skala yang dipakai untuk menyatakan skor rencana bertipe ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__score
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_score_range__score
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__score
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__score
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__score
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__score
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__score
+msgid "Score"
+msgstr "Skor"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.act_window,name:ssi_strategic_management.strategy_score_category_action
+#: model:ir.ui.menu,name:ssi_strategic_management.strategy_score_category_menu
+msgid "Score Categories"
+msgstr "Kategori Skor"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__score_category_range_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__score_category_range_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__score_category_id
+msgid "Score Category"
+msgstr "Kategori Skor"
+
+#. module: ssi_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_measure_view_form
+msgid "Score Limits"
+msgstr "Batas Skor"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__score_method
+msgid "Score Method"
+msgstr "Metode Skor"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__score_range_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__score_range_ids
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_form
+msgid "Score Ranges"
+msgstr "Rentang Skor"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__score_scale
+msgid "Score Scale"
+msgstr "Skala Skor"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category_range__category_id
+msgid "Score category that owns this range line."
+msgstr "Kategori skor pemilik baris rentang ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__score_category_id
+msgid "Score category used to classify scores of plans of this type."
+msgstr "Kategori skor yang dipakai untuk mengklasifikasikan skor rencana bertipe ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_score_range__score
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure_score_range__score
+msgid "Score earned when the realization falls in this range."
+msgstr "Skor yang diperoleh bila realisasi berada dalam rentang ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__final_score
+msgid "Score multiplied by the weight of the KPI."
+msgstr "Skor dikalikan bobot KPI."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__score
+msgid ""
+"Score of the measured target with the latest end date. 0 when no target has "
+"a measurement yet."
+msgstr "Skor target terukur dengan tanggal selesai terbaru. 0 bila belum ada target yang memiliki pengukuran."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__score
+msgid ""
+"Score of the objective or of the KPI target at the time of the snapshot."
+msgstr "Skor sasaran atau target KPI pada saat snapshot."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__plan_score
+msgid ""
+"Score of the plan at the time the snapshot was taken. It is a copy and does "
+"not follow the plan afterwards."
+msgstr "Skor rencana pada saat snapshot diambil. Ini adalah salinan dan tidak mengikuti rencana setelahnya."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__score
+msgid ""
+"Score of the realization against the target, following the score method of "
+"the KPI."
+msgstr "Skor realisasi terhadap target, mengikuti metode skor KPI."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__score
+msgid ""
+"Score of this objective: the KPI portion of the KPI score plus the remaining "
+"portion of the child score."
+msgstr "Skor sasaran ini: porsi KPI dari skor KPI ditambah porsi sisanya dari skor anak."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__range_ids
+msgid "Score ranges and the label each of them carries."
+msgstr "Rentang skor dan label yang dibawa masing-masing."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__line_ids
+msgid ""
+"Scores copied from the plan when the snapshot was taken, with the comment "
+"and the corrective action of the reviewers."
+msgstr "Skor yang disalin dari rencana saat snapshot diambil, beserta komentar dan tindakan korektif dari pemeriksa."
+
+#. module: ssi_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_measure_view_form
+msgid "Scoring"
+msgstr "Penilaian"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__frequency__semesterly
+msgid "Semesterly"
+msgstr "Semesteran"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__sequence
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome__sequence
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__sequence
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__kpi_portion
+msgid ""
+"Share of the objective score that comes from its KPIs, the remainder comes "
+"from its contributing child objectives. Defaults to 100 with KPIs only, 0 "
+"with contributing children only and 50 with both. The value stays editable."
+msgstr "Porsi skor sasaran yang berasal dari KPI-nya, sisanya berasal dari sasaran anak yang berkontribusi. Bawaannya 100 bila hanya ada KPI, 0 bila hanya ada anak yang berkontribusi, dan 50 bila keduanya ada. Nilai tetap dapat diubah."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__weight
+msgid ""
+"Share of the parent objective that this objective carries. The weights of "
+"the contributing children of one parent must add up to 100%."
+msgstr "Porsi sasaran induk yang diemban sasaran ini. Total bobot anak yang berkontribusi pada satu induk harus 100%."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__weight
+msgid ""
+"Share of this KPI in the objective. The weights of all KPIs of an objective "
+"must add up to 100% before the objective can be started."
+msgstr "Porsi KPI ini dalam sasaran. Total bobot semua KPI sebuah sasaran harus 100% sebelum sasaran dapat dimulai."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_outcome__term__short
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_outcome_view_search
+msgid "Short Term"
+msgstr "Jangka Pendek"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_outcome__term
+msgid ""
+"Short Term = an outcome expected within the plan period. Sustained = an "
+"outcome that has to be kept over time."
+msgstr "Jangka Pendek = hasil yang diharapkan dalam periode rencana. Berkelanjutan = hasil yang harus dipertahankan dari waktu ke waktu."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__title
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__title
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__title
+msgid ""
+"Short title that identifies this document. It is shown next to the document "
+"number in the document name."
+msgstr "Judul singkat yang mengidentifikasi dokumen ini. Ditampilkan di samping nomor dokumen pada nama dokumen."
+
+#. module: ssi_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_view_form
+msgid "Snapshot"
+msgstr "Snapshot"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__line_ids
+msgid "Snapshot Lines"
+msgstr "Baris Snapshot"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__source_objective_id
+msgid "Source Objective"
+msgstr "Sasaran Sumber"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__open_ok
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__open_ok
+msgid ""
+"Start policy\n"
+"\n"
+"* If active user can see and execute 'Start' button"
+msgstr "Kebijakan mulai\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai'"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__state
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__state
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__state
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__state
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_action_view_search
+msgid "State"
+msgstr "Status"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__status
+msgid "Status"
+msgstr "Status"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__activity_state
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__activity_state
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__activity_state
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__activity_state
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__activity_state
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__activity_state
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__activity_state
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__activity_state
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Status berdasarkan aktivitas\nTerlambat: Tanggal jatuh tempo sudah lewat\nHari ini: Tanggal aktivitas adalah hari ini\nDirencanakan: Aktivitas mendatang."
+
+#. module: ssi_strategic_management
+#: model:ir.module.category,name:ssi_strategic_management.strategic_management_module_category
+#: model:ir.ui.menu,name:ssi_strategic_management.menu_strategic_management_root
+msgid "Strategic Management"
+msgstr "Manajemen Strategis"
+
+#. module: ssi_strategic_management
+#: model:ir.module.category,name:ssi_strategic_management.strategic_management_configurator_module_category
+msgid "Strategic Management - Configurator"
+msgstr "Manajemen Strategis - Konfigurator"
+
+#. module: ssi_strategic_management
+#: model:ir.module.category,name:ssi_strategic_management.strategic_management_data_ownership_module_category
+msgid "Strategic Management - Data Ownership"
+msgstr "Manajemen Strategis - Kepemilikan Data"
+
+#. module: ssi_strategic_management
+#: model:ir.module.category,name:ssi_strategic_management.strategic_management_workflow_module_category
+msgid "Strategic Management - Workflow"
+msgstr "Manajemen Strategis - Alur Kerja"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__measure_class__strategic_outcome
+msgid "Strategic Outcome"
+msgstr "Hasil Strategis"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__objective_ids
+msgid "Strategic objectives that belong to this plan."
+msgstr "Sasaran strategis milik rencana ini."
+
+#. module: ssi_strategic_management
+#: model:ir.ui.menu,name:ssi_strategic_management.menu_strategic_management_strategy
+msgid "Strategy"
+msgstr "Strategi"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_capability
+#: model:res.groups,name:ssi_strategic_management.strategy_capability_group
+msgid "Strategy Capability"
+msgstr "Kapabilitas Strategi"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_capability_assessment
+msgid "Strategy Capability - Assessment"
+msgstr "Kapabilitas Strategi - Penilaian"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_evidence_level
+#: model:res.groups,name:ssi_strategic_management.strategy_evidence_level_group
+msgid "Strategy Evidence Level"
+msgstr "Tingkat Bukti Strategi"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_kpi
+msgid "Strategy KPI"
+msgstr "KPI Strategi"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_kpi_measurement
+msgid "Strategy KPI - Measurement"
+msgstr "KPI Strategi - Pengukuran"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_kpi_score_range
+msgid "Strategy KPI - Score Range"
+msgstr "KPI Strategi - Rentang Skor"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_kpi_target
+msgid "Strategy KPI - Target"
+msgstr "KPI Strategi - Target"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.server,name:ssi_strategic_management.strategy_kpi_target_cron_monthly_ir_actions_server
+#: model:ir.cron,cron_name:ssi_strategic_management.strategy_kpi_target_cron_monthly
+#: model:ir.cron,name:ssi_strategic_management.strategy_kpi_target_cron_monthly
+msgid "Strategy KPI: compute monthly realization"
+msgstr "KPI Strategi: hitung realisasi bulanan"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.server,name:ssi_strategic_management.strategy_kpi_target_cron_quarterly_ir_actions_server
+#: model:ir.cron,cron_name:ssi_strategic_management.strategy_kpi_target_cron_quarterly
+#: model:ir.cron,name:ssi_strategic_management.strategy_kpi_target_cron_quarterly
+msgid "Strategy KPI: compute quarterly realization"
+msgstr "KPI Strategi: hitung realisasi triwulanan"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.server,name:ssi_strategic_management.strategy_kpi_target_cron_semesterly_ir_actions_server
+#: model:ir.cron,cron_name:ssi_strategic_management.strategy_kpi_target_cron_semesterly
+#: model:ir.cron,name:ssi_strategic_management.strategy_kpi_target_cron_semesterly
+msgid "Strategy KPI: compute semesterly realization"
+msgstr "KPI Strategi: hitung realisasi semesteran"
+
+#. module: ssi_strategic_management
+#: model:ir.actions.server,name:ssi_strategic_management.strategy_kpi_target_cron_yearly_ir_actions_server
+#: model:ir.cron,cron_name:ssi_strategic_management.strategy_kpi_target_cron_yearly
+#: model:ir.cron,name:ssi_strategic_management.strategy_kpi_target_cron_yearly
+msgid "Strategy KPI: compute yearly realization"
+msgstr "KPI Strategi: hitung realisasi tahunan"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_measure
+#: model:res.groups,name:ssi_strategic_management.strategy_measure_group
+msgid "Strategy Measure"
+msgstr "Ukuran Strategi"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_measure_score_range
+msgid "Strategy Measure - Score Range"
+msgstr "Ukuran Strategi - Rentang Skor"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_objective
+#: model:ir.module.category,name:ssi_strategic_management.strategy_objective_data_ownership_module_category
+#: model:ir.module.category,name:ssi_strategic_management.strategy_objective_workflow_module_category
+msgid "Strategy Objective"
+msgstr "Sasaran Strategi"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_objective_influence
+msgid "Strategy Objective - Influence"
+msgstr "Sasaran Strategi - Pengaruh"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_outcome
+msgid "Strategy Outcome"
+msgstr "Hasil Strategi"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_perspective
+#: model:res.groups,name:ssi_strategic_management.strategy_perspective_group
+msgid "Strategy Perspective"
+msgstr "Perspektif Strategi"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_plan
+#: model:ir.module.category,name:ssi_strategic_management.strategy_plan_data_ownership_module_category
+#: model:ir.module.category,name:ssi_strategic_management.strategy_plan_workflow_module_category
+msgid "Strategy Plan"
+msgstr "Rencana Strategi"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_plan_type
+#: model:res.groups,name:ssi_strategic_management.strategy_plan_type_group
+msgid "Strategy Plan Type"
+msgstr "Tipe Rencana Strategi"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_review
+#: model:ir.module.category,name:ssi_strategic_management.strategy_review_data_ownership_module_category
+#: model:ir.module.category,name:ssi_strategic_management.strategy_review_workflow_module_category
+msgid "Strategy Review"
+msgstr "Tinjauan Strategi"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_review_action
+msgid "Strategy Review - Corrective Action"
+msgstr "Tinjauan Strategi - Tindakan Korektif"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_review_line
+msgid "Strategy Review - Line"
+msgstr "Tinjauan Strategi - Baris"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_score_category
+#: model:res.groups,name:ssi_strategic_management.strategy_score_category_group
+msgid "Strategy Score Category"
+msgstr "Kategori Skor Strategi"
+
+#. module: ssi_strategic_management
+#: model:ir.model,name:ssi_strategic_management.model_strategy_score_category_range
+msgid "Strategy Score Category - Range"
+msgstr "Kategori Skor Strategi - Rentang"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__objective_id
+msgid "Strategy objective of the KPI."
+msgstr "Sasaran strategi dari KPI."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__objective_id
+msgid "Strategy objective that this KPI measures."
+msgstr "Sasaran strategi yang diukur KPI ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_outcome__objective_id
+msgid "Strategy objective that this outcome belongs to."
+msgstr "Sasaran strategi pemilik hasil ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__plan_id
+msgid "Strategy plan of the objective of the KPI."
+msgstr "Rencana strategi dari sasaran KPI."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_outcome__plan_id
+msgid "Strategy plan of the objective of this outcome."
+msgstr "Rencana strategi dari sasaran hasil ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective_influence__plan_id
+msgid "Strategy plan of the source objective."
+msgstr "Rencana strategi dari sasaran sumber."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__plan_id
+msgid "Strategy plan that is reviewed."
+msgstr "Rencana strategi yang ditinjau."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__plan_id
+msgid "Strategy plan that owns this objective."
+msgstr "Rencana strategi pemilik sasaran ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability_assessment__plan_id
+msgid "Strategy plan that this assessment belongs to."
+msgstr "Rencana strategi pemilik penilaian ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__child_ids
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_plan_view_form
+msgid "Sub-Plans"
+msgstr "Sub-Rencana"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__aggregation__sum
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__aggregate_function__sum
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__aggregation__sum
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__denominator_function__sum
+msgid "Sum"
+msgstr "Jumlah"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__summary
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_view_form
+msgid "Summary"
+msgstr "Ringkasan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_outcome__term__sustained
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_outcome_view_search
+msgid "Sustained"
+msgstr "Berkelanjutan"
+
+#. module: ssi_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_view_form
+msgid "Take Snapshot"
+msgstr "Ambil Snapshot"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__target_id
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_target__target
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__target
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_measurement_view_search
+msgid "Target"
+msgstr "Target"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective_influence__target_objective_id
+msgid "Target Objective"
+msgstr "Sasaran Tujuan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__target
+msgid "Target of the KPI at the time of the snapshot."
+msgstr "Target KPI pada saat snapshot."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__target
+msgid "Target proposed for every new period of this KPI."
+msgstr "Target yang diusulkan untuk setiap periode baru KPI ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__target_id
+msgid "Target that this measurement is recorded for."
+msgstr "Target tempat pengukuran ini dicatat."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__target_ids
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_form
+msgid "Targets"
+msgstr "Target"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__target_ids
+msgid "Targets of this KPI per period."
+msgstr "Target KPI ini per periode."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_outcome__term
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_outcome_view_search
+msgid "Term"
+msgstr "Jangka"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__title
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__title
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__title
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_objective_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_plan_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_view_form
+msgid "Title"
+msgstr "Judul"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_score_range__max_value
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure_score_range__max_value
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category_range__max_value
+msgid "To"
+msgstr "Sampai"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__name
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__name
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr "Nomor transaksi/dokumen\n\n* Pengenal unik transaksi\n* Biarkan '/' untuk menghasilkan nomor secara otomatis\n* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n  Penetapan nomor manual dapat dilakukan dalam status 'Draf'\n  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' yang dapat menetapkan nomor secara manual.\n* Transaksi dengan nomor selain '/' tidak dapat dihapus."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__action_type
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__line_type
+#: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_action_view_search
+msgid "Type"
+msgstr "Jenis"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada catatan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__uom_label
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__uom_label
+msgid "Unit"
+msgstr "Satuan"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__uom_label
+msgid ""
+"Unit label shown next to values of this KPI. Copied from the measure and "
+"editable."
+msgstr "Label satuan yang ditampilkan di samping nilai KPI ini. Disalin dari ukuran dan dapat diubah."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__uom_label
+msgid "Unit label shown next to values of this measure."
+msgstr "Label satuan yang ditampilkan di samping nilai ukuran ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_unread
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_unread
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_unread
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__message_unread
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__message_unread
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__message_unread
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__message_unread
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_unread
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_unread
+msgid "Unread Messages"
+msgstr "Pesan yang Belum Dibaca"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr "Penghitung Pesan yang Belum Dibaca"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_score_range__max_value
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure_score_range__max_value
+msgid "Upper bound of the realization value range."
+msgstr "Batas atas rentang nilai realisasi."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category_range__max_value
+msgid "Upper bound of the score range."
+msgstr "Batas atas rentang skor."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__use_ratio
+msgid "Use Ratio"
+msgstr "Gunakan Rasio"
+
+#. module: ssi_strategic_management
+#: model:res.groups,name:ssi_strategic_management.strategy_objective_user_group
+#: model:res.groups,name:ssi_strategic_management.strategy_plan_user_group
+#: model:res.groups,name:ssi_strategic_management.strategy_review_user_group
+msgid "User"
+msgstr "Pengguna"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__user_id
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__user_id
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr "Pengguna yang bertanggung jawab atas dokumen\n\n* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n* Otomatis diisi dengan pengguna yang memulai pembuatan dokumen.\n  Penanggung jawab bawaan dapat diubah."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__reviewer_id
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__reviewer_id
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr "Pengguna yang bertanggung jawab memeriksa dokumen\n\n* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__user_id
+msgid "User who recorded the measurement."
+msgstr "Pengguna yang mencatat pengukuran."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__active_approver_user_ids
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_strategic_management
+#: model:res.groups,name:ssi_strategic_management.strategy_objective_validator_group
+#: model:res.groups,name:ssi_strategic_management.strategy_plan_validator_group
+#: model:res.groups,name:ssi_strategic_management.strategy_review_validator_group
+msgid "Validator"
+msgstr "Validator"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__manual_value
+msgid "Value"
+msgstr "Nilai"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__aggregate_field_id
+msgid "Value Field"
+msgstr "Bidang Nilai"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__automatic_value
+msgid "Value computed by the realization engine of the KPI."
+msgstr "Nilai yang dihitung oleh mesin realisasi KPI."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__manual_value
+msgid ""
+"Value entered manually. For an automatic measurement it only counts when the "
+"automatic value is overridden."
+msgstr "Nilai yang dimasukkan manual. Untuk pengukuran otomatis, hanya berlaku bila nilai otomatis ditimpa."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__baseline
+msgid "Value of the KPI before the plan period started."
+msgstr "Nilai KPI sebelum periode rencana dimulai."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__realization
+msgid ""
+"Value of the measurements rolled up with the aggregation of the KPI. 0 when "
+"there is no measurement."
+msgstr "Nilai pengukuran yang dirangkum dengan agregasi KPI. 0 bila tidak ada pengukuran."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__value
+msgid ""
+"Value that the target rolls up. The manual value for a manual measurement or "
+"an overridden automatic one, otherwise the automatic value."
+msgstr "Nilai yang dirangkum oleh target. Nilai manual untuk pengukuran manual atau otomatis yang ditimpa, selain itu nilai otomatis."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__target
+msgid ""
+"Value to reach in the period. Proposed from the default target of the KPI "
+"and editable."
+msgstr "Nilai yang harus dicapai dalam periode. Diusulkan dari target bawaan KPI dan dapat diubah."
+
+#. module: ssi_strategic_management
+#: model:res.groups,name:ssi_strategic_management.strategy_objective_viewer_group
+#: model:res.groups,name:ssi_strategic_management.strategy_plan_viewer_group
+#: model:res.groups,name:ssi_strategic_management.strategy_review_viewer_group
+msgid "Viewer"
+msgstr "Penampil"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__vision
+msgid "Vision"
+msgstr "Visi"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__vision
+msgid "Vision statement that this plan works toward."
+msgstr "Pernyataan visi yang dituju rencana ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__website_message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_evidence_level__website_message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__website_message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__website_message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_perspective__website_message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__website_message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan_type__website_message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__website_message_ids
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_score_category__website_message_ids
+msgid "Website Messages"
+msgstr "Pesan Situs Web"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__website_message_ids
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_evidence_level__website_message_ids
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__website_message_ids
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__website_message_ids
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_perspective__website_message_ids
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__website_message_ids
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__website_message_ids
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__website_message_ids
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__website_message_ids
+msgid "Website communication history"
+msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__weight
+msgid "Weight (%)"
+msgstr "Bobot (%)"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__score
+msgid ""
+"Weighted average of the scores of the top objectives of this plan, using "
+"their weights. A simple average when the weights add up to zero, 0 without "
+"objectives."
+msgstr "Rata-rata tertimbang skor sasaran teratas rencana ini dengan bobotnya masing-masing. Rata-rata biasa bila total bobot nol, 0 bila tidak ada sasaran."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__kpi_score
+msgid "Weighted score of the KPIs of this objective."
+msgstr "Skor tertimbang KPI sasaran ini."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__child_score
+msgid ""
+"Weighted score of the contributing child objectives. Cancelled children and "
+"children that only align with this objective are not counted."
+msgstr "Skor tertimbang sasaran anak yang berkontribusi. Anak yang dibatalkan dan anak yang hanya selaras dengan sasaran ini tidak dihitung."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__description
+msgid "What has to be done."
+msgstr "Apa yang harus dilakukan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__description
+msgid ""
+"What the organization must be able to do for this capability. The internal "
+"note stays available for remarks."
+msgstr "Apa yang harus mampu dilakukan organisasi untuk kapabilitas ini. Catatan internal tetap tersedia untuk keterangan."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__line_type
+msgid "What this line reviews: an objective or a KPI."
+msgstr "Apa yang ditinjau baris ini: sasaran atau KPI."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__data_source
+msgid "Where the realization data of this measure comes from."
+msgstr "Dari mana data realisasi ukuran ini berasal."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__state
+msgid "Whether the action is still to be done or already done."
+msgstr "Apakah tindakan masih harus dilakukan atau sudah selesai."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__contribute_to_parent
+msgid ""
+"Whether the score of this objective contributes to its parent. Balanced "
+"Scorecard objectives contribute by default, OKR objectives only align with "
+"their parent."
+msgstr "Apakah skor sasaran ini berkontribusi ke induknya. Sasaran Balanced Scorecard berkontribusi secara bawaan, sasaran OKR hanya selaras dengan induknya."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__polarity__range
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__score_method__range
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__polarity__range
+msgid "Within Range"
+msgstr "Dalam Rentang"
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__state
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__state
+#: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr "Status alur kerja dokumen\n\n* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul mixin turunan\n  (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
+
+#. module: ssi_strategic_management
+#: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__frequency__yearly
+msgid "Yearly"
+msgstr "Tahunan"
