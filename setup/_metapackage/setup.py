@@ -10,6 +10,7 @@ setuptools.setup(
     install_requires=[
         'odoo14-addon-ssi_strategic_management',
         'odoo14-addon-ssi_strategic_management_analytic_budget',
+        'odoo14-addon-ssi_strategic_management_operating_unit',
     ],
     classifiers=[
         'Programming Language :: Python',
