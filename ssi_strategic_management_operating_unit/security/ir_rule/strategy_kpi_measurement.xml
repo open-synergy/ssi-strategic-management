@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<!-- strategy_kpi.measurement has no operating unit of its own; it is scoped through target_id.objective_id.
+     The base module has no record rule on it, so the Company group gets
+     an explicit rule that keeps its view unrestricted: the group rules are
+     joined with OR and the Company group implies the Operating Unit group. -->
+<record id="strategy_kpi_measurement_ou_rule" model="ir.rule">
+    <field
+            name="name"
+        >strategy_kpi.measurement - Responsible to operating unit data</field>
+    <field
+            name="model_id"
+            ref="ssi_strategic_management.model_strategy_kpi_measurement"
+        />
+    <field name="groups" eval="[(4, ref('strategy_objective_ou_group'))]" />
+    <field
+            name="domain_force"
+        >[('target_id.objective_id.operating_unit_id','in',[g.id for g in user.operating_unit_ids])]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="strategy_kpi_measurement_company_rule" model="ir.rule">
+    <field name="name">strategy_kpi.measurement - Responsible to company data</field>
+    <field
+            name="model_id"
+            ref="ssi_strategic_management.model_strategy_kpi_measurement"
+        />
+    <field
+            name="groups"
+            eval="[(4, ref('ssi_strategic_management.strategy_objective_company_group'))]"
+        />
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+</odoo>

@@ -1,0 +1,1219 @@
+setup:
+  steps:
+    - step: "Create the partner of the operating unit A"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_a"
+      values:
+        name: "EVAL: 'Strategy OU A %s' % datetime.now().strftime('%H%M%S%f')"
+    - step: "Create the operating unit A"
+      action: "create"
+      model: "operating.unit"
+      save_as: "ou_a"
+      values:
+        name: "EVAL: 'Strategy Unit A %s' % datetime.now().strftime('%H%M%S%f')"
+        code: "EVAL: 'SA%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        partner_id: "REC: partner_a.id"
+    - step: "Create the partner of the operating unit B"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_b"
+      values:
+        name: "EVAL: 'Strategy OU B %s' % datetime.now().strftime('%H%M%S%f')"
+    - step: "Create the operating unit B"
+      action: "create"
+      model: "operating.unit"
+      save_as: "ou_b"
+      values:
+        name: "EVAL: 'Strategy Unit B %s' % datetime.now().strftime('%H%M%S%f')"
+        code: "EVAL: 'SB%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        partner_id: "REC: partner_b.id"
+    - step: "Create the partner of the operating unit C"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_c"
+      values:
+        name: "EVAL: 'Strategy OU C %s' % datetime.now().strftime('%H%M%S%f')"
+    - step: "Create the operating unit C"
+      action: "create"
+      model: "operating.unit"
+      save_as: "ou_c"
+      values:
+        name: "EVAL: 'Strategy Unit C %s' % datetime.now().strftime('%H%M%S%f')"
+        code: "EVAL: 'SC%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        partner_id: "REC: partner_c.id"
+    - step: "Create the validator whose default operating unit is B"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Strategy OU Validator"
+        login: "EVAL: 'val%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: operating_unit.group_multi_operating_unit",
+                "REF: ssi_strategic_management.strategy_plan_validator_group",
+                "REF: ssi_strategic_management.strategy_objective_validator_group",
+                "REF: ssi_strategic_management.strategy_review_validator_group",
+                "REF: ssi_strategic_management.strategy_capability_group",
+              ],
+            ]
+        assigned_operating_unit_ids:
+          - [6, 0, ["REC: ou_a.id", "REC: ou_b.id", "REC: ou_c.id"]]
+        default_operating_unit_id: "REC: ou_b.id"
+    - step: "Create the user of the operating unit groups, assigned to B"
+      action: "create"
+      model: "res.users"
+      save_as: "ou_user"
+      values:
+        name: "Strategy OU User"
+        login: "EVAL: 'ouu%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_strategic_management.strategy_plan_user_group",
+                "REF: ssi_strategic_management.strategy_objective_user_group",
+                "REF: ssi_strategic_management.strategy_review_user_group",
+                "REF: ssi_strategic_management.strategy_capability_group",
+                "REF: ssi_strategic_management_operating_unit.strategy_plan_ou_group",
+                "REF:
+                ssi_strategic_management_operating_unit.strategy_objective_ou_group",
+                "REF: ssi_strategic_management_operating_unit.strategy_review_ou_group",
+              ],
+            ]
+        assigned_operating_unit_ids:
+          - [6, 0, ["REC: ou_b.id"]]
+        default_operating_unit_id: "REC: ou_b.id"
+    - step: "Create the user of the company groups, assigned to B"
+      action: "create"
+      model: "res.users"
+      save_as: "company_user"
+      values:
+        name: "Strategy OU Company User"
+        login: "EVAL: 'cmu%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_strategic_management.strategy_plan_user_group",
+                "REF: ssi_strategic_management.strategy_objective_user_group",
+                "REF: ssi_strategic_management.strategy_review_user_group",
+                "REF: ssi_strategic_management.strategy_capability_group",
+                "REF: ssi_strategic_management.strategy_plan_company_group",
+                "REF: ssi_strategic_management.strategy_objective_company_group",
+                "REF: ssi_strategic_management.strategy_review_company_group",
+              ],
+            ]
+        assigned_operating_unit_ids:
+          - [6, 0, ["REC: ou_b.id"]]
+        default_operating_unit_id: "REC: ou_b.id"
+    - step: "Create the department"
+      action: "create"
+      model: "hr.department"
+      save_as: "dept"
+      values:
+        name: "Strategy OU Department"
+    - step: "Create the plan type"
+      action: "create"
+      model: "strategy_plan_type"
+      save_as: "plan_type"
+      as_user: "base.user_admin"
+      values:
+        name: "Strategy OU plan type"
+        code: "EVAL: 'SO%s' % datetime.now().strftime('%H%M%S%f')"
+        methodology: "bsc"
+        cascade_level: "department"
+    - step: "Create the measure"
+      action: "create"
+      model: "strategy_measure"
+      save_as: "measure"
+      as_user: "base.user_admin"
+      values:
+        name: "Strategy OU measure"
+        code: "EVAL: 'SM%s' % datetime.now().strftime('%H%M%S%f')"
+        polarity: "higher"
+        aggregation: "sum"
+    - step: "Create the capability"
+      action: "create"
+      model: "strategy_capability"
+      save_as: "capability"
+      values:
+        name: "Strategy OU capability"
+        code: "EVAL: 'SC%s' % datetime.now().strftime('%H%M%S%f')"
+
+scenarios:
+  - name: "Plan takes the operating unit of the user unless given"
+    steps:
+      - step: "Create a plan without an operating unit"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_default"
+        as_user: "validator"
+        values:
+          title: "Default unit plan"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "The plan takes the default operating unit B of the user"
+        action: "assert"
+        target: "plan_default"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_b"
+      - step: "Create a plan of the operating unit A"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_a"
+        as_user: "validator"
+        values:
+          title: "Unit A plan"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+      - step: "The given operating unit is kept"
+        action: "assert"
+        target: "plan_a"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+      - step: "Create a sub-plan of another operating unit"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_sub"
+        as_user: "validator"
+        values:
+          title: "Unit B sub-plan"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_b.id"
+          parent_id: "REC: plan_a.id"
+      - step: "The sub-plan keeps its own operating unit"
+        action: "assert"
+        target: "plan_sub"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_b"
+      - step: "The sub-plan is linked to its parent"
+        action: "assert"
+        target: "plan_sub"
+        asserts:
+          parent_id:
+            type: "m2o"
+            expected: "REC: plan_a"
+  - name: "Objective and review take the operating unit of their plan"
+    steps:
+      - step: "Create a plan of the operating unit A"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_a"
+        as_user: "validator"
+        values:
+          title: "Objective unit A plan"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+      - step: "Create an objective without an operating unit"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj"
+        as_user: "validator"
+        values:
+          title: "Inherited unit objective"
+          plan_id: "REC: plan_a.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "The objective takes A, not the default unit B of the user"
+        action: "assert"
+        target: "obj"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+      - step: "Create a review without an operating unit"
+        action: "create"
+        model: "strategy_review"
+        save_as: "rev"
+        as_user: "validator"
+        values:
+          title: "Inherited unit review"
+          plan_id: "REC: plan_a.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "The review takes A, not the default unit B of the user"
+        action: "assert"
+        target: "rev"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+      - step: "Create an objective and clear its operating unit"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj_empty"
+        as_user: "validator"
+        values:
+          title: "Empty unit objective"
+          plan_id: "REC: plan_a.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+          operating_unit_id: false
+      - step: "An objective without an operating unit is accepted"
+        action: "assert"
+        target: "obj_empty"
+        asserts:
+          operating_unit_id:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Create a review and clear its operating unit"
+        action: "create"
+        model: "strategy_review"
+        save_as: "rev_empty"
+        as_user: "validator"
+        values:
+          title: "Empty unit review"
+          plan_id: "REC: plan_a.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+          operating_unit_id: false
+      - step: "A review without an operating unit is accepted"
+        action: "assert"
+        target: "rev_empty"
+        asserts:
+          operating_unit_id:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Create a plan without an operating unit"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_none"
+        as_user: "validator"
+        values:
+          title: "Objective no unit plan"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Clear the operating unit of the plan"
+        action: "write"
+        target: "plan_none"
+        as_user: "validator"
+        values:
+          operating_unit_id: false
+      - step: "Create an objective of the operating unit C in it"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj_free"
+        as_user: "validator"
+        values:
+          title: "Free unit objective"
+          plan_id: "REC: plan_none.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+          operating_unit_id: "REC: ou_c.id"
+      - step: "A plan without an operating unit does not restrict the objective"
+        action: "assert"
+        target: "obj_free"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_c"
+      - step: "Create a review of the operating unit C in it"
+        action: "create"
+        model: "strategy_review"
+        save_as: "rev_free"
+        as_user: "validator"
+        values:
+          title: "Free unit review"
+          plan_id: "REC: plan_none.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+          operating_unit_id: "REC: ou_c.id"
+      - step: "A plan without an operating unit does not restrict the review"
+        action: "assert"
+        target: "rev_free"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_c"
+      - step: "Selecting the plan on the objective form fills the operating unit"
+        action: "form"
+        model: "strategy_objective"
+        as_user: "validator"
+        save: false
+        values:
+          plan_id: "REC: plan_a"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+      - step: "Selecting the plan on the review form fills the operating unit"
+        action: "form"
+        model: "strategy_review"
+        as_user: "validator"
+        save: false
+        values:
+          plan_id: "REC: plan_a"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+  - name: "Objective and review of another operating unit than their plan are rejected"
+    steps:
+      - step: "Create a plan of the operating unit B"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_b"
+        as_user: "validator"
+        values:
+          title: "Rejected unit B plan"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_b.id"
+      - step: "Create a plan of the operating unit C"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_c"
+        as_user: "validator"
+        values:
+          title: "Rejected unit C plan"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_c.id"
+      - step: "An objective of the unit C cannot be created in the unit B"
+        action: "create"
+        model: "strategy_objective"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be the operating unit of its plan"
+        values:
+          title: "Rejected objective"
+          plan_id: "REC: plan_b.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+          operating_unit_id: "REC: ou_c.id"
+      - step: "A review of the unit C cannot be created in the unit B"
+        action: "create"
+        model: "strategy_review"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be the operating unit of its plan"
+        values:
+          title: "Rejected review"
+          plan_id: "REC: plan_b.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+          operating_unit_id: "REC: ou_c.id"
+      - step: "Create an objective of the plan B"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj"
+        as_user: "validator"
+        values:
+          title: "Accepted objective"
+          plan_id: "REC: plan_b.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create a review of the plan B"
+        action: "create"
+        model: "strategy_review"
+        save_as: "rev"
+        as_user: "validator"
+        values:
+          title: "Accepted review"
+          plan_id: "REC: plan_b.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "The operating unit of the objective cannot be changed to C"
+        action: "write"
+        target: "obj"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be the operating unit of its plan"
+        values:
+          operating_unit_id: "REC: ou_c.id"
+      - step: "The plan of the objective cannot be changed to one of the unit C"
+        action: "write"
+        target: "obj"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be the operating unit of its plan"
+        values:
+          plan_id: "REC: plan_c.id"
+      - step: "The operating unit of the review cannot be changed to C"
+        action: "write"
+        target: "rev"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be the operating unit of its plan"
+        values:
+          operating_unit_id: "REC: ou_c.id"
+      - step: "The plan of the review cannot be changed to one of the unit C"
+        action: "write"
+        target: "rev"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be the operating unit of its plan"
+        values:
+          plan_id: "REC: plan_c.id"
+      - step: "The same operating unit can be written again on the objective"
+        action: "write"
+        target: "obj"
+        as_user: "validator"
+        values:
+          operating_unit_id: "REC: ou_b.id"
+      - step: "The operating unit of the objective is still B"
+        action: "assert"
+        target: "obj"
+        refresh: true
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_b"
+  - name: "Users of the operating unit group see their operating unit only"
+    steps:
+      - step: "Create the head office plan of the operating unit A"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_hq"
+        as_user: "validator"
+        values:
+          title: "OU Scope Head Office"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+      - step: "Create the plan of the operating unit B"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_b"
+        as_user: "validator"
+        values:
+          title: "OU Scope Plan B"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_b.id"
+          parent_id: "REC: plan_hq.id"
+      - step: "Create the plan of the operating unit C"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_c"
+        as_user: "validator"
+        values:
+          title: "OU Scope Plan C"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_c.id"
+          parent_id: "REC: plan_hq.id"
+      - step: "Create the objective of the head office plan"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj_hq"
+        as_user: "validator"
+        values:
+          title: "OU Scope Objective HQ"
+          plan_id: "REC: plan_hq.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create the objective of the unit B"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj_b"
+        as_user: "validator"
+        values:
+          title: "OU Scope Objective B"
+          plan_id: "REC: plan_b.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create the second objective of the unit B"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj2_b"
+        as_user: "validator"
+        values:
+          title: "OU Scope Objective 2 B"
+          plan_id: "REC: plan_b.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create the outcome of the unit B"
+        action: "create"
+        model: "strategy_outcome"
+        save_as: "outcome_b"
+        as_user: "validator"
+        values:
+          name: "OU Scope Outcome B"
+          objective_id: "REC: obj_b.id"
+      - step: "Create the KPI of the unit B"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_b"
+        as_user: "validator"
+        values:
+          objective_id: "REC: obj_b.id"
+          measure_id: "REC: measure.id"
+          name: "OU Scope KPI B"
+          weight: 100.0
+          target: 200.0
+      - step: "Create the target of the unit B"
+        action: "create"
+        model: "strategy_kpi.target"
+        save_as: "target_b"
+        as_user: "validator"
+        values:
+          kpi_id: "REC: kpi_b.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+          target: 200.0
+      - step: "Create the measurement of the unit B"
+        action: "create"
+        model: "strategy_kpi.measurement"
+        save_as: "measurement_b"
+        as_user: "validator"
+        values:
+          target_id: "REC: target_b.id"
+          date: 2026-02-15
+          manual_value: 150.0
+      - step: "Create the influence of the unit B"
+        action: "create"
+        model: "strategy_objective.influence"
+        save_as: "influence_b"
+        as_user: "validator"
+        values:
+          source_objective_id: "REC: obj_b.id"
+          target_objective_id: "REC: obj2_b.id"
+      - step: "Create the capability assessment of the unit B"
+        action: "create"
+        model: "strategy_capability.assessment"
+        save_as: "assessment_b"
+        as_user: "validator"
+        values:
+          capability_id: "REC: capability.id"
+          plan_id: "REC: plan_b.id"
+          date: 2026-06-01
+          level: "3"
+      - step: "Create the review of the unit B"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review_b"
+        as_user: "validator"
+        values:
+          title: "OU Scope Review B"
+          plan_id: "REC: plan_b.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "Create the review line of the unit B"
+        action: "create"
+        model: "strategy_review.line"
+        save_as: "line_b"
+        as_user: "validator"
+        values:
+          review_id: "REC: review_b.id"
+          line_type: "objective"
+          objective_id: "REC: obj_b.id"
+      - step: "Create the corrective action of the unit B"
+        action: "create"
+        model: "strategy_review.action"
+        save_as: "action_b"
+        as_user: "validator"
+        values:
+          line_id: "REC: line_b.id"
+          action_type: "other"
+          description: "OU Scope action B"
+      - step: "Create the objective of the unit C"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj_c"
+        as_user: "validator"
+        values:
+          title: "OU Scope Objective C"
+          plan_id: "REC: plan_c.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create the second objective of the unit C"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj2_c"
+        as_user: "validator"
+        values:
+          title: "OU Scope Objective 2 C"
+          plan_id: "REC: plan_c.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create the outcome of the unit C"
+        action: "create"
+        model: "strategy_outcome"
+        save_as: "outcome_c"
+        as_user: "validator"
+        values:
+          name: "OU Scope Outcome C"
+          objective_id: "REC: obj_c.id"
+      - step: "Create the KPI of the unit C"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_c"
+        as_user: "validator"
+        values:
+          objective_id: "REC: obj_c.id"
+          measure_id: "REC: measure.id"
+          name: "OU Scope KPI C"
+          weight: 100.0
+          target: 200.0
+      - step: "Create the target of the unit C"
+        action: "create"
+        model: "strategy_kpi.target"
+        save_as: "target_c"
+        as_user: "validator"
+        values:
+          kpi_id: "REC: kpi_c.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+          target: 200.0
+      - step: "Create the measurement of the unit C"
+        action: "create"
+        model: "strategy_kpi.measurement"
+        save_as: "measurement_c"
+        as_user: "validator"
+        values:
+          target_id: "REC: target_c.id"
+          date: 2026-02-15
+          manual_value: 150.0
+      - step: "Create the influence of the unit C"
+        action: "create"
+        model: "strategy_objective.influence"
+        save_as: "influence_c"
+        as_user: "validator"
+        values:
+          source_objective_id: "REC: obj_c.id"
+          target_objective_id: "REC: obj2_c.id"
+      - step: "Create the capability assessment of the unit C"
+        action: "create"
+        model: "strategy_capability.assessment"
+        save_as: "assessment_c"
+        as_user: "validator"
+        values:
+          capability_id: "REC: capability.id"
+          plan_id: "REC: plan_c.id"
+          date: 2026-06-01
+          level: "3"
+      - step: "Create the review of the unit C"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review_c"
+        as_user: "validator"
+        values:
+          title: "OU Scope Review C"
+          plan_id: "REC: plan_c.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "Create the review line of the unit C"
+        action: "create"
+        model: "strategy_review.line"
+        save_as: "line_c"
+        as_user: "validator"
+        values:
+          review_id: "REC: review_c.id"
+          line_type: "objective"
+          objective_id: "REC: obj_c.id"
+      - step: "Create the corrective action of the unit C"
+        action: "create"
+        model: "strategy_review.action"
+        save_as: "action_c"
+        as_user: "validator"
+        values:
+          line_id: "REC: line_c.id"
+          action_type: "other"
+          description: "OU Scope action C"
+      - step: "The user of the unit B finds the plan of the unit B"
+        action: "search"
+        model: "strategy_plan"
+        domain:
+          - ["id", "=", "REC: plan_b.id"]
+        save_as: "seen_plan_b"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B does not find the plan of the unit C"
+        action: "search"
+        model: "strategy_plan"
+        domain:
+          - ["id", "=", "REC: plan_c.id"]
+        save_as: "hidden_plan_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user of the company group finds the plan of the unit B"
+        action: "search"
+        model: "strategy_plan"
+        domain:
+          - ["id", "=", "REC: plan_b.id"]
+        save_as: "co_plan_b"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the company group finds the plan of the unit C"
+        action: "search"
+        model: "strategy_plan"
+        domain:
+          - ["id", "=", "REC: plan_c.id"]
+        save_as: "co_plan_c"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the unit B finds the objective of the unit B"
+        action: "search"
+        model: "strategy_objective"
+        domain:
+          - ["id", "=", "REC: obj_b.id"]
+        save_as: "seen_obj_b"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B does not find the objective of the unit C"
+        action: "search"
+        model: "strategy_objective"
+        domain:
+          - ["id", "=", "REC: obj_c.id"]
+        save_as: "hidden_obj_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user of the company group finds the objective of the unit B"
+        action: "search"
+        model: "strategy_objective"
+        domain:
+          - ["id", "=", "REC: obj_b.id"]
+        save_as: "co_obj_b"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the company group finds the objective of the unit C"
+        action: "search"
+        model: "strategy_objective"
+        domain:
+          - ["id", "=", "REC: obj_c.id"]
+        save_as: "co_obj_c"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the unit B finds the review of the unit B"
+        action: "search"
+        model: "strategy_review"
+        domain:
+          - ["id", "=", "REC: review_b.id"]
+        save_as: "seen_review_b"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B does not find the review of the unit C"
+        action: "search"
+        model: "strategy_review"
+        domain:
+          - ["id", "=", "REC: review_c.id"]
+        save_as: "hidden_review_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user of the company group finds the review of the unit B"
+        action: "search"
+        model: "strategy_review"
+        domain:
+          - ["id", "=", "REC: review_b.id"]
+        save_as: "co_review_b"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the company group finds the review of the unit C"
+        action: "search"
+        model: "strategy_review"
+        domain:
+          - ["id", "=", "REC: review_c.id"]
+        save_as: "co_review_c"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the unit B finds the outcome of the unit B"
+        action: "search"
+        model: "strategy_outcome"
+        domain:
+          - ["id", "=", "REC: outcome_b.id"]
+        save_as: "seen_outcome_b"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B does not find the outcome of the unit C"
+        action: "search"
+        model: "strategy_outcome"
+        domain:
+          - ["id", "=", "REC: outcome_c.id"]
+        save_as: "hidden_outcome_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user of the company group finds the outcome of the unit B"
+        action: "search"
+        model: "strategy_outcome"
+        domain:
+          - ["id", "=", "REC: outcome_b.id"]
+        save_as: "co_outcome_b"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the company group finds the outcome of the unit C"
+        action: "search"
+        model: "strategy_outcome"
+        domain:
+          - ["id", "=", "REC: outcome_c.id"]
+        save_as: "co_outcome_c"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the unit B finds the KPI of the unit B"
+        action: "search"
+        model: "strategy_kpi"
+        domain:
+          - ["id", "=", "REC: kpi_b.id"]
+        save_as: "seen_kpi_b"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B does not find the KPI of the unit C"
+        action: "search"
+        model: "strategy_kpi"
+        domain:
+          - ["id", "=", "REC: kpi_c.id"]
+        save_as: "hidden_kpi_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user of the company group finds the KPI of the unit B"
+        action: "search"
+        model: "strategy_kpi"
+        domain:
+          - ["id", "=", "REC: kpi_b.id"]
+        save_as: "co_kpi_b"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the company group finds the KPI of the unit C"
+        action: "search"
+        model: "strategy_kpi"
+        domain:
+          - ["id", "=", "REC: kpi_c.id"]
+        save_as: "co_kpi_c"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the unit B finds the target of the unit B"
+        action: "search"
+        model: "strategy_kpi.target"
+        domain:
+          - ["id", "=", "REC: target_b.id"]
+        save_as: "seen_target_b"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B does not find the target of the unit C"
+        action: "search"
+        model: "strategy_kpi.target"
+        domain:
+          - ["id", "=", "REC: target_c.id"]
+        save_as: "hidden_target_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user of the company group finds the target of the unit B"
+        action: "search"
+        model: "strategy_kpi.target"
+        domain:
+          - ["id", "=", "REC: target_b.id"]
+        save_as: "co_target_b"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the company group finds the target of the unit C"
+        action: "search"
+        model: "strategy_kpi.target"
+        domain:
+          - ["id", "=", "REC: target_c.id"]
+        save_as: "co_target_c"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the unit B finds the measurement of the unit B"
+        action: "search"
+        model: "strategy_kpi.measurement"
+        domain:
+          - ["id", "=", "REC: measurement_b.id"]
+        save_as: "seen_measurement_b"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B does not find the measurement of the unit C"
+        action: "search"
+        model: "strategy_kpi.measurement"
+        domain:
+          - ["id", "=", "REC: measurement_c.id"]
+        save_as: "hidden_measurement_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user of the company group finds the measurement of the unit B"
+        action: "search"
+        model: "strategy_kpi.measurement"
+        domain:
+          - ["id", "=", "REC: measurement_b.id"]
+        save_as: "co_measurement_b"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the company group finds the measurement of the unit C"
+        action: "search"
+        model: "strategy_kpi.measurement"
+        domain:
+          - ["id", "=", "REC: measurement_c.id"]
+        save_as: "co_measurement_c"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the unit B finds the influence of the unit B"
+        action: "search"
+        model: "strategy_objective.influence"
+        domain:
+          - ["id", "=", "REC: influence_b.id"]
+        save_as: "seen_influence_b"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B does not find the influence of the unit C"
+        action: "search"
+        model: "strategy_objective.influence"
+        domain:
+          - ["id", "=", "REC: influence_c.id"]
+        save_as: "hidden_influence_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user of the company group finds the influence of the unit B"
+        action: "search"
+        model: "strategy_objective.influence"
+        domain:
+          - ["id", "=", "REC: influence_b.id"]
+        save_as: "co_influence_b"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the company group finds the influence of the unit C"
+        action: "search"
+        model: "strategy_objective.influence"
+        domain:
+          - ["id", "=", "REC: influence_c.id"]
+        save_as: "co_influence_c"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the unit B finds the assessment of the unit B"
+        action: "search"
+        model: "strategy_capability.assessment"
+        domain:
+          - ["id", "=", "REC: assessment_b.id"]
+        save_as: "seen_assessment_b"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B does not find the assessment of the unit C"
+        action: "search"
+        model: "strategy_capability.assessment"
+        domain:
+          - ["id", "=", "REC: assessment_c.id"]
+        save_as: "hidden_assessment_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user of the company group finds the assessment of the unit B"
+        action: "search"
+        model: "strategy_capability.assessment"
+        domain:
+          - ["id", "=", "REC: assessment_b.id"]
+        save_as: "co_assessment_b"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the company group finds the assessment of the unit C"
+        action: "search"
+        model: "strategy_capability.assessment"
+        domain:
+          - ["id", "=", "REC: assessment_c.id"]
+        save_as: "co_assessment_c"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the unit B finds the review line of the unit B"
+        action: "search"
+        model: "strategy_review.line"
+        domain:
+          - ["id", "=", "REC: line_b.id"]
+        save_as: "seen_line_b"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B does not find the review line of the unit C"
+        action: "search"
+        model: "strategy_review.line"
+        domain:
+          - ["id", "=", "REC: line_c.id"]
+        save_as: "hidden_line_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user of the company group finds the review line of the unit B"
+        action: "search"
+        model: "strategy_review.line"
+        domain:
+          - ["id", "=", "REC: line_b.id"]
+        save_as: "co_line_b"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the company group finds the review line of the unit C"
+        action: "search"
+        model: "strategy_review.line"
+        domain:
+          - ["id", "=", "REC: line_c.id"]
+        save_as: "co_line_c"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the unit B finds the corrective action of the unit B"
+        action: "search"
+        model: "strategy_review.action"
+        domain:
+          - ["id", "=", "REC: action_b.id"]
+        save_as: "seen_action_b"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B does not find the corrective action of the unit C"
+        action: "search"
+        model: "strategy_review.action"
+        domain:
+          - ["id", "=", "REC: action_c.id"]
+        save_as: "hidden_action_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user of the company group finds the corrective action of the unit B"
+        action: "search"
+        model: "strategy_review.action"
+        domain:
+          - ["id", "=", "REC: action_b.id"]
+        save_as: "co_action_b"
+        expect_count: 1
+        as_user: "company_user"
+      - step: "The user of the company group finds the corrective action of the unit C"
+        action: "search"
+        model: "strategy_review.action"
+        domain:
+          - ["id", "=", "REC: action_c.id"]
+        save_as: "co_action_c"
+        expect_count: 1
+        as_user: "company_user"
+  - name:
+      "User of the operating unit group reads the head office plan but cannot change it"
+    steps:
+      - step: "Create the head office plan of the operating unit A"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_hq"
+        as_user: "validator"
+        values:
+          title: "OU Parent Head Office"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+      - step: "Create the plan of the operating unit B"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_b"
+        as_user: "validator"
+        values:
+          title: "OU Parent Plan B"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_b.id"
+          parent_id: "REC: plan_hq.id"
+      - step: "Create the plan of the operating unit C"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_c"
+        as_user: "validator"
+        values:
+          title: "OU Parent Plan C"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_c.id"
+          parent_id: "REC: plan_hq.id"
+      - step: "Create the objective of the head office plan"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj_hq"
+        as_user: "validator"
+        values:
+          title: "OU Parent Objective HQ"
+          plan_id: "REC: plan_hq.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "The user of the unit B reads the head office plan"
+        action: "search"
+        model: "strategy_plan"
+        domain:
+          - ["id", "=", "REC: plan_hq.id"]
+        save_as: "seen_hq"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B reads the head office objective"
+        action: "search"
+        model: "strategy_objective"
+        domain:
+          - ["id", "=", "REC: obj_hq.id"]
+        save_as: "seen_obj_hq"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B does not find the plan of the unit C"
+        action: "search"
+        model: "strategy_plan"
+        domain:
+          - ["id", "=", "REC: plan_c.id"]
+        save_as: "hidden_plan_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user links an objective of the unit B to the head office objective"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj_b"
+        as_user: "ou_user"
+        values:
+          title: "OU Parent Objective B"
+          plan_id: "REC: plan_b.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+          parent_id: "REC: obj_hq.id"
+      - step: "The objective of the unit B is linked to the head office objective"
+        action: "assert"
+        target: "obj_b"
+        asserts:
+          parent_id:
+            type: "m2o"
+            expected: "REC: obj_hq"
+      - step: "The objective of the unit B takes the operating unit B"
+        action: "assert"
+        target: "obj_b"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_b"
+      - step: "The user cannot change the head office plan"
+        action: "write"
+        target: "plan_hq"
+        as_user: "ou_user"
+        expect_error:
+          type: "AccessError"
+        values:
+          title: "Tampered head office plan"
+      - step: "The user cannot change the head office objective"
+        action: "write"
+        target: "obj_hq"
+        as_user: "ou_user"
+        expect_error:
+          type: "AccessError"
+        values:
+          title: "Tampered head office objective"
