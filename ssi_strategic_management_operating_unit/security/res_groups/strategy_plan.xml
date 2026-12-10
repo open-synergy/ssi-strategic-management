@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<!-- Data ownership group that restricts strategy_plan to the operating units
+     of the user. The Company group of the base module implies it, so
+     that the wider scopes keep seeing what they saw before. -->
+<record id="strategy_plan_ou_group" model="res.groups">
+    <field name="name">Operating Unit</field>
+    <field
+            name="category_id"
+            ref="ssi_strategic_management.strategy_plan_data_ownership_module_category"
+        />
+</record>
+
+<record id="ssi_strategic_management.strategy_plan_company_group" model="res.groups">
+    <field name="implied_ids" eval="[(4, ref('strategy_plan_ou_group'))]" />
+</record>
+</odoo>
