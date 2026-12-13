@@ -148,6 +148,9 @@ scenarios:
           evidence_level_id:
             type: "m2o"
             expected: "REC: level_e0"
+          display_name:
+            type: "value"
+            expected: "Research – 06/01/2026"
       - step: "Assert the capability lists the assessment"
         action: "assert"
         target: "capability"
