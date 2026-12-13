@@ -289,15 +289,18 @@ class StrategyKpiTarget(models.Model):
         """
         for record in self.sudo():
             if not record._check_plan_period_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update KPI target
 Database ID: %s
 Problem: Target period must be within the plan period.
 Solution: Change the start or end date of the target
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_plan_period_condition(self):
         """Tell whether the target period lies inside the plan period.
@@ -318,15 +321,18 @@ Solution: Change the start or end date of the target
         """
         for record in self.sudo():
             if not record._check_period_overlap_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update KPI target
 Database ID: %s
 Problem: Target periods of a KPI must not overlap.
 Solution: Change the start or end date of the target
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_period_overlap_condition(self):
         """Tell whether no other target of the KPI shares days with this one.
@@ -359,15 +365,18 @@ Solution: Change the start or end date of the target
         measurement_obj = self.env["strategy_kpi.measurement"]
         for record in self:
             if not record.is_automatic:
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Compute KPI realization
 Database ID: %s
 Problem: Only automatic KPIs or KPIs with child KPIs can be computed.
 Solution: Change the realization method of the KPI or add child KPIs
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise UserError(_(error_message))
+                raise UserError(error_message)
             today = fields.Date.context_today(record)
             measure_date = max(min(today, record.date_end), record.date_start)
             vals = {
@@ -545,16 +554,21 @@ Solution: Change the realization method of the KPI or add child KPIs
             )
             result = float(localdict["result"] or 0.0)
         except Exception as error:  # pylint: disable=broad-except
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Compute KPI realization
 Database ID: %s
 Problem: Error evaluating realization code: %s
 Solution: Correct the Python code of the KPI
-""" % (
-                self.id,
-                error,
+"""
+                )
+                % (
+                    self.id,
+                    error,
+                )
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
         return result
 
     def _get_default_localdict(self):

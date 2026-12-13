@@ -128,15 +128,18 @@ class StrategyKpiMeasurement(models.Model):
         """
         for record in self.sudo():
             if not record._check_date_in_period_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update KPI measurement
 Database ID: %s
 Problem: Measurement date must be within the target period.
 Solution: Change the date of the measurement
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_date_in_period_condition(self):
         """Tell whether the date lies inside the period of the target.
@@ -158,15 +161,18 @@ Solution: Change the date of the measurement
         """
         for record in self.sudo():
             if not record._check_dissenting_note_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update KPI measurement
 Database ID: %s
 Problem: A dissenting note is required when overriding an automatic value.
 Solution: Type a dissenting note or uncheck the override
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_dissenting_note_condition(self):
         """Tell whether an overridden automatic value is justified.
@@ -231,12 +237,15 @@ Solution: Type a dissenting note or uncheck the override
         review_obj = self.env["strategy_review"]
         for record in self:
             if review_obj._get_locking_reviews(record.target_id, record.date):
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Record KPI measurement
 Database ID: %s
 Problem: Measurements of a reviewed period are locked.
 Solution: Cancel the done review of the period to unlock its measurements
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise UserError(_(error_message))
+                raise UserError(error_message)

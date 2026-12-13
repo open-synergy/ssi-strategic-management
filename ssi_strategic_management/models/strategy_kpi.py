@@ -368,15 +368,17 @@ class StrategyKpi(models.Model):
         for record in self.sudo():
             if not record._check_python_code_access_condition():
                 error_message = (
-                    "\nContext: Create or update strategy KPI\n"
-                    "Database ID: %s\n"
-                    "Problem: Only strategy measure configurators may "
-                    "change the Python code of a KPI.\n"
-                    "Solution: Select a measure that already carries the "
-                    "Python code, or ask a strategy measure configurator "
-                    "to change it\n"
-                ) % (record.id,)
-                raise AccessError(_(error_message))
+                    _(
+                        """
+Context: Create or update strategy KPI
+Database ID: %s
+Problem: Only strategy measure configurators may change the Python code of a KPI.
+Solution: Select a measure that already carries the Python code, or ask a strategy measure configurator to change it
+"""  # noqa: B950
+                    )
+                    % (record.id,)
+                )
+                raise AccessError(error_message)
 
     def _check_python_code_access_condition(self):
         """Tell whether the Python code of the KPI comes from its measure.
@@ -422,15 +424,18 @@ class StrategyKpi(models.Model):
         """
         for record in self.sudo():
             if not record._check_key_result_type_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy KPI
 Database ID: %s
 Problem: Key results require a key result type.
 Solution: Select a key result type or uncheck the key result flag
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_key_result_type_condition(self):
         """Tell whether a key result has its type.
@@ -450,15 +455,18 @@ Solution: Select a key result type or uncheck the key result flag
         """
         for record in self.sudo():
             if not record._check_parent_kpi_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy KPI
 Database ID: %s
 Problem: The parent KPI must belong to the parent objective.
 Solution: Select a KPI of the parent objective as the parent KPI
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_parent_kpi_condition(self):
         """Tell whether the parent KPI sits on the parent objective.
@@ -481,15 +489,18 @@ Solution: Select a KPI of the parent objective as the parent KPI
         """
         for record in self.sudo():
             if not record._check_outcome_objective_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy KPI
 Database ID: %s
 Problem: The outcome must belong to the objective of the KPI.
 Solution: Select an outcome of the same objective or clear the outcome
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_outcome_objective_condition(self):
         """Tell whether the outcome sits on the objective of this KPI.
@@ -512,15 +523,18 @@ Solution: Select an outcome of the same objective or clear the outcome
         """
         for record in self.sudo():
             if not record._check_scorecard_measure_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy KPI
 Database ID: %s
 Problem: A KPI in the scorecard requires an active measure.
 Solution: Activate the measure or take the KPI out of the scorecard
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_scorecard_measure_condition(self):
         """Tell whether the measure of a scorecard KPI is active.
