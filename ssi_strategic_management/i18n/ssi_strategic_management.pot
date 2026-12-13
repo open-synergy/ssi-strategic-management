@@ -58,6 +58,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_score_range.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update KPI score range\n"
+"Database ID: %s\n"
+"Problem: Range start must not be greater than range end\n"
+"Solution: Change the From or To value\n"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: code:addons/ssi_strategic_management/models/strategy_kpi_target.py:0
 #, python-format
 msgid ""
@@ -77,6 +88,39 @@ msgid ""
 "Database ID: %s\n"
 "Problem: Target periods of a KPI must not overlap.\n"
 "Solution: Change the start or end date of the target\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_measure_score_range.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update measure score range\n"
+"Database ID: %s\n"
+"Problem: Range start must not be greater than range end\n"
+"Solution: Change the From or To value\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_score_category_range.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update score category range\n"
+"Database ID: %s\n"
+"Problem: Range start must not be greater than range end\n"
+"Solution: Change the From or To value\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_score_category_range.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update score category range\n"
+"Database ID: %s\n"
+"Problem: Score ranges must not overlap.\n"
+"Solution: Change the From or To value so ranges do not overlap\n"
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -132,6 +176,61 @@ msgid ""
 "Database ID: %s\n"
 "Problem: The parent KPI must belong to the parent objective.\n"
 "Solution: Select a KPI of the parent objective as the parent KPI\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_measure.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy measure\n"
+"Database ID: %s\n"
+"Problem: Aggregate fields must belong to the selected model.\n"
+"Solution: Select fields of the model of the aggregate or of the denominator\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_measure.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy measure\n"
+"Database ID: %s\n"
+"Problem: Aggregate measures require a model, a date field and, except for count, a value field.\n"
+"Solution: Fill the model, the date field and the value field of the aggregate\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_measure.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy measure\n"
+"Database ID: %s\n"
+"Problem: Minimum score must not be greater than maximum score\n"
+"Solution: Change minimum or maximum score\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_measure.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy measure\n"
+"Database ID: %s\n"
+"Problem: Ratio measures require a denominator model, a date field and, except for count, a value field.\n"
+"Solution: Fill the model, the date field and the value field of the denominator\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_measure.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy measure\n"
+"Database ID: %s\n"
+"Problem: The measure is used by a KPI in the scorecard, so it must stay active.\n"
+"Solution: Take the KPIs out of the scorecard before changing the measure state\n"
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -209,6 +308,17 @@ msgid ""
 "Database ID: %s\n"
 "Problem: This objective already influences the selected target.\n"
 "Solution: Update the existing influence instead of adding another one\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_plan_type.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy plan type\n"
+"Database ID: %s\n"
+"Problem: OKR plan types must use the OKR score scale.\n"
+"Solution: Change score scale to OKR or change methodology\n"
 msgstr ""
 
 #. module: ssi_strategic_management
