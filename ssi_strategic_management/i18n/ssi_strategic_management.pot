@@ -14,6 +14,138 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective\n"
+"Database ID: %s\n"
+"Problem: Balanced Scorecard objectives require a perspective.\n"
+"Solution: Select a perspective for the objective\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective\n"
+"Database ID: %s\n"
+"Problem: KPI portion must be between 0 and 100.\n"
+"Solution: Change the KPI portion to a value from 0 to 100\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective\n"
+"Database ID: %s\n"
+"Problem: The employee must belong to the objective department.\n"
+"Solution: Choose an employee of the objective department\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective\n"
+"Database ID: %s\n"
+"Problem: This plan type does not allow cascading objectives to employees.\n"
+"Solution: Remove the employee or use a plan type that cascades to employees\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective_influence.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective influence\n"
+"Database ID: %s\n"
+"Problem: An objective cannot influence itself.\n"
+"Solution: Select a target objective other than the source objective\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective_influence.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective influence\n"
+"Database ID: %s\n"
+"Problem: Both objectives must belong to the same plan.\n"
+"Solution: Select a target objective of the plan %s\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective_influence.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective influence\n"
+"Database ID: %s\n"
+"Problem: This objective already influences the selected target.\n"
+"Solution: Update the existing influence instead of adding another one\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set parent objective\n"
+"Database ID: %s\n"
+"Problem: An objective cannot be its own ancestor.\n"
+"Solution: Choose a parent objective that is not a child of this objective\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set parent objective\n"
+"Database ID: %s\n"
+"Problem: The parent objective must belong to the same plan or an ancestor plan.\n"
+"Solution: Choose a parent objective of the same plan or of a parent plan\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Start objective\n"
+"Database ID: %s\n"
+"Problem: The plan must be in progress before opening objectives.\n"
+"Solution: Start the plan before starting this objective\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Start objective\n"
+"Database ID: %s\n"
+"Problem: Total KPI weight of an objective must be 100%%.\n"
+"Solution: Change the weights of the KPIs so that they add up to 100%%\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Start objective\n"
+"Database ID: %s\n"
+"Problem: Total weight of contributing child objectives must be 100%%.\n"
+"Solution: Change the weights of the child objectives so that they add up to 100%%\n"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__name
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review__name
