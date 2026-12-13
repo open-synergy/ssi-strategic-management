@@ -36,6 +36,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_review.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm review\n"
+"Database ID: %s\n"
+"Problem: Take a snapshot before confirming the review.\n"
+"Solution: Click the Take Snapshot button, then confirm the review\n"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: code:addons/ssi_strategic_management/models/strategy_kpi_measurement.py:0
 #, python-format
 msgid ""
@@ -88,6 +99,17 @@ msgid ""
 "Database ID: %s\n"
 "Problem: Target periods of a KPI must not overlap.\n"
 "Solution: Change the start or end date of the target\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_capability_assessment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update capability assessment\n"
+"Database ID: %s\n"
+"Problem: The capability is already assessed for this plan on this date.\n"
+"Solution: Change the date or edit the existing assessment\n"
 msgstr ""
 
 #. module: ssi_strategic_management
@@ -322,6 +344,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_review_action.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy review corrective action\n"
+"Database ID: %s\n"
+"Problem: The action type %s requires the %s field.\n"
+"Solution: Select the %s of the action\n"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: code:addons/ssi_strategic_management/models/strategy_kpi_measurement.py:0
 #, python-format
 msgid ""
@@ -355,6 +388,28 @@ msgid ""
 msgstr ""
 
 #. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_plan.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set parent plan\n"
+"Database ID: %s\n"
+"Problem: A plan cannot be its own ancestor.\n"
+"Solution: Choose a parent plan that is not a sub-plan of this plan\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_plan.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set plan period\n"
+"Database ID: %s\n"
+"Problem: Plan period must be within its parent plan period.\n"
+"Solution: Change the plan period to fit the parent plan period\n"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: code:addons/ssi_strategic_management/models/strategy_objective.py:0
 #, python-format
 msgid ""
@@ -385,6 +440,28 @@ msgid ""
 "Database ID: %s\n"
 "Problem: Total weight of contributing child objectives must be 100%%.\n"
 "Solution: Change the weights of the child objectives so that they add up to 100%%\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_plan.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Start plan\n"
+"Database ID: %s\n"
+"Problem: The parent plan must be in progress first.\n"
+"Solution: Start the parent plan before starting this plan\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_review.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Take review snapshot\n"
+"Database ID: %s\n"
+"Problem: A snapshot can only be taken while the review is a draft.\n"
+"Solution: Restart the review before taking a new snapshot\n"
 msgstr ""
 
 #. module: ssi_strategic_management
