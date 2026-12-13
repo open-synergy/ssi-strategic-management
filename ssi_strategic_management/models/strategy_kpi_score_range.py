@@ -52,15 +52,18 @@ class StrategyKpiScoreRange(models.Model):
         """
         for line in self.sudo():
             if not line._check_value_limit_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update KPI score range
 Database ID: %s
 Problem: Range start must not be greater than range end
 Solution: Change the From or To value
-""" % (
-                    line.id,
+"""
+                    )
+                    % (line.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_value_limit_condition(self):
         """Tell whether the bounds of the line are consistent.

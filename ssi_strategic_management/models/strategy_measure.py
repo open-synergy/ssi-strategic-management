@@ -289,15 +289,18 @@ class StrategyMeasure(models.Model):
         """
         for measure in self.sudo():
             if not measure._check_score_limit_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy measure
 Database ID: %s
 Problem: Minimum score must not be greater than maximum score
 Solution: Change minimum or maximum score
-""" % (
-                    measure.id,
+"""
+                    )
+                    % (measure.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_score_limit_condition(self):
         """Tell whether the score limits of the measure are consistent.
@@ -324,14 +327,17 @@ Solution: Change minimum or maximum score
         for measure in self.sudo():
             if not measure._check_aggregate_configuration_condition():
                 error_message = (
-                    "\nContext: Create or update strategy measure\n"
-                    "Database ID: %s\n"
-                    "Problem: Aggregate measures require a model, a date "
-                    "field and, except for count, a value field.\n"
-                    "Solution: Fill the model, the date field and the value "
-                    "field of the aggregate\n"
-                ) % (measure.id,)
-                raise ValidationError(_(error_message))
+                    _(
+                        """
+Context: Create or update strategy measure
+Database ID: %s
+Problem: Aggregate measures require a model, a date field and, except for count, a value field.
+Solution: Fill the model, the date field and the value field of the aggregate
+"""  # noqa: B950
+                    )
+                    % (measure.id,)
+                )
+                raise ValidationError(error_message)
 
     def _check_aggregate_configuration_condition(self):
         """Tell whether an aggregate measure is completely configured.
@@ -363,14 +369,17 @@ Solution: Change minimum or maximum score
         for measure in self.sudo():
             if not measure._check_denominator_configuration_condition():
                 error_message = (
-                    "\nContext: Create or update strategy measure\n"
-                    "Database ID: %s\n"
-                    "Problem: Ratio measures require a denominator model, "
-                    "a date field and, except for count, a value field.\n"
-                    "Solution: Fill the model, the date field and the value "
-                    "field of the denominator\n"
-                ) % (measure.id,)
-                raise ValidationError(_(error_message))
+                    _(
+                        """
+Context: Create or update strategy measure
+Database ID: %s
+Problem: Ratio measures require a denominator model, a date field and, except for count, a value field.
+Solution: Fill the model, the date field and the value field of the denominator
+"""  # noqa: B950
+                    )
+                    % (measure.id,)
+                )
+                raise ValidationError(error_message)
 
     def _check_denominator_configuration_condition(self):
         """Tell whether the denominator of a ratio measure is complete.
@@ -405,14 +414,17 @@ Solution: Change minimum or maximum score
         for measure in self.sudo():
             if not measure._check_aggregate_field_model_condition():
                 error_message = (
-                    "\nContext: Create or update strategy measure\n"
-                    "Database ID: %s\n"
-                    "Problem: Aggregate fields must belong to the selected "
-                    "model.\n"
-                    "Solution: Select fields of the model of the aggregate "
-                    "or of the denominator\n"
-                ) % (measure.id,)
-                raise ValidationError(_(error_message))
+                    _(
+                        """
+Context: Create or update strategy measure
+Database ID: %s
+Problem: Aggregate fields must belong to the selected model.
+Solution: Select fields of the model of the aggregate or of the denominator
+"""
+                    )
+                    % (measure.id,)
+                )
+                raise ValidationError(error_message)
 
     def _check_aggregate_field_model_condition(self):
         """Tell whether every filled field belongs to its model.
@@ -458,15 +470,18 @@ Solution: Change minimum or maximum score
         """
         for measure in self.sudo():
             if not measure._check_measure_state_scorecard_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy measure
 Database ID: %s
 Problem: The measure is used by a KPI in the scorecard, so it must stay active.
 Solution: Take the KPIs out of the scorecard before changing the measure state
-""" % (
-                    measure.id,
+"""
+                    )
+                    % (measure.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_measure_state_scorecard_condition(self):
         """Tell whether the measure state agrees with its KPIs.

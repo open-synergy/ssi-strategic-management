@@ -54,15 +54,18 @@ class StrategyScoreCategoryRange(models.Model):
         """
         for line in self.sudo():
             if not line._check_value_limit_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update score category range
 Database ID: %s
 Problem: Range start must not be greater than range end
 Solution: Change the From or To value
-""" % (
-                    line.id,
+"""
+                    )
+                    % (line.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_value_limit_condition(self):
         """Tell whether the bounds of the line are consistent.
@@ -82,15 +85,18 @@ Solution: Change the From or To value
         """
         for line in self.sudo():
             if not line._check_overlap_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update score category range
 Database ID: %s
 Problem: Score ranges must not overlap.
 Solution: Change the From or To value so ranges do not overlap
-""" % (
-                    line.id,
+"""
+                    )
+                    % (line.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_overlap_condition(self):
         """Tell whether the line is free of overlap with its siblings.
