@@ -8,11 +8,677 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Compute KPI realization\n"
+"Database ID: %s\n"
+"Problem: Error evaluating realization code: %s\n"
+"Solution: Correct the Python code of the KPI\n"
+msgstr ""
+"\n"
+"Konteks: Hitung realisasi KPI\n"
+"ID Basis Data: %s\n"
+"Masalah: Kesalahan saat mengevaluasi kode realisasi: %s\n"
+"Solusi: Perbaiki kode Python dari KPI\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Compute KPI realization\n"
+"Database ID: %s\n"
+"Problem: Only automatic KPIs or KPIs with child KPIs can be computed.\n"
+"Solution: Change the realization method of the KPI or add child KPIs\n"
+msgstr ""
+"\n"
+"Konteks: Hitung realisasi KPI\n"
+"ID Basis Data: %s\n"
+"Masalah: Hanya KPI otomatis atau KPI yang memiliki KPI anak yang dapat dihitung.\n"
+"Solusi: Ubah metode realisasi KPI atau tambahkan KPI anak\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_review.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm review\n"
+"Database ID: %s\n"
+"Problem: Take a snapshot before confirming the review.\n"
+"Solution: Click the Take Snapshot button, then confirm the review\n"
+msgstr ""
+"\n"
+"Konteks: Konfirmasi tinjauan\n"
+"ID Basis Data: %s\n"
+"Masalah: Ambil snapshot sebelum mengonfirmasi tinjauan.\n"
+"Solusi: Klik tombol Ambil Snapshot, lalu konfirmasi tinjauan\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_measurement.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update KPI measurement\n"
+"Database ID: %s\n"
+"Problem: A dissenting note is required when overriding an automatic value.\n"
+"Solution: Type a dissenting note or uncheck the override\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui pengukuran KPI\n"
+"ID Basis Data: %s\n"
+"Masalah: Catatan perbedaan pendapat wajib diisi saat menimpa nilai otomatis.\n"
+"Solusi: Isi catatan perbedaan pendapat atau hapus centang timpa\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_measurement.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update KPI measurement\n"
+"Database ID: %s\n"
+"Problem: Measurement date must be within the target period.\n"
+"Solution: Change the date of the measurement\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui pengukuran KPI\n"
+"ID Basis Data: %s\n"
+"Masalah: Tanggal pengukuran harus berada dalam periode target.\n"
+"Solusi: Ubah tanggal pengukuran\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_score_range.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update KPI score range\n"
+"Database ID: %s\n"
+"Problem: Range start must not be greater than range end\n"
+"Solution: Change the From or To value\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui rentang skor KPI\n"
+"ID Basis Data: %s\n"
+"Masalah: Awal rentang tidak boleh lebih besar dari akhir rentang\n"
+"Solusi: Ubah nilai Dari atau Sampai\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update KPI target\n"
+"Database ID: %s\n"
+"Problem: Target period must be within the plan period.\n"
+"Solution: Change the start or end date of the target\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui target KPI\n"
+"ID Basis Data: %s\n"
+"Masalah: Periode target harus berada dalam periode rencana.\n"
+"Solusi: Ubah tanggal mulai atau tanggal akhir target\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update KPI target\n"
+"Database ID: %s\n"
+"Problem: Target periods of a KPI must not overlap.\n"
+"Solution: Change the start or end date of the target\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui target KPI\n"
+"ID Basis Data: %s\n"
+"Masalah: Periode target sebuah KPI tidak boleh tumpang tindih.\n"
+"Solusi: Ubah tanggal mulai atau tanggal akhir target\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_capability_assessment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update capability assessment\n"
+"Database ID: %s\n"
+"Problem: The capability is already assessed for this plan on this date.\n"
+"Solution: Change the date or edit the existing assessment\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui penilaian kapabilitas\n"
+"ID Basis Data: %s\n"
+"Masalah: Kapabilitas sudah dinilai untuk rencana ini pada tanggal ini.\n"
+"Solusi: Ubah tanggal atau edit penilaian yang sudah ada\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_measure_score_range.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update measure score range\n"
+"Database ID: %s\n"
+"Problem: Range start must not be greater than range end\n"
+"Solution: Change the From or To value\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui rentang skor ukuran\n"
+"ID Basis Data: %s\n"
+"Masalah: Awal rentang tidak boleh lebih besar dari akhir rentang\n"
+"Solusi: Ubah nilai Dari atau Sampai\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_score_category_range.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update score category range\n"
+"Database ID: %s\n"
+"Problem: Range start must not be greater than range end\n"
+"Solution: Change the From or To value\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui rentang kategori skor\n"
+"ID Basis Data: %s\n"
+"Masalah: Awal rentang tidak boleh lebih besar dari akhir rentang\n"
+"Solusi: Ubah nilai Dari atau Sampai\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_score_category_range.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update score category range\n"
+"Database ID: %s\n"
+"Problem: Score ranges must not overlap.\n"
+"Solution: Change the From or To value so ranges do not overlap\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui rentang kategori skor\n"
+"ID Basis Data: %s\n"
+"Masalah: Rentang skor tidak boleh tumpang tindih.\n"
+"Solusi: Ubah nilai Dari atau Sampai agar rentang tidak tumpang tindih\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy KPI\n"
+"Database ID: %s\n"
+"Problem: A KPI in the scorecard requires an active measure.\n"
+"Solution: Activate the measure or take the KPI out of the scorecard\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui KPI strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: KPI di dalam scorecard memerlukan ukuran yang aktif.\n"
+"Solusi: Aktifkan ukuran atau keluarkan KPI dari scorecard\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy KPI\n"
+"Database ID: %s\n"
+"Problem: Key results require a key result type.\n"
+"Solution: Select a key result type or uncheck the key result flag\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui KPI strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Hasil kunci memerlukan jenis hasil kunci.\n"
+"Solusi: Pilih jenis hasil kunci atau hapus centang hasil kunci\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy KPI\n"
+"Database ID: %s\n"
+"Problem: Only strategy measure configurators may change the Python code of a "
+"KPI.\n"
+"Solution: Select a measure that already carries the Python code, or ask a "
+"strategy measure configurator to change it\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui KPI strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Hanya konfigurator ukuran strategi yang dapat mengubah kode Python sebuah KPI.\n"
+"Solusi: Pilih ukuran yang sudah memuat kode Python, atau minta konfigurator ukuran strategi untuk mengubahnya\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy KPI\n"
+"Database ID: %s\n"
+"Problem: The outcome must belong to the objective of the KPI.\n"
+"Solution: Select an outcome of the same objective or clear the outcome\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui KPI strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Hasil harus milik sasaran dari KPI.\n"
+"Solusi: Pilih hasil dari sasaran yang sama atau kosongkan hasil\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy KPI\n"
+"Database ID: %s\n"
+"Problem: The parent KPI must belong to the parent objective.\n"
+"Solution: Select a KPI of the parent objective as the parent KPI\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui KPI strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: KPI induk harus milik sasaran induk.\n"
+"Solusi: Pilih KPI dari sasaran induk sebagai KPI induk\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_measure.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy measure\n"
+"Database ID: %s\n"
+"Problem: Aggregate fields must belong to the selected model.\n"
+"Solution: Select fields of the model of the aggregate or of the denominator\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui ukuran strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Bidang agregat harus milik model yang dipilih.\n"
+"Solusi: Pilih bidang dari model agregat atau model penyebut\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_measure.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy measure\n"
+"Database ID: %s\n"
+"Problem: Aggregate measures require a model, a date field and, except for "
+"count, a value field.\n"
+"Solution: Fill the model, the date field and the value field of the "
+"aggregate\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui ukuran strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Ukuran agregat memerlukan model, bidang tanggal dan, kecuali untuk hitungan, bidang nilai.\n"
+"Solusi: Isi model, bidang tanggal, dan bidang nilai dari agregat\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_measure.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy measure\n"
+"Database ID: %s\n"
+"Problem: Minimum score must not be greater than maximum score\n"
+"Solution: Change minimum or maximum score\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui ukuran strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Skor minimum tidak boleh lebih besar dari skor maksimum\n"
+"Solusi: Ubah skor minimum atau skor maksimum\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_measure.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy measure\n"
+"Database ID: %s\n"
+"Problem: Ratio measures require a denominator model, a date field and, "
+"except for count, a value field.\n"
+"Solution: Fill the model, the date field and the value field of the "
+"denominator\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui ukuran strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Ukuran rasio memerlukan model penyebut, bidang tanggal dan, kecuali untuk hitungan, bidang nilai.\n"
+"Solusi: Isi model, bidang tanggal, dan bidang nilai dari penyebut\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_measure.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy measure\n"
+"Database ID: %s\n"
+"Problem: The measure is used by a KPI in the scorecard, so it must stay "
+"active.\n"
+"Solution: Take the KPIs out of the scorecard before changing the measure "
+"state\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui ukuran strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Ukuran ini dipakai oleh KPI di dalam scorecard, sehingga harus tetap aktif.\n"
+"Solusi: Keluarkan KPI dari scorecard sebelum mengubah status ukuran\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective\n"
+"Database ID: %s\n"
+"Problem: Balanced Scorecard objectives require a perspective.\n"
+"Solution: Select a perspective for the objective\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui sasaran strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Sasaran Balanced Scorecard memerlukan perspektif.\n"
+"Solusi: Pilih perspektif untuk sasaran\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective\n"
+"Database ID: %s\n"
+"Problem: KPI portion must be between 0 and 100.\n"
+"Solution: Change the KPI portion to a value from 0 to 100\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui sasaran strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Porsi KPI harus antara 0 dan 100.\n"
+"Solusi: Ubah porsi KPI menjadi nilai dari 0 sampai 100\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective\n"
+"Database ID: %s\n"
+"Problem: The employee must belong to the objective department.\n"
+"Solution: Choose an employee of the objective department\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui sasaran strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Karyawan harus berasal dari departemen sasaran.\n"
+"Solusi: Pilih karyawan dari departemen sasaran\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective\n"
+"Database ID: %s\n"
+"Problem: This plan type does not allow cascading objectives to employees.\n"
+"Solution: Remove the employee or use a plan type that cascades to employees\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui sasaran strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Tipe rencana ini tidak mengizinkan penurunan sasaran ke karyawan.\n"
+"Solusi: Hapus karyawan atau gunakan tipe rencana yang menurunkan sasaran ke karyawan\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective_influence.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective influence\n"
+"Database ID: %s\n"
+"Problem: An objective cannot influence itself.\n"
+"Solution: Select a target objective other than the source objective\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui pengaruh sasaran strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Sebuah sasaran tidak dapat memengaruhi dirinya sendiri.\n"
+"Solusi: Pilih sasaran tujuan selain sasaran asal\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective_influence.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective influence\n"
+"Database ID: %s\n"
+"Problem: Both objectives must belong to the same plan.\n"
+"Solution: Select a target objective of the plan %s\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui pengaruh sasaran strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Kedua sasaran harus milik rencana yang sama.\n"
+"Solusi: Pilih sasaran tujuan dari rencana %s\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective_influence.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy objective influence\n"
+"Database ID: %s\n"
+"Problem: This objective already influences the selected target.\n"
+"Solution: Update the existing influence instead of adding another one\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui pengaruh sasaran strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Sasaran ini sudah memengaruhi target yang dipilih.\n"
+"Solusi: Perbarui pengaruh yang sudah ada alih-alih menambahkan yang lain\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_plan_type.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy plan type\n"
+"Database ID: %s\n"
+"Problem: OKR plan types must use the OKR score scale.\n"
+"Solution: Change score scale to OKR or change methodology\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui tipe rencana strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Tipe rencana OKR harus memakai skala skor OKR.\n"
+"Solusi: Ubah skala skor menjadi OKR atau ubah metodologi\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_review_action.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy review corrective action\n"
+"Database ID: %s\n"
+"Problem: The action type %s requires the %s field.\n"
+"Solution: Select the %s of the action\n"
+msgstr ""
+"\n"
+"Konteks: Buat atau perbarui tindakan korektif tinjauan strategi\n"
+"ID Basis Data: %s\n"
+"Masalah: Jenis tindakan %s memerlukan bidang %s.\n"
+"Solusi: Pilih %s dari tindakan\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_measurement.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Record KPI measurement\n"
+"Database ID: %s\n"
+"Problem: Measurements of a reviewed period are locked.\n"
+"Solution: Cancel the done review of the period to unlock its measurements\n"
+msgstr ""
+"\n"
+"Konteks: Catat pengukuran KPI\n"
+"ID Basis Data: %s\n"
+"Masalah: Pengukuran pada periode yang sudah ditinjau terkunci.\n"
+"Solusi: Batalkan tinjauan periode yang sudah selesai untuk membuka kunci pengukurannya\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set parent objective\n"
+"Database ID: %s\n"
+"Problem: An objective cannot be its own ancestor.\n"
+"Solution: Choose a parent objective that is not a child of this objective\n"
+msgstr ""
+"\n"
+"Konteks: Atur sasaran induk\n"
+"ID Basis Data: %s\n"
+"Masalah: Sebuah sasaran tidak dapat menjadi leluhur dirinya sendiri.\n"
+"Solusi: Pilih sasaran induk yang bukan anak dari sasaran ini\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set parent objective\n"
+"Database ID: %s\n"
+"Problem: The parent objective must belong to the same plan or an ancestor "
+"plan.\n"
+"Solution: Choose a parent objective of the same plan or of a parent plan\n"
+msgstr ""
+"\n"
+"Konteks: Atur sasaran induk\n"
+"ID Basis Data: %s\n"
+"Masalah: Sasaran induk harus milik rencana yang sama atau rencana leluhurnya.\n"
+"Solusi: Pilih sasaran induk dari rencana yang sama atau dari rencana induk\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_plan.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set parent plan\n"
+"Database ID: %s\n"
+"Problem: A plan cannot be its own ancestor.\n"
+"Solution: Choose a parent plan that is not a sub-plan of this plan\n"
+msgstr ""
+"\n"
+"Konteks: Atur rencana induk\n"
+"ID Basis Data: %s\n"
+"Masalah: Sebuah rencana tidak dapat menjadi leluhur dirinya sendiri.\n"
+"Solusi: Pilih rencana induk yang bukan sub-rencana dari rencana ini\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_plan.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set plan period\n"
+"Database ID: %s\n"
+"Problem: Plan period must be within its parent plan period.\n"
+"Solution: Change the plan period to fit the parent plan period\n"
+msgstr ""
+"\n"
+"Konteks: Atur periode rencana\n"
+"ID Basis Data: %s\n"
+"Masalah: Periode rencana harus berada dalam periode rencana induknya.\n"
+"Solusi: Ubah periode rencana agar sesuai dengan periode rencana induk\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Start objective\n"
+"Database ID: %s\n"
+"Problem: The plan must be in progress before opening objectives.\n"
+"Solution: Start the plan before starting this objective\n"
+msgstr ""
+"\n"
+"Konteks: Mulai sasaran\n"
+"ID Basis Data: %s\n"
+"Masalah: Rencana harus berstatus berjalan sebelum sasaran dibuka.\n"
+"Solusi: Mulai rencana sebelum memulai sasaran ini\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Start objective\n"
+"Database ID: %s\n"
+"Problem: Total KPI weight of an objective must be 100%%.\n"
+"Solution: Change the weights of the KPIs so that they add up to 100%%\n"
+msgstr ""
+"\n"
+"Konteks: Mulai sasaran\n"
+"ID Basis Data: %s\n"
+"Masalah: Total bobot KPI sebuah sasaran harus 100%%.\n"
+"Solusi: Ubah bobot KPI agar totalnya 100%%\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Start objective\n"
+"Database ID: %s\n"
+"Problem: Total weight of contributing child objectives must be 100%%.\n"
+"Solution: Change the weights of the child objectives so that they add up to "
+"100%%\n"
+msgstr ""
+"\n"
+"Konteks: Mulai sasaran\n"
+"ID Basis Data: %s\n"
+"Masalah: Total bobot sasaran anak yang berkontribusi harus 100%%.\n"
+"Solusi: Ubah bobot sasaran anak agar totalnya 100%%\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_plan.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Start plan\n"
+"Database ID: %s\n"
+"Problem: The parent plan must be in progress first.\n"
+"Solution: Start the parent plan before starting this plan\n"
+msgstr ""
+"\n"
+"Konteks: Mulai rencana\n"
+"ID Basis Data: %s\n"
+"Masalah: Rencana induk harus berstatus berjalan terlebih dahulu.\n"
+"Solusi: Mulai rencana induk sebelum memulai rencana ini\n"
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_review.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Take review snapshot\n"
+"Database ID: %s\n"
+"Problem: A snapshot can only be taken while the review is a draft.\n"
+"Solution: Restart the review before taking a new snapshot\n"
+msgstr ""
+"\n"
+"Konteks: Ambil snapshot tinjauan\n"
+"ID Basis Data: %s\n"
+"Masalah: Snapshot hanya dapat diambil selama tinjauan masih berstatus draf.\n"
+"Solusi: Mulai ulang tinjauan sebelum mengambil snapshot baru\n"
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__name
@@ -79,7 +745,10 @@ msgstr "Perlu Tindakan"
 msgid ""
 "Action decided to correct the gap found on this line. It can be written "
 "while the review is a draft or waiting for approval."
-msgstr "Tindakan yang diputuskan untuk memperbaiki kesenjangan yang ditemukan pada baris ini. Dapat diisi selama tinjauan masih berstatus draf atau menunggu persetujuan."
+msgstr ""
+"Tindakan yang diputuskan untuk memperbaiki kesenjangan yang ditemukan pada "
+"baris ini. Dapat diisi selama tinjauan masih berstatus draf atau menunggu "
+"persetujuan."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_line__action_count
@@ -224,7 +893,10 @@ msgid ""
 "Approve policy\n"
 "\n"
 "* If active user can see and execute 'Approve' button"
-msgstr "Kebijakan persetujuan\n\n* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Setujui'"
+msgstr ""
+"Kebijakan persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Setujui'"
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__approved
@@ -299,7 +971,9 @@ msgstr "Perspektif Balanced Scorecard dari sasaran KPI."
 msgid ""
 "Balanced Scorecard perspective of this objective. Required for plans that "
 "follow the Balanced Scorecard methodology."
-msgstr "Perspektif Balanced Scorecard dari sasaran ini. Wajib diisi untuk rencana yang mengikuti metodologi Balanced Scorecard."
+msgstr ""
+"Perspektif Balanced Scorecard dari sasaran ini. Wajib diisi untuk rencana "
+"yang mengikuti metodologi Balanced Scorecard."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__baseline
@@ -384,7 +1058,10 @@ msgid ""
 "Cancel policy\n"
 "\n"
 "* If active user can see and execute 'Cancel' button"
-msgstr "Kebijakan batal\n\n* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
+msgstr ""
+"Kebijakan batal\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_objective_influence__status__candidate
@@ -435,21 +1112,26 @@ msgstr "Metode Kaskade"
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__influenced_by_ids
 msgid ""
 "Cause and effect links from the objectives that influence this objective."
-msgstr "Hubungan sebab-akibat dari sasaran-sasaran yang memengaruhi sasaran ini."
+msgstr ""
+"Hubungan sebab-akibat dari sasaran-sasaran yang memengaruhi sasaran ini."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__influence_ids
 msgid ""
 "Cause and effect links from this objective to the objectives that it "
 "influences, with their status and evidence."
-msgstr "Hubungan sebab-akibat dari sasaran ini ke sasaran-sasaran yang dipengaruhinya, beserta status dan buktinya."
+msgstr ""
+"Hubungan sebab-akibat dari sasaran ini ke sasaran-sasaran yang "
+"dipengaruhinya, beserta status dan buktinya."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__use_ratio
 msgid ""
 "Check to divide the aggregate above by a second aggregate (the denominator) "
 "and express the result as a percentage."
-msgstr "Centang untuk membagi agregat di atas dengan agregat kedua (penyebut) dan menyatakan hasilnya sebagai persentase."
+msgstr ""
+"Centang untuk membagi agregat di atas dengan agregat kedua (penyebut) dan "
+"menyatakan hasilnya sebagai persentase."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__is_key_result
@@ -461,14 +1143,18 @@ msgstr "Centang untuk menandai KPI ini sebagai Hasil Kunci dari sasaran OKR."
 msgid ""
 "Check to use the manual value instead of the automatic value. A dissenting "
 "note is then required."
-msgstr "Centang untuk memakai nilai manual sebagai pengganti nilai otomatis. Catatan perbedaan pendapat kemudian wajib diisi."
+msgstr ""
+"Centang untuk memakai nilai manual sebagai pengganti nilai otomatis. Catatan "
+"perbedaan pendapat kemudian wajib diisi."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__is_automatic
 msgid ""
 "Checked when the realization of this target can be computed: the KPI is not "
 "manual, or it has child KPIs."
-msgstr "Tercentang bila realisasi target ini dapat dihitung: KPI tidak manual, atau memiliki KPI anak."
+msgstr ""
+"Tercentang bila realisasi target ini dapat dihitung: KPI tidak manual, atau "
+"memiliki KPI anak."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__child_kpi_ids
@@ -494,7 +1180,11 @@ msgid ""
 "Quality = quality of a process, Readiness / Implementation = readiness or "
 "progress of an implementation, Guardrail = a safety limit that must not be "
 "crossed. Separate from the indicator type."
-msgstr "Kelas ukuran: Hasil Strategis = hasil dari strategi, Kualitas Proses = kualitas suatu proses, Kesiapan / Implementasi = kesiapan atau kemajuan suatu implementasi, Pagar Pengaman = batas aman yang tidak boleh dilampaui. Terpisah dari jenis indikator."
+msgstr ""
+"Kelas ukuran: Hasil Strategis = hasil dari strategi, Kualitas Proses = "
+"kualitas suatu proses, Kesiapan / Implementasi = kesiapan atau kemajuan "
+"suatu implementasi, Pagar Pengaman = batas aman yang tidak boleh dilampaui. "
+"Terpisah dari jenis indikator."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__code
@@ -531,7 +1221,9 @@ msgstr "Berkomitmen"
 msgid ""
 "Committed = must be achieved fully, Aspirational = a stretch goal. Required "
 "for key results."
-msgstr "Berkomitmen = harus dicapai sepenuhnya, Aspiratif = target yang menantang. Wajib diisi untuk hasil kunci."
+msgstr ""
+"Berkomitmen = harus dicapai sepenuhnya, Aspiratif = target yang menantang. "
+"Wajib diisi untuk hasil kunci."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__company_id
@@ -566,7 +1258,11 @@ msgid ""
 "\n"
 "* Automatically filled with user's company.\n"
 "  Default company can be changed"
-msgstr "Perusahaan pemilik dokumen\n\n* Otomatis diisi dengan perusahaan pengguna.\n  Perusahaan default dapat diubah"
+msgstr ""
+"Perusahaan pemilik dokumen\n"
+"\n"
+"* Otomatis diisi dengan perusahaan pengguna.\n"
+"  Perusahaan default dapat diubah"
 
 #. module: ssi_strategic_management
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_kpi_view_form
@@ -592,7 +1288,10 @@ msgid ""
 "Confirm policy\n"
 "\n"
 "* If active user can see and execute 'Confirm' button"
-msgstr "Kebijakan konfirmasi\n\n* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Konfirmasi'"
+msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Konfirmasi'"
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__contribute_to_parent
@@ -626,7 +1325,9 @@ msgstr "Tindakan Korektif"
 msgid ""
 "Corrective actions that follow from this line, each with a type, a subject "
 "and a state."
-msgstr "Tindakan korektif yang berasal dari baris ini, masing-masing dengan jenis, subjek, dan status."
+msgstr ""
+"Tindakan korektif yang berasal dari baris ini, masing-masing dengan jenis, "
+"subjek, dan status."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__aggregate_function__count
@@ -727,7 +1428,9 @@ msgstr "Tanggal penilaian."
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__denominator_date_field_id
 msgid ""
 "Date or datetime field that places a record in the period of the target."
-msgstr "Bidang tanggal atau tanggal-waktu yang menempatkan sebuah catatan pada periode target."
+msgstr ""
+"Bidang tanggal atau tanggal-waktu yang menempatkan sebuah catatan pada "
+"periode target."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__date_range_id
@@ -746,7 +1449,9 @@ msgstr "Tanggal nilai diamati. Harus berada dalam periode target."
 msgid ""
 "Deepest organization level objectives can be cascaded to: Department = stop "
 "at departments, Employee = continue down to employees."
-msgstr "Tingkat organisasi terdalam tempat sasaran dapat dikaskadekan: Departemen = berhenti di departemen, Karyawan = lanjut hingga ke karyawan."
+msgstr ""
+"Tingkat organisasi terdalam tempat sasaran dapat dikaskadekan: Departemen = "
+"berhenti di departemen, Karyawan = lanjut hingga ke karyawan."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__target
@@ -871,7 +1576,10 @@ msgid ""
 "Direction in which the measure improves: Higher is Better = larger values "
 "score better, Lower is Better = smaller values score better, Within Range = "
 "values must stay inside a target range."
-msgstr "Arah perbaikan ukuran: Makin Tinggi Makin Baik = nilai lebih besar mendapat skor lebih baik, Makin Rendah Makin Baik = nilai lebih kecil mendapat skor lebih baik, Dalam Rentang = nilai harus tetap berada dalam rentang target."
+msgstr ""
+"Arah perbaikan ukuran: Makin Tinggi Makin Baik = nilai lebih besar mendapat "
+"skor lebih baik, Makin Rendah Makin Baik = nilai lebih kecil mendapat skor "
+"lebih baik, Dalam Rentang = nilai harus tetap berada dalam rentang target."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__display_name
@@ -923,7 +1631,9 @@ msgstr "Domain"
 msgid ""
 "Domain that selects the records of the model. Evaluated as Python; the "
 "period filter of the target is added to it."
-msgstr "Domain yang memilih catatan dari model. Dievaluasi sebagai Python; filter periode target ditambahkan ke dalamnya."
+msgstr ""
+"Domain yang memilih catatan dari model. Dievaluasi sebagai Python; filter "
+"periode target ditambahkan ke dalamnya."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__state__done
@@ -939,7 +1649,10 @@ msgid ""
 "Done policy\n"
 "\n"
 "* If active user can see and execute 'Done' button"
-msgstr "Kebijakan selesai\n\n* Jika aktif, pengguna dapat melihat dan menekan tombol 'Selesai'"
+msgstr ""
+"Kebijakan selesai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Selesai'"
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__measure_state__draft
@@ -969,7 +1682,10 @@ msgid ""
 "Employee that this objective is cascaded to. Only plans whose type cascades "
 "down to employees allow it, and the employee must belong to the department "
 "of the objective."
-msgstr "Karyawan tempat sasaran ini dikaskadekan. Hanya rencana yang tipenya mengaskade hingga karyawan yang mengizinkannya, dan karyawan harus berada di departemen sasaran."
+msgstr ""
+"Karyawan tempat sasaran ini dikaskadekan. Hanya rencana yang tipenya "
+"mengaskade hingga karyawan yang mengizinkannya, dan karyawan harus berada di "
+"departemen sasaran."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__owner_id
@@ -1077,7 +1793,11 @@ msgid ""
 "Formula that turns a realization into a score: Higher is Better = "
 "realization / target, Lower is Better = target / realization, Within Range = "
 "score of the matching score range. Derived from the polarity and editable."
-msgstr "Rumus yang mengubah realisasi menjadi skor: Makin Tinggi Makin Baik = realisasi / target, Makin Rendah Makin Baik = target / realisasi, Dalam Rentang = skor dari rentang skor yang sesuai. Diturunkan dari polaritas dan dapat diubah."
+msgstr ""
+"Rumus yang mengubah realisasi menjadi skor: Makin Tinggi Makin Baik = "
+"realisasi / target, Makin Rendah Makin Baik = target / realisasi, Dalam "
+"Rentang = skor dari rentang skor yang sesuai. Diturunkan dari polaritas dan "
+"dapat diubah."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__note
@@ -1086,7 +1806,9 @@ msgstr "Rumus yang mengubah realisasi menjadi skor: Makin Tinggi Makin Baik = re
 msgid ""
 "Free-form note attached to the document, used for any additional remarks or "
 "information related to the transaction."
-msgstr "Catatan bebas yang dilampirkan pada dokumen, dipakai untuk keterangan atau informasi tambahan terkait transaksi."
+msgstr ""
+"Catatan bebas yang dilampirkan pada dokumen, dipakai untuk keterangan atau "
+"informasi tambahan terkait transaksi."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_measure__frequency
@@ -1137,7 +1859,9 @@ msgstr "Skor tertinggi yang dapat diperoleh sebuah realisasi."
 msgid ""
 "Highest score a realization can receive. Copied from the measure and "
 "editable."
-msgstr "Skor tertinggi yang dapat diperoleh sebuah realisasi. Disalin dari ukuran dan dapat diubah."
+msgstr ""
+"Skor tertinggi yang dapat diperoleh sebuah realisasi. Disalin dari ukuran "
+"dan dapat diubah."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective_influence__status
@@ -1145,7 +1869,10 @@ msgid ""
 "How far the cause and effect link is supported by evidence: Hypothesis = "
 "assumed, Candidate = first evidence found, Proven = confirmed, Rejected = "
 "refuted."
-msgstr "Seberapa jauh hubungan sebab-akibat didukung bukti: Hipotesis = diasumsikan, Kandidat = bukti pertama ditemukan, Terbukti = dikonfirmasi, Ditolak = dibantah."
+msgstr ""
+"Seberapa jauh hubungan sebab-akibat didukung bukti: Hipotesis = diasumsikan, "
+"Kandidat = bukti pertama ditemukan, Terbukti = dikonfirmasi, Ditolak = "
+"dibantah."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__frequency
@@ -1157,7 +1884,10 @@ msgstr "Seberapa sering realisasi ukuran ini diharapkan."
 msgid ""
 "How periodic realizations roll up into a longer period: Sum = add them, "
 "Average = mean value, Last Value = value of the latest period."
-msgstr "Cara realisasi periodik dirangkum ke periode yang lebih panjang: Jumlah = dijumlahkan, Rata-rata = nilai rata-rata, Nilai Terakhir = nilai periode terakhir."
+msgstr ""
+"Cara realisasi periodik dirangkum ke periode yang lebih panjang: Jumlah = "
+"dijumlahkan, Rata-rata = nilai rata-rata, Nilai Terakhir = nilai periode "
+"terakhir."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__aggregation
@@ -1165,7 +1895,10 @@ msgid ""
 "How the measurements of a target roll up into its realization: Sum = add "
 "them, Average = mean value, Last Value = value of the latest measurement. "
 "Copied from the measure and editable."
-msgstr "Cara pengukuran sebuah target dirangkum menjadi realisasinya: Jumlah = dijumlahkan, Rata-rata = nilai rata-rata, Nilai Terakhir = nilai pengukuran terakhir. Disalin dari ukuran dan dapat diubah."
+msgstr ""
+"Cara pengukuran sebuah target dirangkum menjadi realisasinya: Jumlah = "
+"dijumlahkan, Rata-rata = nilai rata-rata, Nilai Terakhir = nilai pengukuran "
+"terakhir. Disalin dari ukuran dan dapat diubah."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__realization_method
@@ -1174,14 +1907,19 @@ msgid ""
 "recorded by hand, Aggregate (no code) = computed from Odoo data with a "
 "count, sum, average, minimum or maximum, Python Code = computed by the code "
 "below."
-msgstr "Cara realisasi KPI yang memakai ukuran ini diperoleh: Manual = dicatat manual, Agregat (tanpa kode) = dihitung dari data Odoo dengan jumlah, total, rata-rata, minimum, atau maksimum, Kode Python = dihitung oleh kode di bawah."
+msgstr ""
+"Cara realisasi KPI yang memakai ukuran ini diperoleh: Manual = dicatat "
+"manual, Agregat (tanpa kode) = dihitung dari data Odoo dengan jumlah, total, "
+"rata-rata, minimum, atau maksimum, Kode Python = dihitung oleh kode di bawah."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__realization_method
 msgid ""
 "How the realization of this KPI is obtained. Copied from the measure and "
 "editable. The aggregate definition is always read from the measure."
-msgstr "Cara realisasi KPI ini diperoleh. Disalin dari ukuran dan dapat diubah. Definisi agregat selalu dibaca dari ukuran."
+msgstr ""
+"Cara realisasi KPI ini diperoleh. Disalin dari ukuran dan dapat diubah. "
+"Definisi agregat selalu dibaca dari ukuran."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__aggregate_function
@@ -1194,7 +1932,9 @@ msgstr "Cara catatan diringkas menjadi satu angka."
 msgid ""
 "How this objective is derived from its parent: Direct = taken over as is, "
 "Contributive = a share of the parent objective."
-msgstr "Cara sasaran ini diturunkan dari induknya: Langsung = diambil apa adanya, Kontributif = sebagian dari sasaran induk."
+msgstr ""
+"Cara sasaran ini diturunkan dari induknya: Langsung = diambil apa adanya, "
+"Kontributif = sebagian dari sasaran induk."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_objective_influence__status__hypothesis
@@ -1368,7 +2108,9 @@ msgstr "Scorecard KPI"
 msgid ""
 "KPI of the parent objective that this KPI feeds. The realization of the "
 "parent KPI is then rolled up from its child KPIs (direct cascade)."
-msgstr "KPI dari sasaran induk yang disuplai oleh KPI ini. Realisasi KPI induk kemudian dirangkum dari KPI anaknya (kaskade langsung)."
+msgstr ""
+"KPI dari sasaran induk yang disuplai oleh KPI ini. Realisasi KPI induk "
+"kemudian dirangkum dari KPI anaknya (kaskade langsung)."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__kpi_id
@@ -1388,7 +2130,9 @@ msgstr "KPI pemilik baris rentang skor ini."
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__kpi_id
 msgid "KPI that this action is about. Required to revise a target or a KPI."
-msgstr "KPI yang menjadi pokok tindakan ini. Wajib diisi untuk merevisi target atau KPI."
+msgstr ""
+"KPI yang menjadi pokok tindakan ini. Wajib diisi untuk merevisi target atau "
+"KPI."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__kpi_id
@@ -1416,7 +2160,9 @@ msgstr "KPI dari sasaran anak yang menyuplai KPI ini."
 msgid ""
 "KPIs of this objective that are not tied to an outcome. They are shown "
 "directly under the objective in the objective tree."
-msgstr "KPI sasaran ini yang tidak terkait dengan suatu hasil. Ditampilkan langsung di bawah sasaran pada pohon sasaran."
+msgstr ""
+"KPI sasaran ini yang tidak terkait dengan suatu hasil. Ditampilkan langsung "
+"di bawah sasaran pada pohon sasaran."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_outcome__kpi_ids
@@ -1449,7 +2195,9 @@ msgstr "Hasil Kunci"
 msgid ""
 "Key performance indicators that measure this objective. Their weights must "
 "add up to 100% before the objective starts."
-msgstr "Indikator kinerja utama yang mengukur sasaran ini. Total bobotnya harus 100% sebelum sasaran dimulai."
+msgstr ""
+"Indikator kinerja utama yang mengukur sasaran ini. Total bobotnya harus 100% "
+"sebelum sasaran dimulai."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__action_type
@@ -1476,7 +2224,9 @@ msgstr "Tertinggal"
 msgid ""
 "Lagging = reports an outcome that already happened. Leading = predicts a "
 "future outcome."
-msgstr "Tertinggal = melaporkan hasil yang sudah terjadi. Memimpin = memprediksi hasil di masa depan."
+msgstr ""
+"Tertinggal = melaporkan hasil yang sudah terjadi. Memimpin = memprediksi "
+"hasil di masa depan."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability____last_update
@@ -1614,7 +2364,9 @@ msgstr "Skor terendah yang dapat diperoleh sebuah realisasi."
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__score_min
 msgid ""
 "Lowest score a realization can receive. Copied from the measure and editable."
-msgstr "Skor terendah yang dapat diperoleh sebuah realisasi. Disalin dari ukuran dan dapat diubah."
+msgstr ""
+"Skor terendah yang dapat diperoleh sebuah realisasi. Disalin dari ukuran dan "
+"dapat diubah."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_capability__message_main_attachment_id
@@ -1641,7 +2393,9 @@ msgstr "Manual"
 msgid ""
 "Manual = entered by a user, Automatic = computed by the realization engine "
 "of the KPI."
-msgstr "Manual = dimasukkan oleh pengguna, Otomatis = dihitung oleh mesin realisasi KPI."
+msgstr ""
+"Manual = dimasukkan oleh pengguna, Otomatis = dihitung oleh mesin realisasi "
+"KPI."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__manual_number_ok
@@ -1651,7 +2405,10 @@ msgid ""
 "Manual number assignment policy\n"
 "\n"
 "* If active user can edit document number"
-msgstr "Kebijakan penetapan nomor manual\n\n* Jika pengguna aktif dapat mengubah nomor dokumen"
+msgstr ""
+"Kebijakan penetapan nomor manual\n"
+"\n"
+"* Jika pengguna aktif dapat mengubah nomor dokumen"
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__aggregate_department_field_id
@@ -1659,7 +2416,9 @@ msgstr "Kebijakan penetapan nomor manual\n\n* Jika pengguna aktif dapat mengubah
 msgid ""
 "Many2one field to departments. When set, only records of the department of "
 "the objective are taken."
-msgstr "Bidang Many2one ke departemen. Bila diisi, hanya catatan dari departemen sasaran yang diambil."
+msgstr ""
+"Bidang Many2one ke departemen. Bila diisi, hanya catatan dari departemen "
+"sasaran yang diambil."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__aggregate_employee_field_id
@@ -1667,7 +2426,9 @@ msgstr "Bidang Many2one ke departemen. Bila diisi, hanya catatan dari departemen
 msgid ""
 "Many2one field to employees. When set and the objective has an employee, "
 "only records of that employee are taken."
-msgstr "Bidang Many2one ke karyawan. Bila diisi dan sasaran memiliki karyawan, hanya catatan milik karyawan tersebut yang diambil."
+msgstr ""
+"Bidang Many2one ke karyawan. Bila diisi dan sasaran memiliki karyawan, hanya "
+"catatan milik karyawan tersebut yang diambil."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__score_range_ids
@@ -1679,7 +2440,9 @@ msgstr "Pemetaan dari rentang nilai realisasi ke skor."
 msgid ""
 "Mapping from realization value ranges to scores. Filled from the measure and "
 "editable."
-msgstr "Pemetaan dari rentang nilai realisasi ke skor. Diisi dari ukuran dan dapat diubah."
+msgstr ""
+"Pemetaan dari rentang nilai realisasi ke skor. Diisi dari ukuran dan dapat "
+"diubah."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__active
@@ -1695,7 +2458,13 @@ msgid ""
 "* Transaction with inactive master data can still be viewed\n"
 "* Set master data as inactive if master data no longger needed,\n"
 "but master data already used on transaction"
-msgstr "Status data master\n\n* Data nonaktif tidak dapat dipilih saat membuat transaksi baru\n* Transaksi dengan data master nonaktif tetap dapat dilihat\n* Atur data master sebagai nonaktif jika data master tidak lagi diperlukan,\ntetapi data master sudah digunakan pada transaksi"
+msgstr ""
+"Status data master\n"
+"\n"
+"* Data nonaktif tidak dapat dipilih saat membuat transaksi baru\n"
+"* Transaksi dengan data master nonaktif tetap dapat dilihat\n"
+"* Atur data master sebagai nonaktif jika data master tidak lagi diperlukan,\n"
+"tetapi data master sudah digunakan pada transaksi"
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_capability__code
@@ -1711,7 +2480,13 @@ msgid ""
 "* Click 'Generate Code' button to automatically assign code.\n"
 "  Sequence template mush be set to perform this action\n"
 "  Only master data with '/' code will be assign automatic code"
-msgstr "Pengenal unik data master.\n\n* Isi dengan '/' jika Anda tidak memerlukan pengenal unik\n* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n  Templat urutan harus diatur untuk menjalankan tindakan ini\n  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
+msgstr ""
+"Pengenal unik data master.\n"
+"\n"
+"* Isi dengan '/' jika Anda tidak memerlukan pengenal unik\n"
+"* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n"
+"  Templat urutan harus diatur untuk menjalankan tindakan ini\n"
+"  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__aggregate_function__max
@@ -1751,7 +2526,8 @@ msgstr "Status Ukuran"
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__measure_id
 msgid ""
 "Measure of the library that defines how this KPI is expressed and scored."
-msgstr "Ukuran dari pustaka yang menentukan cara KPI ini dinyatakan dan dinilai."
+msgstr ""
+"Ukuran dari pustaka yang menentukan cara KPI ini dinyatakan dan dinilai."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure_score_range__measure_id
@@ -1884,7 +2660,8 @@ msgstr "Nama KPI."
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__name
 msgid ""
 "Name of the line, built from its type and the objective, KPI it reviews."
-msgstr "Nama baris, dibentuk dari jenisnya serta sasaran dan KPI yang ditinjaunya."
+msgstr ""
+"Nama baris, dibentuk dari jenisnya serta sasaran dan KPI yang ditinjaunya."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_outcome__name
@@ -2040,7 +2817,8 @@ msgstr "Jumlah pesan yang belum dibaca"
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__aggregate_field_id
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__denominator_field_id
 msgid "Numeric stored field to aggregate. Not needed for count."
-msgstr "Bidang numerik tersimpan yang diagregasi. Tidak diperlukan untuk jumlah."
+msgstr ""
+"Bidang numerik tersimpan yang diagregasi. Tidak diperlukan untuk jumlah."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_plan_type__methodology__okr
@@ -2110,7 +2888,9 @@ msgstr "Sasaran yang menjadi pokok tindakan ini."
 msgid ""
 "Objective that this objective is cascaded from. It must belong to the same "
 "plan or to an ancestor plan."
-msgstr "Sasaran asal kaskade sasaran ini. Harus berada pada rencana yang sama atau rencana leluhur."
+msgstr ""
+"Sasaran asal kaskade sasaran ini. Harus berada pada rencana yang sama atau "
+"rencana leluhur."
 
 #. module: ssi_strategic_management
 #: model:ir.actions.act_window,name:ssi_strategic_management.strategy_objective_action
@@ -2158,14 +2938,18 @@ msgid ""
 "Only KPIs in the scorecard are counted in the score of the objective and in "
 "the check of the KPI weights. The measure of a KPI in the scorecard must be "
 "active."
-msgstr "Hanya KPI dalam scorecard yang dihitung dalam skor sasaran dan dalam pemeriksaan bobot KPI. Ukuran KPI dalam scorecard harus aktif."
+msgstr ""
+"Hanya KPI dalam scorecard yang dihitung dalam skor sasaran dan dalam "
+"pemeriksaan bobot KPI. Ukuran KPI dalam scorecard harus aktif."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__measure_state
 msgid ""
 "Only an active measure can be used by a KPI in the scorecard. A draft or on "
 "hold measure is still being defined."
-msgstr "Hanya ukuran aktif yang dapat dipakai KPI dalam scorecard. Ukuran berstatus draf atau ditahan masih dalam penyusunan."
+msgstr ""
+"Hanya ukuran aktif yang dapat dipakai KPI dalam scorecard. Ukuran berstatus "
+"draf atau ditahan masih dalam penyusunan."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_review_action__state__open
@@ -2178,7 +2962,9 @@ msgstr "Terbuka"
 msgid ""
 "Order of the evidence level. Lower values are weaker evidence and appear "
 "first."
-msgstr "Urutan tingkat bukti. Nilai yang lebih kecil berarti bukti lebih lemah dan tampil lebih dahulu."
+msgstr ""
+"Urutan tingkat bukti. Nilai yang lebih kecil berarti bukti lebih lemah dan "
+"tampil lebih dahulu."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_outcome__sequence
@@ -2201,7 +2987,9 @@ msgstr "Hasil"
 msgid ""
 "Outcome of the objective that this KPI measures. Leave empty when the KPI is "
 "not tied to a specific outcome."
-msgstr "Hasil dari sasaran yang diukur KPI ini. Kosongkan bila KPI tidak terkait dengan hasil tertentu."
+msgstr ""
+"Hasil dari sasaran yang diukur KPI ini. Kosongkan bila KPI tidak terkait "
+"dengan hasil tertentu."
 
 #. module: ssi_strategic_management
 #: model:ir.actions.act_window,name:ssi_strategic_management.strategy_outcome_action
@@ -2217,7 +3005,9 @@ msgstr "Hasil"
 msgid ""
 "Outcomes that this objective is meant to deliver. The KPIs of the objective "
 "can be tied to them."
-msgstr "Hasil yang ditargetkan untuk dicapai sasaran ini. KPI sasaran dapat dikaitkan dengannya."
+msgstr ""
+"Hasil yang ditargetkan untuk dicapai sasaran ini. KPI sasaran dapat "
+"dikaitkan dengannya."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__result_level__output
@@ -2229,7 +3019,9 @@ msgstr "Keluaran"
 msgid ""
 "Output = measures what is produced. Outcome = measures the change that the "
 "output brings about."
-msgstr "Keluaran = mengukur apa yang dihasilkan. Hasil = mengukur perubahan yang ditimbulkan oleh keluaran."
+msgstr ""
+"Keluaran = mengukur apa yang dihasilkan. Hasil = mengukur perubahan yang "
+"ditimbulkan oleh keluaran."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi_measurement__override_automatic
@@ -2268,7 +3060,13 @@ msgid ""
 "* Automatically follows 'company_id.partner_id'.\n"
 "* Used for reporting/printing documents that require the company-level\n"
 "  partner instead of the responsible user's partner."
-msgstr "Mitra (res.partner) yang terhubung dengan perusahaan pemilik dokumen\n\n* Otomatis mengikuti 'company_id.partner_id'.\n* Dipakai untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat perusahaan\n  alih-alih mitra milik pengguna penanggung jawab."
+msgstr ""
+"Mitra (res.partner) yang terhubung dengan perusahaan pemilik dokumen\n"
+"\n"
+"* Otomatis mengikuti 'company_id.partner_id'.\n"
+"* Dipakai untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat "
+"perusahaan\n"
+"  alih-alih mitra milik pengguna penanggung jawab."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_plan_type__score_scale__percent
@@ -2334,7 +3132,9 @@ msgstr "Tipe Rencana"
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__parent_id
 msgid "Plan that contains this plan, e.g. the yearly plan of a quarterly plan."
-msgstr "Rencana yang memuat rencana ini, mis. rencana tahunan dari rencana triwulanan."
+msgstr ""
+"Rencana yang memuat rencana ini, mis. rencana tahunan dari rencana "
+"triwulanan."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan__type_id
@@ -2381,7 +3181,10 @@ msgid ""
 "Proof of the capability: 0 = it is only mandated on paper, 1 = it is "
 "designed, 2 = it is implemented, 3 = it is applied consistently, 4 = it "
 "delivers benefits and is sustained."
-msgstr "Bukti kapabilitas: 0 = hanya diwajibkan di atas kertas, 1 = sudah dirancang, 2 = sudah diimplementasikan, 3 = diterapkan secara konsisten, 4 = memberikan manfaat dan berkelanjutan."
+msgstr ""
+"Bukti kapabilitas: 0 = hanya diwajibkan di atas kertas, 1 = sudah dirancang, "
+"2 = sudah diimplementasikan, 3 = diterapkan secara konsisten, 4 = memberikan "
+"manfaat dan berkelanjutan."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_objective_influence__status__proven
@@ -2403,7 +3206,9 @@ msgstr "Kode Python"
 msgid ""
 "Python code that computes the realization when the method is Python Code. "
 "Copied from the measure and editable."
-msgstr "Kode Python yang menghitung realisasi bila metodenya Kode Python. Disalin dari ukuran dan dapat diubah."
+msgstr ""
+"Kode Python yang menghitung realisasi bila metodenya Kode Python. Disalin "
+"dari ukuran dan dapat diubah."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__python_code
@@ -2411,7 +3216,10 @@ msgid ""
 "Python code that computes the realization. Assign the figure to the variable "
 "``result``. Available variables: document (the KPI target), date_start, "
 "date_end, department, employee, company, env, time, datetime and dateutil."
-msgstr "Kode Python yang menghitung realisasi. Isikan angkanya ke variabel ``result``. Variabel yang tersedia: document (target KPI), date_start, date_end, department, employee, company, env, time, datetime, dan dateutil."
+msgstr ""
+"Kode Python yang menghitung realisasi. Isikan angkanya ke variabel "
+"``result``. Variabel yang tersedia: document (target KPI), date_start, "
+"date_end, department, employee, company, env, time, datetime, dan dateutil."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__frequency__quarterly
@@ -2483,7 +3291,10 @@ msgid ""
 "Reject policy\n"
 "\n"
 "* If active user can see and execute 'Reject' button"
-msgstr "Kebijakan penolakan\n\n* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Tolak'"
+msgstr ""
+"Kebijakan penolakan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Tolak'"
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_plan__rejected
@@ -2529,7 +3340,11 @@ msgid ""
 "Restart approval policy\n"
 "\n"
 "* If active user can see and execute 'Restart Approval' button"
-msgstr "Kebijakan mulai ulang persetujuan\n\n* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang Persetujuan'"
+msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__restart_ok
@@ -2539,7 +3354,10 @@ msgid ""
 "Restart policy\n"
 "\n"
 "* If active user can see and execute 'Restart' button"
-msgstr "Kebijakan mulai ulang\n\n* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang'"
+msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang'"
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_kpi__result_level
@@ -2656,7 +3474,8 @@ msgstr "Kategori skor pemilik baris rentang ini."
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_plan_type__score_category_id
 msgid "Score category used to classify scores of plans of this type."
-msgstr "Kategori skor yang dipakai untuk mengklasifikasikan skor rencana bertipe ini."
+msgstr ""
+"Kategori skor yang dipakai untuk mengklasifikasikan skor rencana bertipe ini."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_score_range__score
@@ -2674,7 +3493,9 @@ msgstr "Skor dikalikan bobot KPI."
 msgid ""
 "Score of the measured target with the latest end date. 0 when no target has "
 "a measurement yet."
-msgstr "Skor target terukur dengan tanggal selesai terbaru. 0 bila belum ada target yang memiliki pengukuran."
+msgstr ""
+"Skor target terukur dengan tanggal selesai terbaru. 0 bila belum ada target "
+"yang memiliki pengukuran."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__score
@@ -2687,7 +3508,9 @@ msgstr "Skor sasaran atau target KPI pada saat snapshot."
 msgid ""
 "Score of the plan at the time the snapshot was taken. It is a copy and does "
 "not follow the plan afterwards."
-msgstr "Skor rencana pada saat snapshot diambil. Ini adalah salinan dan tidak mengikuti rencana setelahnya."
+msgstr ""
+"Skor rencana pada saat snapshot diambil. Ini adalah salinan dan tidak "
+"mengikuti rencana setelahnya."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__score
@@ -2701,7 +3524,9 @@ msgstr "Skor realisasi terhadap target, mengikuti metode skor KPI."
 msgid ""
 "Score of this objective: the KPI portion of the KPI score plus the remaining "
 "portion of the child score."
-msgstr "Skor sasaran ini: porsi KPI dari skor KPI ditambah porsi sisanya dari skor anak."
+msgstr ""
+"Skor sasaran ini: porsi KPI dari skor KPI ditambah porsi sisanya dari skor "
+"anak."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_score_category__range_ids
@@ -2713,7 +3538,9 @@ msgstr "Rentang skor dan label yang dibawa masing-masing."
 msgid ""
 "Scores copied from the plan when the snapshot was taken, with the comment "
 "and the corrective action of the reviewers."
-msgstr "Skor yang disalin dari rencana saat snapshot diambil, beserta komentar dan tindakan korektif dari pemeriksa."
+msgstr ""
+"Skor yang disalin dari rencana saat snapshot diambil, beserta komentar dan "
+"tindakan korektif dari pemeriksa."
 
 #. module: ssi_strategic_management
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_measure_view_form
@@ -2739,21 +3566,28 @@ msgid ""
 "Share of the objective score that comes from its KPIs, the remainder comes "
 "from its contributing child objectives. Defaults to 100 with KPIs only, 0 "
 "with contributing children only and 50 with both. The value stays editable."
-msgstr "Porsi skor sasaran yang berasal dari KPI-nya, sisanya berasal dari sasaran anak yang berkontribusi. Bawaannya 100 bila hanya ada KPI, 0 bila hanya ada anak yang berkontribusi, dan 50 bila keduanya ada. Nilai tetap dapat diubah."
+msgstr ""
+"Porsi skor sasaran yang berasal dari KPI-nya, sisanya berasal dari sasaran "
+"anak yang berkontribusi. Bawaannya 100 bila hanya ada KPI, 0 bila hanya ada "
+"anak yang berkontribusi, dan 50 bila keduanya ada. Nilai tetap dapat diubah."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__weight
 msgid ""
 "Share of the parent objective that this objective carries. The weights of "
 "the contributing children of one parent must add up to 100%."
-msgstr "Porsi sasaran induk yang diemban sasaran ini. Total bobot anak yang berkontribusi pada satu induk harus 100%."
+msgstr ""
+"Porsi sasaran induk yang diemban sasaran ini. Total bobot anak yang "
+"berkontribusi pada satu induk harus 100%."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__weight
 msgid ""
 "Share of this KPI in the objective. The weights of all KPIs of an objective "
 "must add up to 100% before the objective can be started."
-msgstr "Porsi KPI ini dalam sasaran. Total bobot semua KPI sebuah sasaran harus 100% sebelum sasaran dapat dimulai."
+msgstr ""
+"Porsi KPI ini dalam sasaran. Total bobot semua KPI sebuah sasaran harus 100% "
+"sebelum sasaran dapat dimulai."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_outcome__term__short
@@ -2766,7 +3600,9 @@ msgstr "Jangka Pendek"
 msgid ""
 "Short Term = an outcome expected within the plan period. Sustained = an "
 "outcome that has to be kept over time."
-msgstr "Jangka Pendek = hasil yang diharapkan dalam periode rencana. Berkelanjutan = hasil yang harus dipertahankan dari waktu ke waktu."
+msgstr ""
+"Jangka Pendek = hasil yang diharapkan dalam periode rencana. Berkelanjutan = "
+"hasil yang harus dipertahankan dari waktu ke waktu."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__title
@@ -2775,7 +3611,9 @@ msgstr "Jangka Pendek = hasil yang diharapkan dalam periode rencana. Berkelanjut
 msgid ""
 "Short title that identifies this document. It is shown next to the document "
 "number in the document name."
-msgstr "Judul singkat yang mengidentifikasi dokumen ini. Ditampilkan di samping nomor dokumen pada nama dokumen."
+msgstr ""
+"Judul singkat yang mengidentifikasi dokumen ini. Ditampilkan di samping "
+"nomor dokumen pada nama dokumen."
 
 #. module: ssi_strategic_management
 #: model_terms:ir.ui.view,arch_db:ssi_strategic_management.strategy_review_view_form
@@ -2799,7 +3637,10 @@ msgid ""
 "Start policy\n"
 "\n"
 "* If active user can see and execute 'Start' button"
-msgstr "Kebijakan mulai\n\n* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai'"
+msgstr ""
+"Kebijakan mulai\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai'"
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_objective__state
@@ -2830,7 +3671,11 @@ msgid ""
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
-msgstr "Status berdasarkan aktivitas\nTerlambat: Tanggal jatuh tempo sudah lewat\nHari ini: Tanggal aktivitas adalah hari ini\nDirencanakan: Aktivitas mendatang."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo sudah lewat\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas mendatang."
 
 #. module: ssi_strategic_management
 #: model:ir.module.category,name:ssi_strategic_management.strategic_management_module_category
@@ -3161,7 +4006,17 @@ msgid ""
 "  Only user with 'Can Manualy Assign Number' policy can manually assign "
 "number.\n"
 "* Transaction with number other than '/' can not be deleted."
-msgstr "Nomor transaksi/dokumen\n\n* Pengenal unik transaksi\n* Biarkan '/' untuk menghasilkan nomor secara otomatis\n* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n  Penetapan nomor manual dapat dilakukan dalam status 'Draf'\n  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' yang dapat menetapkan nomor secara manual.\n* Transaksi dengan nomor selain '/' tidak dapat dihapus."
+msgstr ""
+"Nomor transaksi/dokumen\n"
+"\n"
+"* Pengenal unik transaksi\n"
+"* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
+"  Penetapan nomor manual dapat dilakukan dalam status 'Draf'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' "
+"yang dapat menetapkan nomor secara manual.\n"
+"* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,field_description:ssi_strategic_management.field_strategy_review_action__action_type
@@ -3194,7 +4049,9 @@ msgstr "Satuan"
 msgid ""
 "Unit label shown next to values of this KPI. Copied from the measure and "
 "editable."
-msgstr "Label satuan yang ditampilkan di samping nilai KPI ini. Disalin dari ukuran dan dapat diubah."
+msgstr ""
+"Label satuan yang ditampilkan di samping nilai KPI ini. Disalin dari ukuran "
+"dan dapat diubah."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_measure__uom_label
@@ -3260,7 +4117,12 @@ msgid ""
 "* Create user can be different with responsible user\n"
 "* Automatically filled with user that initiate document creation.\n"
 "  Default responsible can be changed."
-msgstr "Pengguna yang bertanggung jawab atas dokumen\n\n* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n* Otomatis diisi dengan pengguna yang memulai pembuatan dokumen.\n  Penanggung jawab bawaan dapat diubah."
+msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n"
+"* Otomatis diisi dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab bawaan dapat diubah."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__reviewer_id
@@ -3270,7 +4132,11 @@ msgid ""
 "User that responsible to review document\n"
 "\n"
 "* Unless it configured to approve reviewer does not equal to approver"
-msgstr "Pengguna yang bertanggung jawab memeriksa dokumen\n\n* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+msgstr ""
+"Pengguna yang bertanggung jawab memeriksa dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__user_id
@@ -3310,7 +4176,9 @@ msgstr "Nilai yang dihitung oleh mesin realisasi KPI."
 msgid ""
 "Value entered manually. For an automatic measurement it only counts when the "
 "automatic value is overridden."
-msgstr "Nilai yang dimasukkan manual. Untuk pengukuran otomatis, hanya berlaku bila nilai otomatis ditimpa."
+msgstr ""
+"Nilai yang dimasukkan manual. Untuk pengukuran otomatis, hanya berlaku bila "
+"nilai otomatis ditimpa."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi__baseline
@@ -3322,21 +4190,27 @@ msgstr "Nilai KPI sebelum periode rencana dimulai."
 msgid ""
 "Value of the measurements rolled up with the aggregation of the KPI. 0 when "
 "there is no measurement."
-msgstr "Nilai pengukuran yang dirangkum dengan agregasi KPI. 0 bila tidak ada pengukuran."
+msgstr ""
+"Nilai pengukuran yang dirangkum dengan agregasi KPI. 0 bila tidak ada "
+"pengukuran."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_measurement__value
 msgid ""
 "Value that the target rolls up. The manual value for a manual measurement or "
 "an overridden automatic one, otherwise the automatic value."
-msgstr "Nilai yang dirangkum oleh target. Nilai manual untuk pengukuran manual atau otomatis yang ditimpa, selain itu nilai otomatis."
+msgstr ""
+"Nilai yang dirangkum oleh target. Nilai manual untuk pengukuran manual atau "
+"otomatis yang ditimpa, selain itu nilai otomatis."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_kpi_target__target
 msgid ""
 "Value to reach in the period. Proposed from the default target of the KPI "
 "and editable."
-msgstr "Nilai yang harus dicapai dalam periode. Diusulkan dari target bawaan KPI dan dapat diubah."
+msgstr ""
+"Nilai yang harus dicapai dalam periode. Diusulkan dari target bawaan KPI dan "
+"dapat diubah."
 
 #. module: ssi_strategic_management
 #: model:res.groups,name:ssi_strategic_management.strategy_objective_viewer_group
@@ -3392,7 +4266,9 @@ msgid ""
 "Weighted average of the scores of the top objectives of this plan, using "
 "their weights. A simple average when the weights add up to zero, 0 without "
 "objectives."
-msgstr "Rata-rata tertimbang skor sasaran teratas rencana ini dengan bobotnya masing-masing. Rata-rata biasa bila total bobot nol, 0 bila tidak ada sasaran."
+msgstr ""
+"Rata-rata tertimbang skor sasaran teratas rencana ini dengan bobotnya masing-"
+"masing. Rata-rata biasa bila total bobot nol, 0 bila tidak ada sasaran."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_objective__kpi_score
@@ -3404,7 +4280,9 @@ msgstr "Skor tertimbang KPI sasaran ini."
 msgid ""
 "Weighted score of the contributing child objectives. Cancelled children and "
 "children that only align with this objective are not counted."
-msgstr "Skor tertimbang sasaran anak yang berkontribusi. Anak yang dibatalkan dan anak yang hanya selaras dengan sasaran ini tidak dihitung."
+msgstr ""
+"Skor tertimbang sasaran anak yang berkontribusi. Anak yang dibatalkan dan "
+"anak yang hanya selaras dengan sasaran ini tidak dihitung."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_action__description
@@ -3416,7 +4294,9 @@ msgstr "Apa yang harus dilakukan."
 msgid ""
 "What the organization must be able to do for this capability. The internal "
 "note stays available for remarks."
-msgstr "Apa yang harus mampu dilakukan organisasi untuk kapabilitas ini. Catatan internal tetap tersedia untuk keterangan."
+msgstr ""
+"Apa yang harus mampu dilakukan organisasi untuk kapabilitas ini. Catatan "
+"internal tetap tersedia untuk keterangan."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields,help:ssi_strategic_management.field_strategy_review_line__line_type
@@ -3439,7 +4319,10 @@ msgid ""
 "Whether the score of this objective contributes to its parent. Balanced "
 "Scorecard objectives contribute by default, OKR objectives only align with "
 "their parent."
-msgstr "Apakah skor sasaran ini berkontribusi ke induknya. Sasaran Balanced Scorecard berkontribusi secara bawaan, sasaran OKR hanya selaras dengan induknya."
+msgstr ""
+"Apakah skor sasaran ini berkontribusi ke induknya. Sasaran Balanced "
+"Scorecard berkontribusi secara bawaan, sasaran OKR hanya selaras dengan "
+"induknya."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_kpi__polarity__range
@@ -3458,7 +4341,13 @@ msgid ""
 "* 'draft' is the only base state provided by this mixin.\n"
 "* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
 "  modules (such as confirm/done/cancel mixins) via 'selection_add'."
-msgstr "Status alur kerja dokumen\n\n* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul mixin turunan\n  (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
+msgstr ""
+"Status alur kerja dokumen\n"
+"\n"
+"* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
+"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul "
+"mixin turunan\n"
+"  (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
 
 #. module: ssi_strategic_management
 #: model:ir.model.fields.selection,name:ssi_strategic_management.selection__strategy_measure__frequency__yearly
