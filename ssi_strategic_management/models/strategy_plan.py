@@ -217,12 +217,18 @@ class StrategyPlan(models.Model):
         :raises ValidationError: when a plan is its own ancestor
         """
         if not self._check_recursion():
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Set parent plan
+Database ID: %s
 Problem: A plan cannot be its own ancestor.
 Solution: Choose a parent plan that is not a sub-plan of this plan
 """
-            raise ValidationError(_(error_message))
+                )
+                % (self.id,)
+            )
+            raise ValidationError(error_message)
 
     @api.constrains("parent_id", "date_start", "date_end")
     def _check_period_within_parent(self):
@@ -236,15 +242,18 @@ Solution: Choose a parent plan that is not a sub-plan of this plan
         """
         for plan in (self | self.mapped("child_ids")).sudo():
             if not plan._check_period_within_parent_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Set plan period
 Database ID: %s
 Problem: Plan period must be within its parent plan period.
 Solution: Change the plan period to fit the parent plan period
-""" % (
-                    plan.id,
+"""
+                    )
+                    % (plan.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_period_within_parent_condition(self):
         """Tell whether the period fits in the period of the parent.
@@ -275,15 +284,18 @@ Solution: Change the plan period to fit the parent plan period
         """
         self.ensure_one()
         if self.parent_id and self.parent_id.state != "open":
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Start plan
 Database ID: %s
 Problem: The parent plan must be in progress first.
 Solution: Start the parent plan before starting this plan
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.insert_on_form_view()
     def _insert_form_element(self, view_arch):

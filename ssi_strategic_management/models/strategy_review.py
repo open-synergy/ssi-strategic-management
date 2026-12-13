@@ -249,15 +249,18 @@ class StrategyReview(models.Model):
         """
         for record in self:
             if record.state != "draft":
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Take review snapshot
 Database ID: %s
 Problem: A snapshot can only be taken while the review is a draft.
 Solution: Restart the review before taking a new snapshot
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise UserError(_(error_message))
+                raise UserError(error_message)
             record.line_ids.unlink()
             record.write(
                 {
@@ -277,15 +280,18 @@ Solution: Restart the review before taking a new snapshot
         """
         self.ensure_one()
         if not self.line_ids:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Confirm review
 Database ID: %s
 Problem: Take a snapshot before confirming the review.
 Solution: Click the Take Snapshot button, then confirm the review
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.insert_on_form_view()
     def _insert_form_element(self, view_arch):
