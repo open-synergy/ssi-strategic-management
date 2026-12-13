@@ -14,6 +14,127 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Compute KPI realization\n"
+"Database ID: %s\n"
+"Problem: Error evaluating realization code: %s\n"
+"Solution: Correct the Python code of the KPI\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Compute KPI realization\n"
+"Database ID: %s\n"
+"Problem: Only automatic KPIs or KPIs with child KPIs can be computed.\n"
+"Solution: Change the realization method of the KPI or add child KPIs\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_measurement.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update KPI measurement\n"
+"Database ID: %s\n"
+"Problem: A dissenting note is required when overriding an automatic value.\n"
+"Solution: Type a dissenting note or uncheck the override\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_measurement.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update KPI measurement\n"
+"Database ID: %s\n"
+"Problem: Measurement date must be within the target period.\n"
+"Solution: Change the date of the measurement\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update KPI target\n"
+"Database ID: %s\n"
+"Problem: Target period must be within the plan period.\n"
+"Solution: Change the start or end date of the target\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update KPI target\n"
+"Database ID: %s\n"
+"Problem: Target periods of a KPI must not overlap.\n"
+"Solution: Change the start or end date of the target\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy KPI\n"
+"Database ID: %s\n"
+"Problem: A KPI in the scorecard requires an active measure.\n"
+"Solution: Activate the measure or take the KPI out of the scorecard\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy KPI\n"
+"Database ID: %s\n"
+"Problem: Key results require a key result type.\n"
+"Solution: Select a key result type or uncheck the key result flag\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy KPI\n"
+"Database ID: %s\n"
+"Problem: Only strategy measure configurators may change the Python code of a KPI.\n"
+"Solution: Select a measure that already carries the Python code, or ask a strategy measure configurator to change it\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy KPI\n"
+"Database ID: %s\n"
+"Problem: The outcome must belong to the objective of the KPI.\n"
+"Solution: Select an outcome of the same objective or clear the outcome\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy KPI\n"
+"Database ID: %s\n"
+"Problem: The parent KPI must belong to the parent objective.\n"
+"Solution: Select a KPI of the parent objective as the parent KPI\n"
+msgstr ""
+
+#. module: ssi_strategic_management
 #: code:addons/ssi_strategic_management/models/strategy_objective.py:0
 #, python-format
 msgid ""
@@ -88,6 +209,17 @@ msgid ""
 "Database ID: %s\n"
 "Problem: This objective already influences the selected target.\n"
 "Solution: Update the existing influence instead of adding another one\n"
+msgstr ""
+
+#. module: ssi_strategic_management
+#: code:addons/ssi_strategic_management/models/strategy_kpi_measurement.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Record KPI measurement\n"
+"Database ID: %s\n"
+"Problem: Measurements of a reviewed period are locked.\n"
+"Solution: Cancel the done review of the period to unlock its measurements\n"
 msgstr ""
 
 #. module: ssi_strategic_management
