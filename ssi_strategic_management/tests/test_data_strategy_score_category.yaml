@@ -133,3 +133,17 @@ scenarios:
           range_ids:
             - [0, 0, {name: "Low", min_value: 0.0, max_value: 60.0, sequence: 10}]
             - [0, 0, {name: "High", min_value: 50.0, max_value: 100.0, sequence: 20}]
+
+  - name: "Inverted range is rejected"
+    steps:
+      - step: "Create category with a single inverted range"
+        action: "create"
+        model: "strategy_score_category"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Range start must not be greater than range end"
+        values:
+          name: "Inverted Category"
+          code: "INVCAT"
+          range_ids:
+            - [0, 0, {name: "Inverted", min_value: 80.0, max_value: 20.0, sequence: 10}]

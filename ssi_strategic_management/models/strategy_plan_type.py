@@ -67,15 +67,18 @@ class StrategyPlanType(models.Model):
         """
         for plan_type in self.sudo():
             if not plan_type._check_methodology_score_scale_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy plan type
 Database ID: %s
 Problem: OKR plan types must use the OKR score scale.
 Solution: Change score scale to OKR or change methodology
-""" % (
-                    plan_type.id,
+"""
+                    )
+                    % (plan_type.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_methodology_score_scale_condition(self):
         """Tell whether methodology and score scale are compatible.
