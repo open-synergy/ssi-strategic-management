@@ -396,15 +396,18 @@ class StrategyObjective(models.Model):
         """
         for record in self.sudo():
             if not record._check_kpi_portion_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy objective
 Database ID: %s
 Problem: KPI portion must be between 0 and 100.
 Solution: Change the KPI portion to a value from 0 to 100
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_kpi_portion_condition(self):
         """Tell whether the KPI portion is a valid percentage.
@@ -424,15 +427,18 @@ Solution: Change the KPI portion to a value from 0 to 100
         """
         for record in self.sudo():
             if not record._check_perspective_required_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy objective
 Database ID: %s
 Problem: Balanced Scorecard objectives require a perspective.
 Solution: Select a perspective for the objective
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_perspective_required_condition(self):
         """Tell whether the perspective rule is satisfied.
@@ -454,15 +460,18 @@ Solution: Select a perspective for the objective
         """
         for record in self.sudo():
             if not record._check_employee_cascade_level_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy objective
 Database ID: %s
 Problem: This plan type does not allow cascading objectives to employees.
 Solution: Remove the employee or use a plan type that cascades to employees
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_employee_cascade_level_condition(self):
         """Tell whether the plan type allows the chosen employee.
@@ -485,15 +494,18 @@ Solution: Remove the employee or use a plan type that cascades to employees
         """
         for record in self.sudo():
             if not record._check_employee_department_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy objective
 Database ID: %s
 Problem: The employee must belong to the objective department.
 Solution: Choose an employee of the objective department
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_employee_department_condition(self):
         """Tell whether the employee belongs to the objective department.
@@ -515,12 +527,18 @@ Solution: Choose an employee of the objective department
         :raises ValidationError: when an objective is its own ancestor
         """
         if not self._check_recursion():
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Set parent objective
+Database ID: %s
 Problem: An objective cannot be its own ancestor.
 Solution: Choose a parent objective that is not a child of this objective
 """
-            raise ValidationError(_(error_message))
+                )
+                % (self.ids,)
+            )
+            raise ValidationError(error_message)
 
     @api.constrains("plan_id", "parent_id")
     def _check_parent_plan(self):
@@ -530,15 +548,18 @@ Solution: Choose a parent objective that is not a child of this objective
         """
         for record in self.sudo():
             if not record._check_parent_plan_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Set parent objective
 Database ID: %s
 Problem: The parent objective must belong to the same plan or an ancestor plan.
 Solution: Choose a parent objective of the same plan or of a parent plan
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_parent_plan_condition(self):
         """Tell whether the parent objective plan is the plan or above it.
@@ -569,15 +590,18 @@ Solution: Choose a parent objective of the same plan or of a parent plan
         """
         self.ensure_one()
         if self.plan_id.state != "open":
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Start objective
 Database ID: %s
 Problem: The plan must be in progress before opening objectives.
 Solution: Start the plan before starting this objective
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.pre_open_check()
     def _20_check_child_weight(self):
@@ -597,15 +621,18 @@ Solution: Start the plan before starting this objective
             return
         total_weight = sum(contributing.mapped("weight"))
         if float_compare(total_weight, 100.0, precision_digits=2) != 0:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Start objective
 Database ID: %s
 Problem: Total weight of contributing child objectives must be 100%%.
 Solution: Change the weights of the child objectives so that they add up to 100%%
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.pre_open_check()
     def _30_check_kpi_weight(self):
@@ -624,15 +651,18 @@ Solution: Change the weights of the child objectives so that they add up to 100%
             return
         total_weight = sum(scorecard_kpis.mapped("weight"))
         if float_compare(total_weight, 100.0, precision_digits=2) != 0:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Start objective
 Database ID: %s
 Problem: Total KPI weight of an objective must be 100%%.
 Solution: Change the weights of the KPIs so that they add up to 100%%
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.insert_on_form_view()
     def _insert_form_element(self, view_arch):
