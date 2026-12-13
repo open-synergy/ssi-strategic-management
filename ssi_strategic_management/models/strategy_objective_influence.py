@@ -68,15 +68,18 @@ class StrategyObjectiveInfluence(models.Model):
         """
         for record in self.sudo():
             if record.source_objective_id == record.target_objective_id:
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy objective influence
 Database ID: %s
 Problem: An objective cannot influence itself.
 Solution: Select a target objective other than the source objective
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     @api.constrains("source_objective_id", "target_objective_id")
     def _check_same_plan(self):
@@ -88,16 +91,21 @@ Solution: Select a target objective other than the source objective
             source_plan = record.source_objective_id.plan_id
             target_plan = record.target_objective_id.plan_id
             if source_plan != target_plan:
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy objective influence
 Database ID: %s
 Problem: Both objectives must belong to the same plan.
 Solution: Select a target objective of the plan %s
-""" % (
-                    record.id,
-                    source_plan.display_name,
+"""
+                    )
+                    % (
+                        record.id,
+                        source_plan.display_name,
+                    )
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     @api.constrains("source_objective_id", "target_objective_id")
     def _check_unique_pair(self):
@@ -114,12 +122,15 @@ Solution: Select a target objective of the plan %s
                 ]
             )
             if duplicates:
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy objective influence
 Database ID: %s
 Problem: This objective already influences the selected target.
 Solution: Update the existing influence instead of adding another one
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
