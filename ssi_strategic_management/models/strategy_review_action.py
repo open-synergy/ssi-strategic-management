@@ -85,15 +85,22 @@ class StrategyReviewAction(models.Model):
             else:
                 missing = False
             if missing:
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy review corrective action
 Database ID: %s
 Problem: The action type %s requires the %s field.
 Solution: Select the %s of the action
-""" % (
-                    record.id,
-                    dict(record._fields["action_type"].selection)[record.action_type],
-                    field_label,
-                    field_label,
+"""
+                    )
+                    % (
+                        record.id,
+                        dict(record._fields["action_type"].selection)[
+                            record.action_type
+                        ],
+                        field_label,
+                        field_label,
+                    )
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)

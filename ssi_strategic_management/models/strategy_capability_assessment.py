@@ -103,12 +103,15 @@ class StrategyCapabilityAssessment(models.Model):
                 ]
             )
             if duplicate:
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update capability assessment
 Database ID: %s
 Problem: The capability is already assessed for this plan on this date.
 Solution: Change the date or edit the existing assessment
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise UserError(_(error_message))
+                raise UserError(error_message)
