@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.misc import format_date
 
 
 class StrategyCapabilityAssessment(models.Model):
@@ -64,6 +65,26 @@ class StrategyCapabilityAssessment(models.Model):
         ondelete="restrict",
         help="Level of the evidence that backs this assessment.",
     )
+
+    def name_get(self):
+        """Return ``<capability name> - <assessment date>`` (en dash).
+
+        The date follows the language of the user. Only the parts that
+        are set are used; when both are empty the name is ``*<id>``.
+
+        :return: list of ``(id, display name)`` tuples
+        :rtype: list
+        """
+        result = []
+        for record in self:
+            parts = []
+            if record.capability_id:
+                parts.append(record.capability_id.name)
+            if record.date:
+                parts.append(format_date(self.env, record.date))
+            name = " \u2013 ".join(parts) if parts else "*%s" % record.id
+            result.append((record.id, name))
+        return result
 
     @api.constrains("capability_id", "plan_id", "date")
     def _check_unique_assessment(self):
