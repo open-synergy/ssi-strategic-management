@@ -1217,3 +1217,457 @@ scenarios:
           type: "AccessError"
         values:
           title: "Tampered head office objective"
+  - name:
+      "User of the operating unit group reads the KPIs of the head office objective but
+      cannot change them"
+    steps:
+      - step: "Create the head office plan of the operating unit A"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_hq"
+        as_user: "validator"
+        values:
+          title: "OU KPI Head Office"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+      - step: "Create the plan of the operating unit B"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_b"
+        as_user: "validator"
+        values:
+          title: "OU KPI Plan B"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_b.id"
+          parent_id: "REC: plan_hq.id"
+      - step: "Create the plan of the operating unit C"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_c"
+        as_user: "validator"
+        values:
+          title: "OU KPI Plan C"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_c.id"
+          parent_id: "REC: plan_hq.id"
+      - step: "Create the objective hq"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj_hq"
+        as_user: "validator"
+        values:
+          title: "OU KPI Objective hq"
+          plan_id: "REC: plan_hq.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create the outcome of the objective hq"
+        action: "create"
+        model: "strategy_outcome"
+        save_as: "outcome_hq"
+        as_user: "validator"
+        values:
+          name: "OU KPI Outcome hq"
+          objective_id: "REC: obj_hq.id"
+      - step: "Create the KPI tied to the outcome of the objective hq"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_out_hq"
+        as_user: "validator"
+        values:
+          objective_id: "REC: obj_hq.id"
+          outcome_id: "REC: outcome_hq.id"
+          measure_id: "REC: measure.id"
+          name: "OU KPI With Outcome hq"
+          weight: 50.0
+          target: 200.0
+      - step: "Create the KPI without outcome of the objective hq"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_free_hq"
+        as_user: "validator"
+        values:
+          objective_id: "REC: obj_hq.id"
+          measure_id: "REC: measure.id"
+          name: "OU KPI Without Outcome hq"
+          weight: 50.0
+          target: 200.0
+      - step: "Create the target of the KPI of the objective hq"
+        action: "create"
+        model: "strategy_kpi.target"
+        save_as: "target_hq"
+        as_user: "validator"
+        values:
+          kpi_id: "REC: kpi_free_hq.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+          target: 200.0
+      - step: "Create the objective c"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj_c"
+        as_user: "validator"
+        values:
+          title: "OU KPI Objective c"
+          plan_id: "REC: plan_c.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create the outcome of the objective c"
+        action: "create"
+        model: "strategy_outcome"
+        save_as: "outcome_c"
+        as_user: "validator"
+        values:
+          name: "OU KPI Outcome c"
+          objective_id: "REC: obj_c.id"
+      - step: "Create the KPI tied to the outcome of the objective c"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_out_c"
+        as_user: "validator"
+        values:
+          objective_id: "REC: obj_c.id"
+          outcome_id: "REC: outcome_c.id"
+          measure_id: "REC: measure.id"
+          name: "OU KPI With Outcome c"
+          weight: 50.0
+          target: 200.0
+      - step: "Create the KPI without outcome of the objective c"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_free_c"
+        as_user: "validator"
+        values:
+          objective_id: "REC: obj_c.id"
+          measure_id: "REC: measure.id"
+          name: "OU KPI Without Outcome c"
+          weight: 50.0
+          target: 200.0
+      - step: "Create the target of the KPI of the objective c"
+        action: "create"
+        model: "strategy_kpi.target"
+        save_as: "target_c"
+        as_user: "validator"
+        values:
+          kpi_id: "REC: kpi_free_c.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+          target: 200.0
+      - step: "The user of the unit B searches the KPI of the objective hq"
+        action: "search"
+        model: "strategy_kpi"
+        domain:
+          - ["id", "=", "REC: kpi_free_hq.id"]
+        save_as: "seen_kpi_free_hq"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B searches the outcome of the objective hq"
+        action: "search"
+        model: "strategy_outcome"
+        domain:
+          - ["id", "=", "REC: outcome_hq.id"]
+        save_as: "seen_outcome_hq"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B searches the target of the objective hq"
+        action: "search"
+        model: "strategy_kpi.target"
+        domain:
+          - ["id", "=", "REC: target_hq.id"]
+        save_as: "seen_target_hq"
+        expect_count: 1
+        as_user: "ou_user"
+      - step:
+          "The user of the unit B reads the KPIs without outcome of the objective hq"
+        action: "assert"
+        target: "obj_hq"
+        as_user: "ou_user"
+        asserts:
+          unassigned_kpi_ids.name:
+            type: "value"
+            expected: "OU KPI Without Outcome hq"
+      - step: "The user of the unit B searches the KPI of the objective c"
+        action: "search"
+        model: "strategy_kpi"
+        domain:
+          - ["id", "=", "REC: kpi_free_c.id"]
+        save_as: "seen_kpi_free_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user of the unit B searches the outcome of the objective c"
+        action: "search"
+        model: "strategy_outcome"
+        domain:
+          - ["id", "=", "REC: outcome_c.id"]
+        save_as: "seen_outcome_c"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user of the unit B searches the target of the objective c"
+        action: "search"
+        model: "strategy_kpi.target"
+        domain:
+          - ["id", "=", "REC: target_c.id"]
+        save_as: "seen_target_c"
+        expect_count: 0
+        as_user: "ou_user"
+  - name:
+      "User of the operating unit group cannot change the KPIs of the head office
+      objective"
+    steps:
+      - step: "Create the head office plan of the operating unit A"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_hq"
+        as_user: "validator"
+        values:
+          title: "OU KPI Head Office"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+      - step: "Create the plan of the operating unit B"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_b"
+        as_user: "validator"
+        values:
+          title: "OU KPI Plan B"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_b.id"
+          parent_id: "REC: plan_hq.id"
+      - step: "Create the plan of the operating unit C"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_c"
+        as_user: "validator"
+        values:
+          title: "OU KPI Plan C"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_c.id"
+          parent_id: "REC: plan_hq.id"
+      - step: "Create the objective hq"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj_hq"
+        as_user: "validator"
+        values:
+          title: "OU KPI Objective hq"
+          plan_id: "REC: plan_hq.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+      - step: "Create the outcome of the objective hq"
+        action: "create"
+        model: "strategy_outcome"
+        save_as: "outcome_hq"
+        as_user: "validator"
+        values:
+          name: "OU KPI Outcome hq"
+          objective_id: "REC: obj_hq.id"
+      - step: "Create the KPI tied to the outcome of the objective hq"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_out_hq"
+        as_user: "validator"
+        values:
+          objective_id: "REC: obj_hq.id"
+          outcome_id: "REC: outcome_hq.id"
+          measure_id: "REC: measure.id"
+          name: "OU KPI With Outcome hq"
+          weight: 50.0
+          target: 200.0
+      - step: "Create the KPI without outcome of the objective hq"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_free_hq"
+        as_user: "validator"
+        values:
+          objective_id: "REC: obj_hq.id"
+          measure_id: "REC: measure.id"
+          name: "OU KPI Without Outcome hq"
+          weight: 50.0
+          target: 200.0
+      - step: "Create the target of the KPI of the objective hq"
+        action: "create"
+        model: "strategy_kpi.target"
+        save_as: "target_hq"
+        as_user: "validator"
+        values:
+          kpi_id: "REC: kpi_free_hq.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+          target: 200.0
+      - step: "The user cannot change the KPI of the objective hq"
+        action: "write"
+        target: "kpi_free_hq"
+        as_user: "ou_user"
+        expect_error:
+          type: "AccessError"
+        values:
+          name: "Tampered KPI"
+      - step: "The user cannot change the outcome of the objective hq"
+        action: "write"
+        target: "outcome_hq"
+        as_user: "ou_user"
+        expect_error:
+          type: "AccessError"
+        values:
+          name: "Tampered outcome"
+      - step: "The user cannot change the target of the objective hq"
+        action: "write"
+        target: "target_hq"
+        as_user: "ou_user"
+        expect_error:
+          type: "AccessError"
+        values:
+          target: 999.0
+  - name:
+      "User of the operating unit group reads the KPIs of the objective under own
+      responsibility in another operating unit but cannot change them"
+    steps:
+      - step: "Create the head office plan of the operating unit A"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_hq"
+        as_user: "validator"
+        values:
+          title: "OU KPI Head Office"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+      - step: "Create the plan of the operating unit B"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_b"
+        as_user: "validator"
+        values:
+          title: "OU KPI Plan B"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_b.id"
+          parent_id: "REC: plan_hq.id"
+      - step: "Create the plan of the operating unit C"
+        action: "create"
+        model: "strategy_plan"
+        save_as: "plan_c"
+        as_user: "validator"
+        values:
+          title: "OU KPI Plan C"
+          type_id: "REC: plan_type.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_c.id"
+          parent_id: "REC: plan_hq.id"
+      - step: "Create the objective c"
+        action: "create"
+        model: "strategy_objective"
+        save_as: "obj_c"
+        values:
+          title: "OU KPI Objective c"
+          plan_id: "REC: plan_c.id"
+          department_id: "REC: dept.id"
+          perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+          user_id: "REC: ou_user.id"
+      - step: "Create the outcome of the objective c"
+        action: "create"
+        model: "strategy_outcome"
+        save_as: "outcome_c"
+        values:
+          name: "OU KPI Outcome c"
+          objective_id: "REC: obj_c.id"
+      - step: "Create the KPI tied to the outcome of the objective c"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_out_c"
+        values:
+          objective_id: "REC: obj_c.id"
+          outcome_id: "REC: outcome_c.id"
+          measure_id: "REC: measure.id"
+          name: "OU KPI With Outcome c"
+          weight: 50.0
+          target: 200.0
+      - step: "Create the KPI without outcome of the objective c"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_free_c"
+        values:
+          objective_id: "REC: obj_c.id"
+          measure_id: "REC: measure.id"
+          name: "OU KPI Without Outcome c"
+          weight: 50.0
+          target: 200.0
+      - step: "Create the target of the KPI of the objective c"
+        action: "create"
+        model: "strategy_kpi.target"
+        save_as: "target_c"
+        values:
+          kpi_id: "REC: kpi_free_c.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+          target: 200.0
+      - step: "The user of the unit B searches the KPI of the objective c"
+        action: "search"
+        model: "strategy_kpi"
+        domain:
+          - ["id", "=", "REC: kpi_free_c.id"]
+        save_as: "seen_kpi_free_c"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B searches the outcome of the objective c"
+        action: "search"
+        model: "strategy_outcome"
+        domain:
+          - ["id", "=", "REC: outcome_c.id"]
+        save_as: "seen_outcome_c"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B searches the target of the objective c"
+        action: "search"
+        model: "strategy_kpi.target"
+        domain:
+          - ["id", "=", "REC: target_c.id"]
+        save_as: "seen_target_c"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The user of the unit B reads the KPIs without outcome of the objective c"
+        action: "assert"
+        target: "obj_c"
+        as_user: "ou_user"
+        asserts:
+          unassigned_kpi_ids.name:
+            type: "value"
+            expected: "OU KPI Without Outcome c"
+      - step: "The user cannot change the KPI of the objective c"
+        action: "write"
+        target: "kpi_free_c"
+        as_user: "ou_user"
+        expect_error:
+          type: "AccessError"
+        values:
+          name: "Tampered KPI"
+      - step: "The user cannot change the outcome of the objective c"
+        action: "write"
+        target: "outcome_c"
+        as_user: "ou_user"
+        expect_error:
+          type: "AccessError"
+        values:
+          name: "Tampered outcome"
+      - step: "The user cannot change the target of the objective c"
+        action: "write"
+        target: "target_c"
+        as_user: "ou_user"
+        expect_error:
+          type: "AccessError"
+        values:
+          target: 999.0

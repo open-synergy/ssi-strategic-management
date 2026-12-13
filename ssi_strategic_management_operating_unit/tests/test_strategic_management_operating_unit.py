@@ -17,7 +17,10 @@ class TestStrategicManagementOperatingUnit(
     operating unit that an objective or a review takes from its plan, the
     constraint between the two, and the record rules of the operating
     unit groups: the scope of the plans, objectives, reviews and their
-    child models, and the read-only access to the head office plan.
+    child models, the read-only access to the head office plan, and the
+    read-only access to the KPIs, outcomes and targets of the head office
+    objectives and of the objectives under the own responsibility of the
+    user.
     """
 
     def test_strategic_management_operating_unit(self):
