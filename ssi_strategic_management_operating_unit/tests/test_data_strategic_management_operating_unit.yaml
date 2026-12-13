@@ -1572,7 +1572,6 @@ scenarios:
         action: "create"
         model: "strategy_objective"
         save_as: "obj_c"
-        as_user: "validator"
         values:
           title: "OU KPI Objective c"
           plan_id: "REC: plan_c.id"
@@ -1583,7 +1582,6 @@ scenarios:
         action: "create"
         model: "strategy_outcome"
         save_as: "outcome_c"
-        as_user: "validator"
         values:
           name: "OU KPI Outcome c"
           objective_id: "REC: obj_c.id"
@@ -1591,7 +1589,6 @@ scenarios:
         action: "create"
         model: "strategy_kpi"
         save_as: "kpi_out_c"
-        as_user: "validator"
         values:
           objective_id: "REC: obj_c.id"
           outcome_id: "REC: outcome_c.id"
@@ -1603,7 +1600,6 @@ scenarios:
         action: "create"
         model: "strategy_kpi"
         save_as: "kpi_free_c"
-        as_user: "validator"
         values:
           objective_id: "REC: obj_c.id"
           measure_id: "REC: measure.id"
@@ -1614,7 +1610,6 @@ scenarios:
         action: "create"
         model: "strategy_kpi.target"
         save_as: "target_c"
-        as_user: "validator"
         values:
           kpi_id: "REC: kpi_free_c.id"
           date_start: 2026-01-01
